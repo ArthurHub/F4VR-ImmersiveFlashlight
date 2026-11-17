@@ -77,11 +77,11 @@ def pytest_addoption(parser):
 
 
 @pytest.fixture(scope="session")
-def game(game, left_handed):
+def game(game, handedness):
     """The plugin's game (in the run's handedness, which the plugin set and puts back, with the flashlight up and FRIK
     checked), with the mod following the handedness."""
     flashlight = Flashlight(game)
-    wait_until(lambda: flashlight.left_handed() == left_handed, 5, what=f"the mod reading the game {'left' if left_handed else 'right'}-handed")
+    wait_until(lambda: flashlight.left_handed() == (handedness == "left"), 5, what=f"the mod reading the game {handedness}-handed")
     yield game
     flashlight.clear()
     flashlight.two_handed_grip(on=False)
