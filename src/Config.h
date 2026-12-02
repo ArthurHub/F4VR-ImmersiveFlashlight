@@ -277,6 +277,7 @@ namespace ImFl
         // light to the offhand. Zone authored in HMD-local space (not mirrored, no PA variant — the HMD sits
         // the same in/out of power armor). Each binding "none" disables its gesture. Section [ImFl_HeadActivationSphere].
         f4vr::WandActivationConfig headActivation;
+        bool westTekSwitchOnHeadTap = false;
 
         // Primary-hand activation sphere (Flashlight::checkPrimaryHandActivation): bring the offhand near the
         // primary-hand wand; `primary` (tap) moves the light between the offhand and the primary hand / weapon

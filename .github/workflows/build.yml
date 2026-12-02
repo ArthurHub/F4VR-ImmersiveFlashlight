@@ -37,3 +37,21 @@ jobs:
 
       - name: Build
         run: cmake --build build --config Release
+
+      - name: Stage West Tek MO2 override
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $stage = 'build/mo2-override'
+          $pluginDir = "$stage/F4SE/Plugins"
+          $configDir = "$stage/ModsConfigFO4/Config/ImmersiveFlashlightVR"
+          New-Item -ItemType Directory -Force -Path $pluginDir, $configDir | Out-Null
+          Copy-Item -LiteralPath 'build/Release/ImmersiveFlashlightVR.dll' -Destination $pluginDir
+          Copy-Item -LiteralPath 'data/mod/ModsConfigFO4/Config/ImmersiveFlashlightVR/spec.json' -Destination $configDir
+
+      - name: Upload MO2 override
+        uses: actions/upload-artifact@v4
+        with:
+          name: ImmersiveFlashlightVR-WestTek-MO2
+          path: build/mo2-override/
+          if-no-files-found: error

@@ -45,5 +45,7 @@ namespace ImFl
         static bool isGameWeaponFiredByLeftHand();
         static bool canReadPhysicalTriggers();
         static std::optional<bool> isPhysicalTriggerHeld(bool left);
+        static void updateLeftTriggerReservation(bool inWestTekHeadZone);
+        static bool hasLeftTriggerReservation();
     };
 }

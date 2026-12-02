@@ -8,6 +8,7 @@
 #include "RestrictionHandler.h"
 #include "Utils.h"
 #include "WeaponGripHandler.h"
+#include "api/RockBridge.h"
 #include "common/MatrixUtils.h"
 #include "devbench/DevBench.h"
 #include "f4vr/F4VRUtils.h"
@@ -20,6 +21,86 @@ using namespace common;
 
 namespace
 {
+    bool isWestTekHeadTap(const vrcf::InputBinding& binding)
+    {
+        const auto hand = binding.hand;
+        const bool left = hand == vrcf::Hand::Left ||
+            ((hand == vrcf::Hand::Primary || hand == vrcf::Hand::Offhand) && f4vr::isPrimaryHand(hand) == f4vr::isLeftHandedMode());
+        return left && binding.type == vrcf::ActivationType::Tap && binding.button == vr::k_EButton_SteamVR_Trigger;
+    }
+
+    RE::AlchemyItem* getWestTekSwitchForWornOptics(const RE::PlayerCharacter& player)
+    {
+        constexpr auto plugin = "WestTekTacticalOptics.esp"sv;
+        constexpr RE::TESFormID visionAttachmentKeyword = 0x0803;
+        constexpr RE::TESFormID goggleSwitch = 0xA834;
+
+        auto* data = RE::TESDataHandler::GetSingleton();
+        const auto* biped = player.biped.get();
+        if (!data || !biped) {
+            return nullptr;
+        }
+        const auto* vision = data->LookupForm<RE::BGSKeyword>(visionAttachmentKeyword, plugin);
+        if (!vision) {
+            return nullptr;
+        }
+        // West Tek's vision attachment keyword also marks the forehead variants used when the goggles are off.
+        for (int i = 0; i < std::to_underlying(RE::BIPED_OBJECT::kEditorCount); ++i) {
+            const auto* equipped = biped->object[i].parent.object;
+            if (equipped && equipped->Is(RE::ENUM_FORM_ID::kARMO) && static_cast<const RE::TESObjectARMO*>(equipped)->HasKeywordID(vision->formID)) {
+                return data->LookupForm<RE::AlchemyItem>(goggleSwitch, plugin);
+            }
+        }
+        return nullptr;
+    }
+
+    bool canUseWestTekSwitch()
+    {
+        auto* player = f4vr::getPlayer();
+        auto* item = player ? getWestTekSwitchForWornOptics(*player) : nullptr;
+        std::uint32_t count = 0;
+        return item && player->GetItemCount(count, item, false) && count > 0;
+    }
+
+    bool useWestTekSwitch(RE::PlayerCharacter& player, RE::AlchemyItem& item)
+    {
+        auto* inventory = player.inventoryList;
+        if (!inventory) {
+            return false;
+        }
+        std::optional<std::uint32_t> stackIndex;
+        RE::BSTSmartPointer<RE::TBO_InstanceData> instance;
+        {
+            const RE::BSAutoReadLock lock{ inventory->rwLock };
+            for (const auto& entry : inventory->data) {
+                if (entry.object != &item) {
+                    continue;
+                }
+                std::uint32_t index = 0;
+                for (auto* stack = entry.stackData.get(); stack; stack = stack->nextStack.get(), ++index) {
+                    if (stack->GetCount() == 0) {
+                        continue;
+                    }
+                    stackIndex = index;
+                    if (stack->extra) {
+                        if (auto* extra = stack->extra->GetByType<RE::ExtraInstanceData>()) {
+                            instance = extra->data;
+                        }
+                    }
+                    break;
+                }
+                break;
+            }
+        }
+        auto* manager = stackIndex ? RE::ActorEquipManager::GetSingleton() : nullptr;
+        if (!manager) {
+            return false;
+        }
+        // The native Aid item action uses the carried stack and applies its effect on the game thread.
+        const RE::BGSObjectInstance object(&item, instance.get());
+        return manager->EquipObject(&player, object, *stackIndex, 1, nullptr, false, false, true, false, false);
+    }
+
     /**
      * Mirrors the grab zone's Z translate for left-handed players (a sphere is rotation-invariant and
      * uniformly scaled, so its rotation/scale are unaffected), letting one authored value read for both
@@ -376,6 +457,7 @@ namespace ImFl
         F4CF_PERF_FUNCTION();
         const auto zone = getHeadZone();
         const auto& bindings = zone.bindings;
+        updateWestTekTriggerReservation(zone);
 
         _headSphere.onFrameUpdate(
             {
@@ -398,13 +480,31 @@ namespace ImFl
                 .config = &g_config.headActivation,
             },
             [&](const vrcf::InputBinding& binding) {
-                if (binding == bindings.secondary) {
+                if (binding == bindings.secondary ||
+                    (bindings.secondary.hand == vrcf::Hand::Any && binding == bindings.secondary.on(binding.hand))) {
                     headToHand(binding.hand);
-                } else {
-                    headTap(binding.hand);
+                    return true;
                 }
-                return true;
+                return handleHeadTap(binding);
             });
+    }
+
+    void Flashlight::updateWestTekTriggerReservation(const GestureZone& zone)
+    {
+        bool reserve = false;
+        if (g_config.westTekSwitchOnHeadTap && zone.enabled && zone.node) {
+            const auto& primary = zone.bindings.primary;
+            const auto leftBinding = primary.hand == vrcf::Hand::Any ? primary.on(vrcf::Hand::Left) : primary;
+            if (isWestTekHeadTap(leftBinding) && RockBridge::getHandGrips().left.role == RockBridge::GripRole::Firing) {
+                if (const auto* wand = f4vr::getLeftHandNode()) {
+                    // Same world-space sphere as WandActivationSphere::contains (the sphere NIF radius is 0.5).
+                    const auto center = common::MatrixUtils::localToWorldPoint(zone.node->world, zone.zone.translate);
+                    const float radius = zone.zone.scale * zone.node->world.scale * 0.5f;
+                    reserve = common::MatrixUtils::vec3Len(wand->world.translate - center) <= radius && canUseWestTekSwitch();
+                }
+            }
+        }
+        RockBridge::updateLeftTriggerReservation(reserve);
     }
 
     /**
@@ -437,15 +537,43 @@ namespace ImFl
         // Long-press head -> hand: only available while the light is on and head-mounted.
         const bool headToOffhandActive = Utils::isFlashlightOn() && FlashlightState::isHeadMountedFlashlight();
 
-        // Gate the tap's "put on head" actions behind the headgear requirement so the gesture is inert (button
-        // passes through, no entry haptic) when the head isn't allowed. Turning an already-head-mounted light
-        // off via the tap stays available regardless.
-        const bool headTapActive = RestrictionHandler::isHeadFlashlightAllowed() || (Utils::isFlashlightOn() && FlashlightState::isHeadMountedFlashlight());
+        // When the headgear rule blocks the light, keep the tap live only if the West Tek action can use it.
+        auto primary = gestureBinding(g_config.headActivation.primary);
+        if (!isHeadTapAllowed()) {
+            if (primary.hand == vrcf::Hand::Any) {
+                primary = primary.on(vrcf::Hand::Left);
+            }
+            if (!g_config.westTekSwitchOnHeadTap || !isWestTekHeadTap(primary) || !canUseWestTekSwitch()) {
+                primary = vrcf::VRControllersManager::DisabledBinding;
+            }
+        }
 
         return {
-            .primary = headTapActive ? gestureBinding(g_config.headActivation.primary) : vrcf::VRControllersManager::DisabledBinding,
+            .primary = primary,
             .secondary = headToOffhandActive ? gestureBinding(g_config.headActivation.secondary) : vrcf::VRControllersManager::DisabledBinding,
         };
+    }
+
+    bool Flashlight::isHeadTapAllowed()
+    {
+        return RestrictionHandler::isHeadFlashlightAllowed() || (Utils::isFlashlightOn() && FlashlightState::isHeadMountedFlashlight());
+    }
+
+    bool Flashlight::handleHeadTap(const vrcf::InputBinding& binding)
+    {
+        if (g_config.westTekSwitchOnHeadTap && isWestTekHeadTap(binding)) {
+            if (auto* player = f4vr::getPlayer()) {
+                if (auto* item = getWestTekSwitchForWornOptics(*player); item && useWestTekSwitch(*player, *item)) {
+                    emitGestureEvent("westTekSwitch", binding.hand);
+                    return true;
+                }
+            }
+        }
+        if (!isHeadTapAllowed()) {
+            return false;
+        }
+        headTap(binding.hand);
+        return true;
     }
 
     /**
@@ -695,8 +823,7 @@ namespace ImFl
         }
         case SimulatedGesture::HeadTap:
             binding = getHeadBindings().primary;
-            action = &headTap;
-            break;
+            return binding.isEnabled() && handleHeadTap(binding) ? nullptr : NOT_FED;
         case SimulatedGesture::HeadLongPress:
             binding = getHeadBindings().secondary;
             action = &headToHand;

@@ -102,13 +102,16 @@ namespace ImFl
         GestureZone getPrimaryHandZone() const;
         static GestureBindings getBodyGrabBindings();
         static GestureBindings getHeadBindings();
+        static bool isHeadTapAllowed();
         static GestureBindings getPrimaryHandBindings();
         bool isWeaponToggleActive() const;
         void checkHeadActivation();
+        static void updateWestTekTriggerReservation(const GestureZone& zone);
         void checkPrimaryHandActivation();
         void checkWeaponFlashlightToggle() const;
         void alignWandMovementToBeam() const;
         static void bodyGrab(vrcf::Hand hand);
+        static bool handleHeadTap(const vrcf::InputBinding& binding);
         static void headTap(vrcf::Hand hand);
         static void headToHand(vrcf::Hand hand);
         static void primaryHandTap(vrcf::Hand hand);
