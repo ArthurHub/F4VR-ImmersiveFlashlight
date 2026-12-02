@@ -73,8 +73,7 @@ namespace ImFl
      * included): the left trigger is presented on the right controller and the left one reads empty, so the
      * free right hand's trigger is invisible. Restore both triggers' pressed bits from ROCK's pre-remap raw
      * wand state for this mod's input manager. Level state only (the manager derives the edges); the trigger
-     * axis is not restored. Only while the remap is active, so ROCK's menu gating of the raw state never
-     * reaches ordinary input.
+     * axis is not restored. Also read the raw left trigger while the West Tek head zone reserves it.
      */
     void WeaponGripHandler::registerRockPhysicalTriggerRestore()
     {
@@ -83,10 +82,11 @@ namespace ImFl
         }
 
         vrcf::VRControllers.setControllerStateAdjuster([](const vr::ETrackedControllerRole role, vr::VRControllerState_t& state) {
-            if (!_rockTriggerRemapActive) {
+            const bool left = role == vr::TrackedControllerRole_LeftHand;
+            if (!_rockTriggerRemapActive && !(left && RockBridge::hasLeftTriggerReservation())) {
                 return;
             }
-            const auto held = RockBridge::isPhysicalTriggerHeld(role == vr::TrackedControllerRole_LeftHand);
+            const auto held = RockBridge::isPhysicalTriggerHeld(left);
             if (!held) {
                 return;
             }

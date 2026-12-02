@@ -443,6 +443,7 @@ namespace ImFl
 
         RE::NiTransform headSphereDefault = common::MatrixUtils::getTransform(0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
         headSphereDefault.scale = 24.0f;
+        westTekSwitchOnHeadTap = config[SECTION_HEAD_ACTIVATION_SPHERE]["bWestTekSwitchOnHeadTap"].value_or(false);
         headActivation = loadWandActivationConfig(config,
             SECTION_HEAD_ACTIVATION_SPHERE,
             f4vr::WandActivationConfig{
