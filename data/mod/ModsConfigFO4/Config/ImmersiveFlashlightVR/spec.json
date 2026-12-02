@@ -655,6 +655,14 @@
         {
           "type": "switcher",
           "valueType": "bool",
+          "text": "West Tek switch on head tap",
+          "help": "Tap the left trigger in the head zone to use the carried West Tek Goggle Switch while wearing compatible optics.",
+          "default": false,
+          "storage": { "path": ["ImFl_HeadActivationSphere", "bWestTekSwitchOnHeadTap"] }
+        },
+        {
+          "type": "switcher",
+          "valueType": "bool",
           "text": "Show all activation spheres",
           "help": "Shows every gesture's zone at its true size, to see where to reach while you tune them.",
           "default": false,
