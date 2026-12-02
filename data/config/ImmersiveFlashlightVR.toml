@@ -408,6 +408,8 @@ tBindingIcon = { pos = [0.8, -0.8, 0.0], scale = 1.2 }
 # it off; kSecondaryBinding (long-press) pulls a head-mounted light to the offhand. Zone is HMD-local (not
 # mirrored, no PA variant). Its center is right in front of your eyes, so both visuals are off.
 [ImFl_HeadActivationSphere]
+# Use the West Tek Goggle Switch on a left trigger tap while West Tek optics are worn and the switch is carried.
+bWestTekSwitchOnHeadTap = false
 tZone = { pos = [0.28, 6.74, 4.15], rot = [-1.09, -0.07, 3.86], scale = 18.0 }
 kPrimaryBinding = { hand = "offhand", type = "tap", button = "trigger", suppress = true }
 kSecondaryBinding = { hand = "offhand", type = "longpress", button = "trigger", suppress = true }
