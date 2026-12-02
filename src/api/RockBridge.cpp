@@ -21,6 +21,8 @@ namespace
     const hands::Api* g_hands = nullptr;
     const weapon::Api* g_weapon = nullptr;
     const input::Api* g_input = nullptr;
+    bool g_canReserveInput = false;
+    bool g_leftTriggerReserved = false;
     // Run from ROCK's after-solve phase callback.
     void (*g_onWeaponSolved)() = nullptr;
 
@@ -147,7 +149,11 @@ namespace ImFl
 
         constexpr auto triggerConsequence = "the free hand's trigger is unreadable while ROCK fires from the left hand";
         g_weapon = acquireRockInterface<weapon::Api>(query, client, static_cast<std::uint32_t>(weapon::Permission::Read), "Weapon", triggerConsequence);
-        g_input = acquireRockInterface<input::Api>(query, client, static_cast<std::uint32_t>(input::Permission::Read), "Input", triggerConsequence);
+        const auto readInput = static_cast<std::uint32_t>(input::Permission::Read);
+        g_input = acquireRockInterface<input::Api>(query, client, readInput, "Input", triggerConsequence);
+        g_canReserveInput = g_input &&
+            client.core()->bindInterface(g_owner, input::Api::interfaceId, input::Api::majorVersion,
+                readInput | static_cast<std::uint32_t>(input::Permission::Write)) == Status::Ok;
         const auto* animationApi = acquireRockInterface<animation::Api>(query,
             client,
             static_cast<std::uint32_t>(animation::Permission::Callbacks),
@@ -201,5 +207,30 @@ namespace ImFl
             return std::nullopt;
         }
         return raw.held != 0;
+    }
+
+    void RockBridge::updateLeftTriggerReservation(const bool inWestTekHeadZone)
+    {
+        if (!g_canReserveInput) {
+            return;
+        }
+        // Keep a press that started in the zone reserved until release, even if the player moves the wand away.
+        if (inWestTekHeadZone || (g_leftTriggerReserved && isPhysicalTriggerHeld(true).value_or(false))) {
+            const input::HandInputSuppressionRequest request{
+                .hand = Hand::Left,
+                .flags = static_cast<std::uint32_t>(input::HandInputSuppressionFlag::ReserveButtonChord),
+                .leaseFrames = 2,
+                .chordButtons = { vr::ButtonMaskFromId(vr::k_EButton_SteamVR_Trigger), 0 },
+            };
+            g_leftTriggerReserved = g_input->setHandInputSuppression(g_owner, &request) == Status::Ok;
+        } else if (g_leftTriggerReserved) {
+            g_input->clearHandInputSuppression(g_owner, Hand::Left);
+            g_leftTriggerReserved = false;
+        }
+    }
+
+    bool RockBridge::hasLeftTriggerReservation()
+    {
+        return g_leftTriggerReserved;
     }
 }
