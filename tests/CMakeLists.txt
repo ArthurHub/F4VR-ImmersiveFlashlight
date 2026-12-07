@@ -11,8 +11,12 @@ endif()
 # >>> The tests of linked/. There is no game in the process: F4CF::test_no_game sets REL::NO_GAME, so a game address
 # resolves into a range that cannot be used, and a test that calls the game fails with an access violation.
 add_executable(${PROJECT_NAME}_linked_tests
+  linked/ConfigTests.cpp
   linked/TextsTests.cpp
   # the mod's sources under test, as ${SOURCE_DIR}/<file>.cpp
+  ${SOURCE_DIR}/Config.cpp
+  # the mod's embedded resources, which the tests read from the executable as the mod does from its DLL
+  ${BUILD_DIR}/resources.rc
 )
 
 # No link-time optimization, which the framework's test pieces are not compiled for
@@ -20,10 +24,11 @@ set_target_properties(${PROJECT_NAME}_linked_tests PROPERTIES INTERPROCEDURAL_OP
 target_compile_features(${PROJECT_NAME}_linked_tests PRIVATE cxx_std_23)
 target_compile_definitions(${PROJECT_NAME}_linked_tests PRIVATE _UNICODE)
 target_include_directories(${PROJECT_NAME}_linked_tests PRIVATE ${BUILD_DIR}/include ${SOURCE_DIR})
+target_precompile_headers(${PROJECT_NAME}_linked_tests PRIVATE ${SOURCE_DIR}/PCH.h)
 target_compile_options(${PROJECT_NAME}_linked_tests PRIVATE /utf-8 /permissive- /W4 /external:anglebrackets /external:W0)
 target_link_libraries(${PROJECT_NAME}_linked_tests PRIVATE F4CF::framework F4CF::test_main F4CF::test_no_game F4CF::test_texts delayimp)
-# the files the texts tests read: the mod's English, with its translations beside it, and the code and config spec
-# that show its keys
+# the files the tests read: the mod's English, with its translations beside it, the code and config spec that
+# show its keys, and the config spec whose defaults and settings the config tests check against the shipped config
 target_compile_definitions(${PROJECT_NAME}_linked_tests PRIVATE
   MOD_STRINGS_EN="${ROOT_DIR}/data/strings/${PROJECT_NAME}_en.txt"
   MOD_SOURCE_DIR="${SOURCE_DIR}"

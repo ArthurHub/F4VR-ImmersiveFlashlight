@@ -23,7 +23,7 @@ cmake --build --preset package  # versioned .7z of the DLL + data/mod in build/p
 
 - Needs `VCPKG_ROOT`, MSVC x64, and `git submodule update --init --recursive`.
 - The vcpkg baseline follows the framework's, as CommonLibF4 is built against it. Change it only together with the framework.
-- Unit tests (Catch2, no game): `ctest --test-dir build -C Release --output-on-failure` after a build; CI runs them. [tests/CMakeLists.txt](tests/CMakeLists.txt) builds them of the framework's test pieces (`external/F4VR-CommonFramework/docs/mod-tests.md`). They check the mod's texts.
+- Unit tests (Catch2, no game): `ctest --test-dir build -C Release --output-on-failure` after a build; CI runs them. [tests/CMakeLists.txt](tests/CMakeLists.txt) builds them of the framework's test pieces (`external/F4VR-CommonFramework/docs/mod-tests.md`). They check the mod's texts, and its config: the shipped TOML's values, the update from the INI, and the Mods Config spec against the TOML.
 - The rest of the testing is in game. Before a release, run `pytest tests/e2e` with the game at the main menu or in QASmoke. It drives the mod through devbench. See [tests/e2e/README.md](tests/e2e/README.md).
 
 ## Code style
@@ -77,7 +77,7 @@ The framework (`external/F4VR-CommonFramework`) provides `WandActivationSphere`,
 - Key prefixes give the type: `b` `i` `f` `s`, `t` transform, `c` color, `k` binding, `h` hand pose, `a` list.
 - A key's section is the `SECTION_*` constant (or `DEFAULT_SECTION`) it is read with in `Config::loadConfigInternal()`. A moved key needs the same section where it is written.
 - Bumping `iVersion` rewrites a user's file into the shipped layout, keeping values that match by section and key. A moved key resets to its default.
-- [data/mod/ModsConfigFO4/Config/ImmersiveFlashlightVR/spec.json](data/mod/ModsConfigFO4/Config/ImmersiveFlashlightVR/spec.json) is the Mods Config spec. A setting's id is `<key>:<section>`, and its `default` must match the TOML's. A key added, renamed or moved in the TOML needs the same change here.
+- [data/mod/ModsConfigFO4/Config/ImmersiveFlashlightVR/spec.json](data/mod/ModsConfigFO4/Config/ImmersiveFlashlightVR/spec.json) is the Mods Config spec. A setting's id is `<key>:<section>`, and its `default` must match the TOML's, which the unit tests check. A key added, renamed or moved in the TOML needs the same change here.
 - Every text of the spec but `displayName` is a `$config.*` token of the strings file, which Mods Config reads from `Interface\Translations\ImmersiveFlashlightVR_en.txt` on disk: the release and the dev build's copy write it. A short label several rows share is one `config.label.*` key. Pre-commit's `config-spec-check` runs [cmake/check-config-spec.cmake](cmake/check-config-spec.cmake), which stages that file and reports a token it lacks.
 
 ## Reference
