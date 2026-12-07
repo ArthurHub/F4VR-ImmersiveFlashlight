@@ -8,9 +8,9 @@
 #include "RestrictionHandler.h"
 #include "Utils.h"
 #include "WeaponGripHandler.h"
-#include "common/MatrixUtils.h"
-#include "f4vr/F4VROffsets.h"
-#include "f4vr/PlayerNodes.h"
+#include "core/common/MatrixUtils.h"
+#include "core/game/PlayerNodes.h"
+#include "vr/game/VRPlayerNodes.h"
 
 namespace
 {
@@ -73,7 +73,7 @@ namespace ImFl
      */
     FlashlightConfigLocation FlashlightState::getActiveFlashlightConfigLocation()
     {
-        return f4vr::isInPowerArmor() ? g_config.flashlightConfigLocationInPA : g_config.flashlightConfigLocation;
+        return game::isInPowerArmor() ? g_config.flashlightConfigLocationInPA : g_config.flashlightConfigLocation;
     }
 
     /**
@@ -85,7 +85,7 @@ namespace ImFl
      */
     void FlashlightState::switchFlashlightConfigLocation(const FlashlightConfigLocation location)
     {
-        const bool inPowerArmor = f4vr::isInPowerArmor();
+        const bool inPowerArmor = game::isInPowerArmor();
         const auto currentLocation = getActiveFlashlightConfigLocation();
         const bool heldInFreePrimaryHand = location == FlashlightConfigLocation::InPrimaryHand && WeaponGripHandler::isWeaponCarriedByOffhand();
         if (currentLocation == location && heldInFreePrimaryHand == _heldInFreePrimaryHand) {
@@ -241,7 +241,7 @@ namespace ImFl
             return;
         }
 
-        const auto wandNode = flashlightLocation == FlashlightLocation::InOffhand ? f4vr::getOffhandWandNode() : f4vr::getPrimaryHandWandNode();
+        const auto wandNode = flashlightLocation == FlashlightLocation::InOffhand ? game::getOffhandWandNode() : game::getPrimaryHandWandNode();
         if (!wandNode) {
             return;
         }
@@ -359,7 +359,7 @@ namespace ImFl
             return isLocationAvailable(requestedLocation) ? std::optional(requestedLocation) : std::nullopt;
         }
 
-        const auto headLocation = f4vr::isInPowerArmor() ? FlashlightLocation::OnPAHead : FlashlightLocation::OnHead;
+        const auto headLocation = game::isInPowerArmor() ? FlashlightLocation::OnPAHead : FlashlightLocation::OnHead;
         for (const auto location :
             { getRequestedFlashlightLocation(), headLocation, FlashlightLocation::InOffhand, FlashlightLocation::InPrimaryHand, FlashlightLocation::OnWeapon }) {
             if (isLocationAvailable(location)) {
@@ -381,7 +381,7 @@ namespace ImFl
         const auto configLocation = getActiveFlashlightConfigLocation();
 
         if (configLocation == FlashlightConfigLocation::OnHead) {
-            return f4vr::isInPowerArmor() ? FlashlightLocation::OnPAHead : FlashlightLocation::OnHead;
+            return game::isInPowerArmor() ? FlashlightLocation::OnPAHead : FlashlightLocation::OnHead;
         }
 
         // The weapon rides one-handed in the offhand and the primary hand is free: hold the light there.
@@ -394,7 +394,7 @@ namespace ImFl
             if (!WeaponGripHandler::isTwoHandedGripActive() && !WeaponGripHandler::isWeaponCarriedByOffhand()) {
                 return FlashlightLocation::InOffhand;
             }
-        } else if (!RestrictionHandler::isWeaponEquipped() || f4vr::isUnarmedWeaponDrawn() || (_heldInFreePrimaryHand && WeaponGripHandler::isWeaponCarriedByOffhand())) {
+        } else if (!RestrictionHandler::isWeaponEquipped() || game::isUnarmedWeaponDrawn() || (_heldInFreePrimaryHand && WeaponGripHandler::isWeaponCarriedByOffhand())) {
             // config InPrimaryHand: an empty hand (nothing drawn) or bare fists holds the light itself, as does the
             // freed hand the light was put in while the offhand carries the weapon.
             return FlashlightLocation::InPrimaryHand;
@@ -419,7 +419,7 @@ namespace ImFl
         case FlashlightLocation::InOffhand:
             return !WeaponGripHandler::isTwoHandedGripActive() && !WeaponGripHandler::isOffhandHoldingWeapon();
         case FlashlightLocation::InPrimaryHand:
-            return !RestrictionHandler::isWeaponEquipped() || f4vr::isUnarmedWeaponDrawn() || WeaponGripHandler::isPrimaryHandFreeOfWeapon();
+            return !RestrictionHandler::isWeaponEquipped() || game::isUnarmedWeaponDrawn() || WeaponGripHandler::isPrimaryHandFreeOfWeapon();
         case FlashlightLocation::OnWeapon:
             return RestrictionHandler::canWeaponCarryFlashlight();
         default:

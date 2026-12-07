@@ -6,8 +6,7 @@
 #include <utility>
 
 #include "Utils.h"
-#include "f4vr/F4VROffsets.h"
-#include "f4vr/PlayerNodes.h"
+#include "core/game/PlayerNodes.h"
 
 // Where ShowPipboyLight keeps the live light: CommonLibF4VR's VR layout puts these 0x470 past the flat 0xC38 / 0xC40,
 // matching the field PlayerCharacter::IsPipboyLightOn (VR 0x140f27790) reads.
@@ -72,7 +71,7 @@ namespace ImFl
     bool LiveLight::refresh(const RE::TESObjectLIGH& form)
     {
         F4CF_PERF_FUNCTION();
-        const auto player = f4vr::getPlayer();
+        const auto player = game::getPlayer();
         auto* niLight = player ? player->niPipboyLight.get() : nullptr;
         auto* bsLight = player ? player->pipboyLight.get() : nullptr;
         if (!niLight || !bsLight) {
@@ -82,7 +81,7 @@ namespace ImFl
         using enum RE::TES_LIGHT_FLAGS;
         const auto& flags = form.data.flags;
         const bool shadows = flags.any(kSpotShadow);
-        const auto expectedVtbl = shadows ? f4vr::BSShadowFrustumLight_vtbl.address() : f4vr::BSLight_vtbl.address();
+        const auto expectedVtbl = shadows ? RE::VTABLE::BSShadowFrustumLight[0].address() : RE::VTABLE::BSLight[0].address();
         if (!(shadows || flags.any(kNonShadowSpot)) || flags.any(kHemiShadow, kOmniShadow) || member<std::uintptr_t>(bsLight, 0) != expectedVtbl ||
             member<std::int32_t>(bsLight, BSLIGHT_TYPE) != BSLIGHT_TYPE_SPOT) {
             return false;
@@ -105,12 +104,12 @@ namespace ImFl
             member<float>(bsLight, SHADOW_FAR) = radius;
             if (auto* renderData = member<std::byte*>(bsLight, SHADOW_RENDER_DATA)) {
                 if (auto* shadowCamera = member<RE::NiCamera*>(renderData, SHADOW_RENDER_DATA_CAMERA)) {
-                    f4vr::BSLight_SetCameraFrustum(bsLight, fov, fov, shadowCamera, form.data.nearDistance, radius);
+                    bsLight->SetCameraFrustum(fov, fov, shadowCamera, form.data.nearDistance, radius);
                 }
             }
         } else if (auto* projectionCamera = member<RE::NiCamera*>(bsLight, BSLIGHT_PROJECTION_CAMERA)) {
             // Made on the light's first frame with a gobo, and its frustum set only then.
-            f4vr::BSLight_SetCameraFrustum(bsLight, fov, fov, projectionCamera, PROJECTION_CAMERA_NEAR, radius);
+            bsLight->SetCameraFrustum(fov, fov, projectionCamera, PROJECTION_CAMERA_NEAR, radius);
         }
         return true;
     }
@@ -126,9 +125,9 @@ namespace ImFl
         _pendingRefreshForm = nullptr;
         _lightVolumeRebuildAttempts = 0;
 
-        const auto player = f4vr::getPlayer();
-        f4vr::PlayerCharacter_ShowPipboyLight(player, false, true);
-        f4vr::PlayerCharacter_ShowPipboyLight(player, true, true);
+        const auto player = game::getPlayer();
+        player->ShowPipboyLight(false, true);
+        player->ShowPipboyLight(true, true);
     }
 
     /**
@@ -170,7 +169,7 @@ namespace ImFl
 
         // SetShape does nothing for the type the light already has.
         member<std::int32_t>(bsLight, BSLIGHT_TYPE) = 0;
-        f4vr::BSLight_SetShape(bsLight, BSLIGHT_TYPE_SPOT, width, width * radius, radius, 1.0f, 1.0f, 1.0f);
+        bsLight->SetShape(RE::BSLight::Shape::kSpot, width, width * radius, radius, 1.0f, 1.0f, 1.0f);
 
         const auto* newVolume = member<RE::NiRefObject*>(bsLight, BSLIGHT_VOLUME);
         if (newVolume && newVolume != oldVolume) {

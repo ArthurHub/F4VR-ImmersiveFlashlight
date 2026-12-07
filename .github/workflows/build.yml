@@ -37,3 +37,7 @@ jobs:
 
       - name: Build
         run: cmake --build build --config Release
+
+      # the pre-commit hook's check of the config spec, which the maintenance job skips (.pre-commit-config.yaml)
+      - name: Check the config spec
+        run: ./external/F4VR-CommonFramework/tools/config-spec-check/ModsConfigSpecCheck.exe data/mod/ModsConfigFO4/Config/ImmersiveFlashlightVR --data data/mod --file config=data/config/ImmersiveFlashlightVR.toml

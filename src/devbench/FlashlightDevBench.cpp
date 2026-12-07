@@ -16,12 +16,14 @@
 #include "RestrictionHandler.h"
 #include "Utils.h"
 #include "WeaponGripHandler.h"
-#include "common/CommonUtils.h"
-#include "common/MatrixUtils.h"
-#include "devbench/DevBench.h"
-#include "f4vr/F4VRUtils.h"
-#include "f4vr/PlayerNodes.h"
-#include "vrcf/InputBindingParser.h"
+#include "core/common/CommonUtils.h"
+#include "core/common/MatrixUtils.h"
+#include "core/devbench/DevBench.h"
+#include "core/game/GameUtils.h"
+#include "core/game/PlayerNodes.h"
+#include "core/input/InputBindingParser.h"
+#include "vr/game/Hands.h"
+#include "vr/game/VRPlayerNodes.h"
 
 namespace ImFl::devbench
 {
@@ -221,7 +223,7 @@ namespace ImFl::devbench
             state.flashlightAvailable = RestrictionHandler::isFlashlightAvailable();
             state.blockingMenu = Utils::getGestureBlockingMenu();
             state.gesturesBlockedByMenu = !state.blockingMenu.empty();
-            state.inPowerArmor = f4vr::isInPowerArmor();
+            state.inPowerArmor = game::isInPowerArmor();
 
             state.twoHanded = WeaponGripHandler::isTwoHandedGripActive();
             state.weaponInOffhand = WeaponGripHandler::isWeaponInOffhand();
@@ -309,7 +311,7 @@ namespace ImFl::devbench
          */
         void requireFlashlight()
         {
-            const auto player = f4vr::getPlayer();
+            const auto player = game::getPlayer();
             if (!g_imFl.getConfigScreen() || !player || !player->loadedData) {
                 throw std::runtime_error("the flashlight isn't up: no player 3D yet");
             }
@@ -410,14 +412,14 @@ namespace ImFl::devbench
          * One binding of a zone: its TOML text, the wand it is tested with, and whether the sphere suppresses its
          * button now (that wand is inside); null when the gesture doesn't feed it in this state.
          */
-        json zoneBindingToJson(const Flashlight::GestureZone& zone, const vrcf::InputBinding& binding)
+        json zoneBindingToJson(const Flashlight::GestureZone& zone, const input::InputBinding& binding)
         {
             if (!binding.isEnabled()) {
                 return nullptr;
             }
             return {
-                { "binding", vrcf::inputBindingTomlText(binding) },
-                { "wand", f4vr::isPrimaryHand(binding.hand) ? "primaryHand" : "offhand" },
+                { "binding", input::inputBindingTomlText(binding) },
+                { "wand", game::isPrimaryHand(binding.hand) ? "primaryHand" : "offhand" },
                 { "suppressing", zone.sphere->isSuppressing(binding) },
             };
         }
@@ -430,10 +432,10 @@ namespace ImFl::devbench
         json runZones(const json&)
         {
             requireFlashlight();
-            const auto offhandWand = f4vr::getOffhandWandNode();
-            const auto primaryWand = f4vr::getPrimaryHandWandNode();
+            const auto offhandWand = game::getOffhandWandNode();
+            const auto primaryWand = game::getPrimaryHandWandNode();
             json out = {
-                { "leftHanded", f4vr::isLeftHandedMode() },
+                { "leftHanded", RE::VRSettings::IsLeftHandedMode() },
                 { "wands",
                     {
                         { "offhand", offhandWand ? pointToJson(offhandWand->world.translate) : json(nullptr) },
@@ -505,7 +507,7 @@ namespace ImFl::devbench
                     {
                         { "allowed", RestrictionHandler::isWeaponFlashlightAllowed() },
                         { "meshRequired", RestrictionHandler::isWeaponFlashlightMeshRequired() },
-                        { "weapon", f4vr::isWeaponDrawn() ? json(f4vr::getEquippedWeaponName()) : json(nullptr) },
+                        { "weapon", game::isWeaponDrawn() ? json(game::getEquippedWeaponName()) : json(nullptr) },
                         { "lampNode", lampNode ? json(lampNode->name.c_str()) : json(nullptr) },
                     } },
             };

@@ -3,10 +3,16 @@
 #include "Config.h"
 #include "FlashlightState.h"
 #include "Utils.h"
-#include "devbench/DevBench.h"
-#include "f4vr/DebugInventory.h"
-#include "f4vr/F4VRUtils.h"
-#include "f4vr/PlayerNodes.h"
+#include "core/devbench/DevBench.h"
+#include "core/game/DebugInventory.h"
+#include "core/game/GameUtils.h"
+#include "core/game/PlayerNodes.h"
+
+namespace
+{
+    // the Pip-Boy armor of Fallout4.esm
+    constexpr RE::TESFormID PIPBOY_ARMOR_FORM_ID = 0x00021B3B;
+}
 
 namespace ImFl
 {
@@ -104,7 +110,7 @@ namespace ImFl
      */
     bool RestrictionHandler::isFlashlightAvailable()
     {
-        return isPipboyWorn() || f4vr::isInPowerArmor();
+        return isPipboyWorn() || game::isInPowerArmor();
     }
 
     /**
@@ -117,14 +123,14 @@ namespace ImFl
         if (_pipboyWorn) {
             return true;
         }
-        const auto player = f4vr::getPlayer();
+        const auto player = game::getPlayer();
         const auto biped = player ? player->biped.get() : nullptr;
         if (!biped) {
             return false;
         }
         for (int i = 0; i < std::to_underlying(RE::BIPED_OBJECT::kEditorCount); ++i) {
             const auto* equippedForm = biped->object[i].parent.object;
-            if (equippedForm && equippedForm->formID == f4vr::PipboyArmor) {
+            if (equippedForm && equippedForm->formID == PIPBOY_ARMOR_FORM_ID) {
                 _pipboyWorn = true;
                 return true;
             }
@@ -134,11 +140,11 @@ namespace ImFl
 
     /**
      * The armor worn in the head slot (slot 30 / biped index 0 = kHairTop, where hats/helmets always sit),
-     * or nullptr if nothing armor-typed is worn there. Mirrors the biped-object read used by f4vr::isInPowerArmor().
+     * or nullptr if nothing armor-typed is worn there. Mirrors the biped-object read used by game::isInPowerArmor().
      */
     const RE::TESObjectARMO* RestrictionHandler::getWornHeadgear()
     {
-        const auto player = f4vr::getPlayer();
+        const auto player = game::getPlayer();
         if (!player) {
             return nullptr;
         }
@@ -170,7 +176,7 @@ namespace ImFl
             return true;
         }
         for (const auto keywordId : _headLightKeywordIds) {
-            if (f4vr::hasKeyword(armor, keywordId)) {
+            if (game::hasKeyword(armor, keywordId)) {
                 return true;
             }
         }
@@ -210,7 +216,7 @@ namespace ImFl
      */
     bool RestrictionHandler::isHeadFlashlightAllowed()
     {
-        if (f4vr::isInPowerArmor()) {
+        if (game::isInPowerArmor()) {
             return true;
         }
         switch (g_config.flashlightHeadgearRequirement) {
@@ -229,7 +235,7 @@ namespace ImFl
      */
     bool RestrictionHandler::isWeaponEquipped()
     {
-        return _weaponHandler.isDrawn() || f4vr::isUnarmedWeaponDrawn();
+        return _weaponHandler.isDrawn() || game::isUnarmedWeaponDrawn();
     }
 
     /**
@@ -287,7 +293,7 @@ namespace ImFl
         if (!_weaponHandler.detectChange()) {
             return false;
         }
-        _weaponFlashlightNode = isWeaponFlashlightMeshRequired() && _weaponHandler.isDrawn() ? findWeaponFlashlightNode(f4vr::getWeaponNode()) : nullptr;
+        _weaponFlashlightNode = isWeaponFlashlightMeshRequired() && _weaponHandler.isDrawn() ? findWeaponFlashlightNode(game::getWeaponNode()) : nullptr;
         return true;
     }
 
@@ -299,11 +305,11 @@ namespace ImFl
     RE::NiAVObject* RestrictionHandler::findWeaponFlashlightNode(RE::NiAVObject* weaponNode)
     {
         F4CF_PERF_FUNCTION();
-        if (!f4vr::isNodeVisible(weaponNode)) {
+        if (!RE::NiNodeUtils::IsVisible(weaponNode)) {
             return nullptr;
         }
         for (const auto& nodeName : g_config.weaponFlashlightMeshNodes) {
-            if (auto* node = f4vr::findAVObject(weaponNode, nodeName)) {
+            if (auto* node = RE::NiNodeUtils::FindObject(weaponNode, nodeName)) {
                 logger::info("Found visible weapon-mounted flashlight node: {}", nodeName);
                 return node;
             }
@@ -337,7 +343,7 @@ namespace ImFl
         if (onWeaponMeshNode) {
             transform = onWeaponMeshNode->local;
             transform.translate.y += -0.5f;
-            if (f4vr::isNodeVisible(onWeaponMeshNode)) {
+            if (RE::NiNodeUtils::IsVisible(onWeaponMeshNode)) {
                 transform.translate.y += -4.0f;
             }
         }
@@ -372,7 +378,7 @@ namespace ImFl
             [] { return nlohmann::json{ { "location", FlashlightState::getFlashlightLocationLabel(FlashlightState::flashlightLocation) } }; });
 
         if (lightJustTurnedOn && common::isNowTimePassed(_lastNoLocationNotificationTime, 3000)) {
-            f4vr::showNotification(getNoLocationMessage());
+            game::showNotification(getNoLocationMessage());
             _lastNoLocationNotificationTime = common::nowMillis();
         }
     }
@@ -399,7 +405,7 @@ namespace ImFl
      */
     void RestrictionHandler::dumpHeadgear()
     {
-        using f4vr::DebugInventory;
+        using game::DebugInventory;
 
         DebugInventory::ItemFilter filter;
         filter.slotMask = 1u << 0; // CK biped slot 30 — where hats / helmets sit (see getWornHeadgear)

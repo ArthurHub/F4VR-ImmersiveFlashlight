@@ -2,8 +2,8 @@
 
 #include "Config.h"
 #include "FlashlightState.h"
-#include "f4vr/EffectShaderMaterials.h"
-#include "f4vr/F4VRUtils.h"
+#include "core/game/EffectShaderMaterials.h"
+#include "core/game/GameUtils.h"
 
 namespace ImFl
 {
@@ -41,7 +41,7 @@ namespace ImFl
         _parent = parent;
         if (_node) {
             _parent->AttachChild(_node.get(), true);
-            f4vr::updateTransformsDown(_node.get(), true);
+            RE::NiNodeUtils::UpdateTransformsDown(_node.get(), true);
         }
         onFrameUpdate();
     }
@@ -113,14 +113,14 @@ namespace ImFl
         const auto path = std::format("flashlight-beam-{}deg.nif", degrees);
         RE::NiPointer<RE::NiNode> variant;
         try {
-            variant.reset(f4vr::getClonedNiNodeForNifFileSetName(path, _nodeName));
+            variant.reset(game::getClonedNiNodeForNifFileSetName(path, _nodeName));
         } catch (const std::exception& ex) {
             logger::error("BeamGlowMesh: failed to load '{}': {}", path, ex.what());
         }
         if (variant) {
             // Passive glow prop: no collision, so it can't disturb physics on the moving hand or weapon.
             variant->collisionObject.reset();
-            f4vr::makeEffectShaderMaterialsPrivate(variant.get());
+            game::makeEffectShaderMaterialsPrivate(variant.get());
             logger::info("BeamGlowMesh: loaded '{}' for '{}'", path, _nodeName);
         }
         _variants.emplace(degrees, variant);
@@ -150,7 +150,7 @@ namespace ImFl
         _nodeDegrees = degrees;
         _tintedLook.reset();
         applyVisibility();
-        f4vr::updateTransformsDown(_node.get(), true);
+        RE::NiNodeUtils::UpdateTransformsDown(_node.get(), true);
     }
 
     /**
@@ -158,7 +158,7 @@ namespace ImFl
      */
     void BeamGlowMesh::tint(const Look& look) const
     {
-        f4vr::forEachEffectShaderMaterial(_node.get(), [&](RE::BSEffectShaderMaterial& material, RE::BSGeometry&) {
+        game::forEachEffectShaderMaterial(_node.get(), [&](RE::BSEffectShaderMaterial& material, RE::BSGeometry&) {
             material.baseColor.r = look.color[0];
             material.baseColor.g = look.color[1];
             material.baseColor.b = look.color[2];
@@ -172,7 +172,7 @@ namespace ImFl
     void BeamGlowMesh::applyVisibility() const
     {
         if (_node) {
-            f4vr::setNodeVisibility(_node.get(), _visible && _tintedLook && _tintedLook->colorScale > 0.0f);
+            RE::NiNodeUtils::SetVisible(_node.get(), _visible && _tintedLook && _tintedLook->colorScale > 0.0f);
         }
     }
 }

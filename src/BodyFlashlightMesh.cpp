@@ -1,15 +1,16 @@
 #include "BodyFlashlightMesh.h"
 
 #include "Config.h"
-#include "common/MatrixUtils.h"
-#include "f4vr/F4VRSkelly.h"
-#include "f4vr/F4VRUtils.h"
-#include "f4vr/PlayerNodes.h"
+#include "core/common/MatrixUtils.h"
+#include "core/game/GameUtils.h"
+#include "core/game/PlayerNodes.h"
+#include "vr/game/Skelly.h"
+#include "vr/game/VRPlayerNodes.h"
 
 namespace ImFl
 {
     // The body bone the stowed model is placed at.
-    constexpr const char* STOW_BONE_NAME = f4vr::SkellyBones::Chest.data();
+    constexpr const char* STOW_BONE_NAME = RE::SkeletonBones::Chest.data();
 
     /**
      * Attaches/detaches the stowed model to keep it in sync with the feature being enabled, then places it at
@@ -26,9 +27,9 @@ namespace ImFl
             return;
         }
 
-        const auto root = f4vr::getRootNode();
-        _stowBone = root ? f4vr::findNode(root, STOW_BONE_NAME) : nullptr;
-        const auto parent = f4vr::getVRPlayerNodes()->primaryUIAttachNode;
+        const auto root = game::getRootNode();
+        _stowBone = root ? RE::NiNodeUtils::FindNode(root, STOW_BONE_NAME) : nullptr;
+        const auto parent = game::getVRPlayerNodes()->primaryUIAttachNode;
         if (!_stowBone || !parent) {
             detach();
             return;
@@ -45,10 +46,10 @@ namespace ImFl
             }
         }
 
-        _inPA = f4vr::isInPowerArmor();
+        _inPA = game::isInPowerArmor();
         const auto stowTransform = mirrorTransform(g_config.getFlashlightBodyTransform(_inPA));
         _meshNode->local = common::MatrixUtils::reparentTransform(_stowBone->world, stowTransform, _attachedTo->world);
-        f4vr::updateTransformsDown(_meshNode.get(), true);
+        RE::NiNodeUtils::UpdateTransformsDown(_meshNode.get(), true);
     }
 
     /**
@@ -56,8 +57,8 @@ namespace ImFl
      */
     void BodyFlashlightMesh::setVisible(const bool visible) const
     {
-        if (_meshNode && f4vr::isNodeVisible(_meshNode.get()) != visible) {
-            f4vr::setNodeVisibility(_meshNode.get(), visible);
+        if (_meshNode && RE::NiNodeUtils::IsVisible(_meshNode.get()) != visible) {
+            RE::NiNodeUtils::SetVisible(_meshNode.get(), visible);
         }
     }
 
@@ -76,7 +77,7 @@ namespace ImFl
     {
         F4CF_PERF_FUNCTION();
         if (!_meshNode) {
-            _meshNode.reset(f4vr::getClonedNiNodeForNifFileSetName(NIF_PATH, MESH_NODE_NAME));
+            _meshNode.reset(game::getClonedNiNodeForNifFileSetName(NIF_PATH, MESH_NODE_NAME));
 
             if (!_meshNode) {
                 logger::warn("BodyFlashlightMesh: failed to clone NIF '{}'", NIF_PATH);
@@ -120,7 +121,7 @@ namespace ImFl
      */
     RE::NiTransform BodyFlashlightMesh::mirrorTransform(const RE::NiTransform& transform)
     {
-        const float sign = f4vr::isLeftHandedMode() ? -1.0f : 1.0f;
+        const float sign = RE::VRSettings::IsLeftHandedMode() ? -1.0f : 1.0f;
 
         RE::NiTransform mirrored;
         mirrored.translate = RE::NiPoint3(transform.translate.x, transform.translate.y, sign * transform.translate.z);
@@ -147,8 +148,8 @@ namespace ImFl
      */
     void BodyFlashlightMesh::hideBeamNode() const
     {
-        if (const auto beam = f4vr::findNode(_meshNode.get(), BEAM_NODE_NAME)) {
-            f4vr::setNodeVisibility(beam, false);
+        if (const auto beam = RE::NiNodeUtils::FindNode(_meshNode.get(), BEAM_NODE_NAME)) {
+            RE::NiNodeUtils::SetVisible(beam, false);
             logger::info("BodyFlashlightMesh: hid beam node '{}'", BEAM_NODE_NAME);
         } else {
             logger::warn("BodyFlashlightMesh: beam node '{}' not found in model", BEAM_NODE_NAME);

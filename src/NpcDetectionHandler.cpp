@@ -10,12 +10,12 @@
 #include "Config.h"
 #include "FlashlightState.h"
 #include "Utils.h"
-#include "common/CommonUtils.h"
-#include "common/MatrixUtils.h"
-#include "debug/DebugDraw.h"
-#include "f4vr/CollisionLayers.h"
-#include "f4vr/F4VRUtils.h"
-#include "f4vr/PlayerNodes.h"
+#include "core/common/CommonUtils.h"
+#include "core/common/MatrixUtils.h"
+#include "core/game/GameUtils.h"
+#include "core/game/PlayerNodes.h"
+#include "vr/debug/DebugDraw.h"
+#include "vr/game/VRPlayerNodes.h"
 
 using namespace common;
 
@@ -67,7 +67,7 @@ namespace
     // volumes exist to catch character controllers, so they stop any ray carrying a character-controller-ish
     // filter, and the beam died in mid-air. The rest are the same kind of thing (triggers, portals, acoustic
     // spaces, camera/door detection boxes, stair and avoid helpers) plus glass, which you can see through.
-    constexpr std::uint64_t PASS_THROUGH_LAYERS = f4vr::collisionLayerMask({
+    constexpr std::uint64_t PASS_THROUGH_LAYERS = RE::CollisionLayers::LayerMask({
         RE::COL_LAYER::kTransparent,
         RE::COL_LAYER::kTransparentSmall,
         RE::COL_LAYER::kTransparentSmallAnim,
@@ -89,7 +89,7 @@ namespace
     // The layers an actor's own collision lives on. A ray stopping on one of these reached a body rather
     // than cover — for the LOS test that's the good outcome (the target point sits inside that capsule, see
     // LOS_TARGET_CAPSULE_MARGIN), so the debug overlay draws it in its own color.
-    constexpr std::uint64_t ACTOR_LAYERS = f4vr::collisionLayerMask({
+    constexpr std::uint64_t ACTOR_LAYERS = RE::CollisionLayers::LayerMask({
         RE::COL_LAYER::kCharController,
         RE::COL_LAYER::kBiped,
         RE::COL_LAYER::kBipedNoCC,
@@ -153,7 +153,7 @@ namespace ImFl
         updatePlayerLightLevel();
         _debug.draw();
 
-        if (g_config.npcDetectionOnlyWhenSneaking && !f4vr::isPlayerSneaking()) {
+        if (g_config.npcDetectionOnlyWhenSneaking && !game::isPlayerSneaking()) {
             return;
         }
         if (!isNowTimePassed(_lastTickTime, g_config.npcDetectionIntervalMs)) {
@@ -215,13 +215,15 @@ namespace ImFl
     void NpcDetectionHandler::gatherCandidates(const BeamCone& cone, std::vector<Candidate>& candidates)
     {
         F4CF_PERF_FUNCTION();
-        const auto player = f4vr::getPlayer();
+        const auto player = game::getPlayer();
         if (!player) {
             return;
         }
 
         RE::BSScrapArray<RE::NiPointer<RE::Actor>> nearby;
-        f4vr::getActorsWithinRangeOfPoint(cone.origin, cone.range + litSpotWitnessRange(), nearby);
+        if (const auto processLists = RE::ProcessLists::GetSingleton()) {
+            processLists->GetActorsWithinRangeOfPoint(cone.origin, cone.range + litSpotWitnessRange(), nearby);
+        }
 
         for (const auto& handle : nearby) {
             const auto npc = handle.get();
@@ -253,7 +255,7 @@ namespace ImFl
         if (!g_config.npcDetectionOnlyHostileNpcs) {
             return true;
         }
-        const auto player = f4vr::getPlayer();
+        const auto player = game::getPlayer();
         return player && npc->GetHostileToActor(player);
     }
 
@@ -281,7 +283,7 @@ namespace ImFl
         constexpr float DIRECT_EVENT_OFFSET_MIN = 200.0f;
         constexpr float DIRECT_EVENT_OFFSET_MAX = 1000.0f;
 
-        const auto player = f4vr::getPlayer();
+        const auto player = game::getPlayer();
         const RE::NiPoint3 npcPos = npc->data.location;
         const RE::NiPoint3 toPlayer = player->data.location - npcPos;
         const float toPlayerDist = MatrixUtils::vec3Len(toPlayer);
@@ -352,12 +354,13 @@ namespace ImFl
     void NpcDetectionHandler::updatePlayerLightLevel()
     {
         F4CF_PERF_FUNCTION();
-        const auto player = f4vr::getPlayer();
-        if (!player) {
+        const auto player = game::getPlayer();
+        const auto process = player ? player->currentProcess : nullptr;
+        if (!process) {
             return;
         }
 
-        const float current = f4vr::getLightLevel(player);
+        const float current = process->GetActorLightLevel();
         if (!_lastWrittenLightLevel || fNotEqual(current, *_lastWrittenLightLevel)) {
             _vanillaLightLevel = current;
         }
@@ -366,7 +369,7 @@ namespace ImFl
         // source. So the beam's contribution rides on top of a flat baseline rather than replacing it.
         const float target = g_config.npcDetectionLightLevelEnabled ? (std::max)(g_config.npcDetectionLightLevelBaseline, decayedBeamLightLevel()) : 0.0f;
         if (target > _vanillaLightLevel) {
-            f4vr::setLightLevel(player, target);
+            process->SetActorLightLevel(target);
             _lastWrittenLightLevel = target;
         } else {
             releasePlayerLightLevel();
@@ -383,8 +386,8 @@ namespace ImFl
         if (!_lastWrittenLightLevel) {
             return;
         }
-        if (const auto player = f4vr::getPlayer()) {
-            f4vr::setLightLevel(player, _vanillaLightLevel);
+        if (const auto player = game::getPlayer(); player && player->currentProcess) {
+            player->currentProcess->SetActorLightLevel(_vanillaLightLevel);
         }
         _lastWrittenLightLevel.reset();
     }
@@ -398,13 +401,13 @@ namespace ImFl
      */
     bool NpcDetectionHandler::tryEscalateToSpotted(RE::Actor* npc, const int soundLevel)
     {
-        const auto player = f4vr::getPlayer();
+        const auto player = game::getPlayer();
         if (!player) {
             return false;
         }
         // Measured first and unconditionally so the overlay can report it even on the ticks that don't
         // escalate - "how far off is it looking" is the number to read when tuning the facing gate.
-        const float facingAngle = f4vr::getActorFacingAngleTo(npc, player->data.location);
+        const float facingAngle = npc->GetFacingAngleTo(player->data.location);
         _debug.facingAngle = facingAngle;
         if (soundLevel < g_config.npcDetectionSpottedEventLevel) {
             return false;
@@ -486,7 +489,7 @@ namespace ImFl
             if (dist > range) {
                 continue;
             }
-            if (!f4vr::isActorFacing(candidate.actor.get(), spot, SPOTTED_FACING_DEGREES)) {
+            if (!candidate.actor->IsFacing(spot, SPOTTED_FACING_DEGREES)) {
                 continue;
             }
             // the only engine call in the filter, so it runs last (see isBeamReactingNpc)
@@ -522,7 +525,7 @@ namespace ImFl
      */
     bool NpcDetectionHandler::getBeamCone(BeamCone& cone)
     {
-        const auto lightNode = f4vr::getFirstChild(f4vr::getVRPlayerNodes()->headLightParentNode);
+        const auto lightNode = RE::NiNodeUtils::GetFirstChild(game::getVRPlayerNodes()->headLightParentNode);
         if (!lightNode || !FlashlightState::flashlightRadius || !FlashlightState::flashlightFov) {
             return false;
         }
@@ -530,7 +533,7 @@ namespace ImFl
         // Flashlight::adjustFlashlightTransformToHandOrHead() sets the light node's local this frame but does
         // not propagate it to world (the engine only does that later, at render), so its world still holds the
         // stale HeadLightParentNode (head) transform. Push local->world now so the cone reads the real beam.
-        f4vr::updateTransforms(lightNode);
+        RE::NiNodeUtils::UpdateTransformFromParent(lightNode);
 
         cone.origin = lightNode->world.translate;
         cone.direction = MatrixUtils::vec3Norm(lightNode->world.rotate.Transpose() * RE::NiPoint3(1, 0, 0));
@@ -559,7 +562,7 @@ namespace ImFl
      */
     RE::Actor* NpcDetectionHandler::findNearestLitNpc(const BeamCone& cone, const std::vector<Candidate>& candidates)
     {
-        const auto player = f4vr::getPlayer();
+        const auto player = game::getPlayer();
         if (!player) {
             return nullptr;
         }
@@ -642,7 +645,7 @@ namespace ImFl
         // kept only while the overlay is on, and the callers read just the result / probe.hitPos.
         DebugState::startProbe(probe, label, from, to);
 
-        const auto player = f4vr::getPlayer();
+        const auto player = game::getPlayer();
         const auto cell = player ? player->parentCell : nullptr;
         const auto world = cell ? cell->GetbhkWorld() : nullptr;
         if (!world) {
@@ -671,7 +674,7 @@ namespace ImFl
             const auto hitFilter = pickData.result.hitBodyInfo.m_shapeCollisionFilterInfo.storage;
             const auto hit = DebugState::hitLabel(pickData, hitFilter);
 
-            if (f4vr::isCollisionLayerInMask(hitFilter, PASS_THROUGH_LAYERS)) {
+            if (RE::CollisionLayers::IsInMask(hitFilter, PASS_THROUGH_LAYERS)) {
                 constexpr float PASS_THROUGH_STEP = 2.0f;
                 if (pass >= MAX_PASS_THROUGH_HITS) {
                     return _debug.endProbe(probe, "pass-through limit");
@@ -685,7 +688,7 @@ namespace ImFl
             }
 
             probe.blocked = true;
-            probe.hitActor = f4vr::isCollisionLayerInMask(hitFilter, ACTOR_LAYERS);
+            probe.hitActor = RE::CollisionLayers::IsInMask(hitFilter, ACTOR_LAYERS);
             probe.hitPos = from + direction * hitDist;
             return _debug.endProbe(probe, "{} at {:.0f}", hit, hitDist);
         }
@@ -700,7 +703,7 @@ namespace ImFl
     void NpcDetectionHandler::postDetectionEvent(const RE::NiPoint3& location, const int soundLevel)
     {
         F4CF_PERF_FUNCTION();
-        const auto player = f4vr::getPlayer();
+        const auto player = game::getPlayer();
         if (!player || !player->currentProcess || soundLevel <= 0) {
             return;
         }
@@ -744,7 +747,7 @@ namespace ImFl
             return {};
         }
         const auto node = pickData.GetNiAVObject();
-        return std::format("{} [{}]", node && !node->name.empty() ? node->name.c_str() : "?", f4vr::getCollisionLayerName(hitFilter));
+        return std::format("{} [{}]", node && !node->name.empty() ? node->name.c_str() : "?", RE::CollisionLayers::GetName(hitFilter));
     }
 
     /**
@@ -829,8 +832,9 @@ namespace ImFl
         if (!recording()) {
             return;
         }
-        detectionLevels +=
-            std::format("{}{:08X} lvl {}{}", detectionLevels.empty() ? "" : ", ", npc->formID, f4vr::getDetectionLevel(npc, player), f4vr::isInActiveCombat(npc) ? " COMBAT" : "");
+        // -1 for an NPC without the high process data the detection read needs
+        const int detectionLevel = npc->currentProcess && npc->currentProcess->high ? npc->RequestDetectionLevel(player) : -1;
+        detectionLevels += std::format("{}{:08X} lvl {}{}", detectionLevels.empty() ? "" : ", ", npc->formID, detectionLevel, npc->IsInActiveCombat() ? " COMBAT" : "");
     }
 
     /**
@@ -965,7 +969,7 @@ namespace ImFl
     void NpcDetectionHandler::DebugState::drawProbes() const
     {
         auto& dd = debug::dd();
-        dd.watch("LOS FILTER", std::format("{:08X}/{}", g_config.npcDetectionLosCollisionFilter, f4vr::getCollisionLayerName(g_config.npcDetectionLosCollisionFilter)));
+        dd.watch("LOS FILTER", std::format("{:08X}/{}", g_config.npcDetectionLosCollisionFilter, RE::CollisionLayers::GetName(g_config.npcDetectionLosCollisionFilter)));
         if (probes.empty()) {
             dd.watch("LOS RAYS", "none cast last tick");
             return;

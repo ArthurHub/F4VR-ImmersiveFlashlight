@@ -3,7 +3,7 @@
 #include "BodyFlashlightMesh.h"
 #include "FlashlightMesh.h"
 #include "OnWeaponBeamMesh.h"
-#include "f4vr/WandActivationSphere.h"
+#include "vr/game/WandActivationSphere.h"
 
 namespace ImFl
 {
@@ -66,8 +66,8 @@ namespace ImFl
          */
         struct GestureBindings
         {
-            vrcf::InputBinding primary;
-            vrcf::InputBinding secondary;
+            input::InputBinding primary;
+            input::InputBinding secondary;
         };
 
         /**
@@ -77,7 +77,7 @@ namespace ImFl
         struct GestureZone
         {
             const char* name;
-            const f4vr::WandActivationSphere* sphere;
+            const game::WandActivationSphere* sphere;
             RE::NiNode* node;
             RE::NiTransform zone;
             bool enabled;
@@ -108,12 +108,12 @@ namespace ImFl
         void checkPrimaryHandActivation();
         void checkWeaponFlashlightToggle() const;
         void alignWandMovementToBeam() const;
-        static void bodyGrab(vrcf::Hand hand);
-        static void headTap(vrcf::Hand hand);
-        static void headToHand(vrcf::Hand hand);
-        static void primaryHandTap(vrcf::Hand hand);
-        static void weaponToOffhand(vrcf::Hand hand);
-        static void weaponToggle(vrcf::Hand hand);
+        static void bodyGrab(input::Hand hand);
+        static void headTap(input::Hand hand);
+        static void headToHand(input::Hand hand);
+        static void primaryHandTap(input::Hand hand);
+        static void weaponToOffhand(input::Hand hand);
+        static void weaponToggle(input::Hand hand);
         static void adjustFlashlightTransformToHandOrHead(const RE::NiAVObject* inHandLightAnchor);
         static void onWeaponTransformFinalized();
         void maybeShowFPSStabilizerModWarning();
@@ -129,8 +129,8 @@ namespace ImFl
         FlashlightMesh _inHandFlashlightMesh;
         OnWeaponBeamMesh _onWeaponBeamMesh;
         BodyFlashlightMesh _bodyFlashlightMesh;
-        f4vr::WandActivationSphere _bodyGrabSphere;
-        f4vr::WandActivationSphere _headSphere;
-        f4vr::WandActivationSphere _primaryHandSphere;
+        game::WandActivationSphere _bodyGrabSphere;
+        game::WandActivationSphere _headSphere;
+        game::WandActivationSphere _primaryHandSphere;
     };
 }

@@ -95,4 +95,8 @@ This mod is built on the work of the Fallout VR modding community and public cod
 
 ## License
 
-[GPL-3.0](LICENSE) © 2025 Arthur T
+[GPL-3.0-or-later](LICENSE) WITH [Modding Exception AND GPL-3.0 Linking Exception (with Corresponding Source)](EXCEPTIONS.md).
+Specifically, the Modded Code is Fallout 4 and Fallout 4 VR, and the Modding Libraries are
+[F4SE and F4SEVR](https://f4se.silverlock.org/) and Windows.
+
+© 2025 Arthur T

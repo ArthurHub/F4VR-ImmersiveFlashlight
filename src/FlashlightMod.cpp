@@ -4,21 +4,12 @@
 #include "WeaponGripHandler.h"
 #include "api/FRIKApi.h"
 #include "api/FRIKApiV2.h"
+#include "core/game/GameUtils.h"
+#include "core/modsconfig/ModsConfigFO4Api.h"
 #include "devbench/FlashlightDevBench.h"
-#include "f4vr/F4VRUtils.h"
-#include "modsconfig/ModsConfigFO4Api.h"
 
-// This is the entry point to the mod.
-extern "C" DLLEXPORT bool F4SEAPI F4SEPlugin_Query(const F4SE::QueryInterface* a_skse, F4SE::PluginInfo* a_info)
-{
-    return g_mod->onF4SEPluginQuery(a_skse, a_info);
-}
-
-// This is the entry point to the mod.
-extern "C" DLLEXPORT bool F4SEAPI F4SEPlugin_Load(const F4SE::LoadInterface* a_f4se)
-{
-    return g_mod->onF4SEPluginLoad(a_f4se);
-}
+// F4SE's entry points, which hand its calls to the mod
+F4CF_PLUGIN_EXPORTS()
 
 using namespace frik::api;
 
@@ -57,10 +48,10 @@ namespace ImFl
     {
         using namespace mods_config::api;
         ModsConfigFO4Client::get().addState("shadowMapResolution", [] {
-            const auto setting = f4vr::getIniSetting("iShadowMapResolution:Display");
+            const auto setting = game::getIniSetting("iShadowMapResolution:Display");
             return setting ? std::optional<Value>(setting->GetInt()) : std::nullopt;
         });
-        ModsConfigFO4Client::get().addState("wandDirectionalMovement", [] { return std::optional<Value>(f4vr::useWandDirectionalMovement()); });
+        ModsConfigFO4Client::get().addState("wandDirectionalMovement", [] { return std::optional<Value>(RE::VRSettings::IsWandDirectionalMovement()); });
         ModsConfigFO4Client::get().addFunction("openBeamConfig", [this](const Params&) {
             const auto player = RE::PlayerCharacter::GetSingleton();
             if (!player || !player->loadedData || !_flashlight) {
@@ -119,7 +110,7 @@ namespace ImFl
     {
         const auto player = RE::PlayerCharacter::GetSingleton();
         if (!player || !player->loadedData || !_flashlight) {
-            logger::sample(3000, "no player data - noop");
+            logger::sampleInfo(3000, "no player data - noop");
             return;
         }
 

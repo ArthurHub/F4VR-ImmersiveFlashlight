@@ -5,12 +5,12 @@ How each feature behaves, the rules behind it, and the traps in it. [CLAUDE.md](
 ## Location model
 
 - `FlashlightLocation` is where the light is at runtime: `OnHead`, `OnPAHead`, `InOffhand`, `InPrimaryHand`, `OnWeapon`. `FlashlightConfigLocation` is what the player chose: `OnHead`, `InOffhand`, `InPrimaryHand`. Each location has its own beam values (fade, radius, FOV, color, gobo, plus the head's tilt).
-- The choice is kept per power-armor state (`iFlashlightLocation` / `iFlashlightLocationInPA`). `FlashlightState::getActiveFlashlightConfigLocation()` picks it by `f4vr::isInPowerArmor()`, and `switchFlashlightConfigLocation()` saves only the current state's. The per-frame `refreshFlashlightLocation()` moves the light on a PA transition.
+- The choice is kept per power-armor state (`iFlashlightLocation` / `iFlashlightLocationInPA`). `FlashlightState::getActiveFlashlightConfigLocation()` picks it by `game::isInPowerArmor()`, and `switchFlashlightConfigLocation()` saves only the current state's. The per-frame `refreshFlashlightLocation()` moves the light on a PA transition.
 - `resolveFlashlightLocation()` resolves the runtime location in two steps. The config is never rewritten by it, so the light returns to the chosen place once that is available again.
   - **Requested:** `getRequestedFlashlightLocation()` maps the choice onto the game state (the bullets below).
   - **Fallback:** with `bRestrictionFallback` on, when `isLocationAvailable()` rules the requested location out, the first available of head, `InOffhand`, `InPrimaryHand`, `OnWeapon` is taken. The head needs `isHeadFlashlightAllowed()` (`OnPAHead` always passes), a hand must be free of the weapon, and the weapon needs `RestrictionHandler::canWeaponCarryFlashlight()`.
   - **Nowhere:** with none available (with `bRestrictionFallback` off, as soon as the requested location is ruled out), `FlashlightState::hasAvailableLocation()` turns false and the light keeps its place, so it doesn't move just to be turned off. `RestrictionHandler::enforceRestrictions()` then turns it off.
-  - **`InPrimaryHand`:** an empty hand is `InPrimaryHand`, a drawn weapon is `OnWeapon`. With the weapon-flashlight requirement off that includes melee, at the barrel offset. `f4vr::isMeleeWeaponDrawn()` is true only while melee is drawn.
+  - **`InPrimaryHand`:** an empty hand is `InPrimaryHand`, a drawn weapon is `OnWeapon`. With the weapon-flashlight requirement off that includes melee, at the barrel offset. `game::isMeleeWeaponDrawn()` is true only while melee is drawn.
   - **`InOffhand`:** `InOffhand`, but a two-handed grip (`WeaponGripHandler::isTwoHandedGripActive()`, FRIK or ROCK) routes it to `OnWeapon`.
   - **Weapon in the offhand (ROCK):** carried one-handed there, the primary hand is free, so either hand config resolves to `InPrimaryHand` (checked before the hand branches). Two-handed takes the normal routing.
   - **Part carry (ROCK):** the offhand holds a weapon it can't fire (`isWeaponCarriedByOffhand()`). `InOffhand` then takes the two-handed routing. `InPrimaryHand` stays `OnWeapon`, unless the light was put into the free hand during the carry: `switchFlashlightConfigLocation(InPrimaryHand)` sets `FlashlightState::_heldInFreePrimaryHand`, which resolves to `InPrimaryHand` until the carry ends.
@@ -20,7 +20,7 @@ How each feature behaves, the rules behind it, and the traps in it. [CLAUDE.md](
 ## Grip style
 
 - The hand-held locations have a `FlashlightGripStyle`: `Forward` (thumb up) or `Overhand` (ice-pick, controller flipped around its barrel). `FlashlightState::refreshGripStyle()` picks it each frame from `iFlashlightGripMode`. `Auto` measures the wand's +Z against world up with hysteresis (`fFlashlightGripOverhandTiltDegrees`, `fFlashlightGripHysteresisDegrees`), and the other two modes lock the style.
-- Controller-direction movement follows the offhand controller's nose, which an overhand grip can point backward. While the light is on in the offhand (and no gesture-blocking menu is open), `Flashlight::alignWandMovementToBeam()` passes the beam's +X to the framework's `f4vr::WandMovement::alignTo()` each frame. That inverts the offhand stick the game reads while the controller points more than 90° from the beam, whatever the grip style. Not calling it ends the correction a frame later. `bFlipReversedWandMovement` turns it off.
+- Controller-direction movement follows the offhand controller's nose, which an overhand grip can point backward. While the light is on in the offhand (and no gesture-blocking menu is open), `Flashlight::alignWandMovementToBeam()` passes the beam's +X to the framework's `game::WandMovement::alignTo()` each frame. That inverts the offhand stick the game reads while the controller points more than 90° from the beam, whatever the grip style. Not calling it ends the correction a frame later. `bFlipReversedWandMovement` turns it off.
 - Each style has its own light transform (`tFlashlightIn{Offhand,PrimaryHand}Transform[Overhand]`, wand-relative, used only while the model isn't shown), mesh transform (`tFlashlightMeshTransform[Overhand]`) and FRIK hand pose (`hFlashlightHandPose[Overhand]`). The light transform is resolved each frame. `FlashlightMesh` re-applies the mesh transform and the pose on a style change, with no reattach.
 - The mesh transforms and the poses have a PA variant (`...PA`, defaulting to the non-PA value), as gauntlets are sized differently. The light transform and the beam values have none. The skeleton swaps on a PA transition, so `Flashlight::handlePowerArmorTransition()` invalidates the meshes to reattach with the PA values.
 
@@ -38,7 +38,7 @@ How each feature behaves, the rules behind it, and the traps in it. [CLAUDE.md](
 
 ## Activation spheres
 
-- Three `f4vr::WandActivationSphere` zones (framework, see its [f4vr README](../../external/F4VR-CommonFramework/src/f4vr/README.md#activation-spheres)) are configured by `Config::bodyActivation` / `headActivation` / `primaryHandActivation`. Each comes from its `[ImFl_*ActivationSphere]` section via `ConfigBase::loadWandActivationConfig`:
+- Three `game::WandActivationSphere` zones (framework, see its [game README](../../external/F4VR-CommonFramework/src/core/game/README.md#activation-spheres)) are configured by `Config::bodyActivation` / `headActivation` / `primaryHandActivation`. Each comes from its `[ImFl_*ActivationSphere]` section via `ConfigBase::loadWandActivationConfig`:
   - the zone: `tZone`, plus an optional `tZonePA`
   - the bindings: `kPrimaryBinding` / `kSecondaryBinding`, with `suppress` in the binding
   - the haptics: `sEntryHaptic`, `sPrimaryHaptic` / `sSecondaryHaptic`
@@ -88,7 +88,7 @@ How each feature behaves, the rules behind it, and the traps in it. [CLAUDE.md](
 ### Weapon flashlight mesh
 
 - `iWeaponFlashlightMeshRequired`: `Disabled`, `Enabled`, or `AutoDetect` (on when a plugin of `aWeaponFlashlightAutoDetectPlugins` is loaded). It is resolved to a bool in `resolveForms()`, read through `isWeaponFlashlightMeshRequired()`, and applies in and out of PA.
-- **Detection:** `onFrameUpdate()` walks the weapon 3D for the first node named in `aWeaponFlashlightMeshNodes` (NIF node names, default `AddOnNode`), only when `f4vr::EquippedWeaponHandler` reports a weapon change. There is no rescan, so a lamp that attaches a frame late waits for the next change. It returns whether the weapon changed, so `Flashlight` can invalidate `OnWeaponBeamMesh`.
+- **Detection:** `onFrameUpdate()` walks the weapon 3D for the first node named in `aWeaponFlashlightMeshNodes` (NIF node names, default `AddOnNode`), only when `game::EquippedWeaponHandler` reports a weapon change. There is no rescan, so a lamp that attaches a frame late waits for the next change. It returns whether the weapon changed, so `Flashlight` can invalidate `OnWeaponBeamMesh`.
 - **Invalidation:** `invalidate()` drops the cached node and re-resolves. It is called at game load, session load, a PA transition and a config reload.
 - **Beam rooting:** with `bWeaponFlashlightMountBeamToMesh`, `getOnWeaponFlashlightMeshNode()` returns the lamp node, and the light is rooted there with `tWeaponFlashlightMountTransform` instead of the generic barrel offset.
 - **Weapon change:** the lamp scan runs after the frame's location refresh, so `RestrictionHandler::onFrameUpdate()` re-resolves the location on a weapon change before enforcing. Otherwise a light on a weapon swapped for one without a lamp would be resolved against the previous weapon and turned off instead of falling back.
@@ -105,7 +105,7 @@ How each feature behaves, the rules behind it, and the traps in it. [CLAUDE.md](
 
 ## Mods Config FO4 VR
 
-- The config spec, `data/mod/ModsConfigFO4/Config/ImmersiveFlashlightVR/spec.json`, edits the TOML live. Its `live` settings are previewed by the framework's `ConfigPreviews` as session overrides of the config, which reload the values (see `external/F4VR-CommonFramework/src/modsconfig/README.md`).
+- The config spec, `data/mod/ModsConfigFO4/Config/ImmersiveFlashlightVR/spec.json`, edits the TOML live. Its `live` settings are previewed by the framework's `ConfigPreviews` as session overrides of the config, which reload the values (see `external/F4VR-CommonFramework/src/core/modsconfig/README.md`).
 - `FlashlightMod::registerModsConfigEntry()` adds:
   - the `shadowMapResolution` state, which the Shadows warning reads
   - the `openBeamConfig` function, which opens `BeamScreen` and minimizes the menu; the menu is restored as the screen closes
@@ -132,7 +132,7 @@ How each feature behaves, the rules behind it, and the traps in it. [CLAUDE.md](
 - **API:** ROCK 1.0+ only (provider API 2). `RockBridge::initialize()` connects through `rock::api::Client`, then binds Hands (required), Weapon and Input as Read and Animation as Callbacks. `acquireRockInterface()` asks for exactly the copied header's major, minor and `sizeof(Api)`: ROCK only appends calls, and a refused query makes ROCK close the game naming this DLL, so it never probes. The headers in `src/api/ROCK/` are copied as-is from `brunocatani/ROCK` `include/ROCK/` at the release tag shipped against, and excluded from clang-format.
 - **Threading:** it samples once per frame on the game thread, where ROCK answers (Weapon `getWeaponState` and the Input reads are game-thread only).
 - **Weapon pose:** ROCK solves the two-handed weapon pose after this mod's frame. The bridge registers an Animation phase callback for `AfterRock`, the handler forwards it to its listener, and `Flashlight::onWeaponTransformFinalized()` re-applies the on-weapon light then.
-- **Trigger remap:** while the physical left hand is the game weapon's firing hand (Weapon `getWeaponState(0).firingHand`), ROCK presents its trigger on the right controller. A `VRControllers.setControllerStateAdjuster()` restores both triggers from ROCK's raw input. `adjustBindingForInputRemap()` clears `suppress` on trigger bindings then, as ROCK already hides the free hand's trigger.
+- **Trigger remap:** while the physical left hand is the game weapon's firing hand (Weapon `getWeaponState(0).firingHand`), ROCK presents its trigger on the right controller. A `input::controllers().setControllerStateAdjuster()` restores both triggers from ROCK's raw input. `adjustBindingForInputRemap()` clears `suppress` on trigger bindings then, as ROCK already hides the free hand's trigger.
 
 ## devbench tool
 
@@ -150,4 +150,4 @@ Inside `namespace ImFl`, `devbench::` is the mod's, and the framework's is `f4cf
 
 - Each per-frame component opens an `F4CF_PERF_FUNCTION()` / `F4CF_PERF_SCOPE()` at the top of its frame function. Rarer work that can hitch a frame has its own site: mesh attach, beam-glow variant load, lamp scan, `LiveLight`, `refreshLightValues`, the NPC tick and its raycasts, and the debug draw.
 - `onWeaponTransformFinalized` runs in ROCK's callback, so it is a root of its own.
-- Recording is off until devbench `perf` or `perf_reset` in `[Debug] aDumpDataOnce`. The `tracy` preset makes each site a Tracy zone. See `external/F4VR-CommonFramework/src/perf/README.md`.
+- Recording is off until devbench `perf` or `perf_reset` in `[Debug] aDumpDataOnce`. The `tracy` preset makes each site a Tracy zone. See `external/F4VR-CommonFramework/src/core/perf/README.md`.

@@ -2,8 +2,8 @@
 
 #include "Config.h"
 #include "Flashlight.h"
-#include "ModBase.h"
 #include "config-mode/BeamScreen.h"
+#include "core/ModBase.h"
 
 namespace ImFl
 {
@@ -11,11 +11,9 @@ namespace ImFl
     {
     public:
         FlashlightMod()
-            : ModBase(Settings(Version::PROJECT, Version::NAME, &g_config, 64, true))
-        {
-            // the activation-sphere icons and config UI panels draw on the framework's overlay
-            _settings.preloadRendering = true;
-        }
+            // preloadRendering: the activation-sphere icons and config UI panels draw on the framework's overlay
+            : ModBase(Version::PROJECT, Version::NAME, &g_config, { .trampolineAllocationSize = 64, .setupMainGameLoop = true, .preloadRendering = true })
+        {}
 
         bool isConfigOpen() const;
 

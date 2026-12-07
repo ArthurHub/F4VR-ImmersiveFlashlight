@@ -4,26 +4,25 @@
 #include <format>
 
 #include "Config.h"
-#include "common/CommonUtils.h"
-#include "f4vr/F4VROffsets.h"
-#include "f4vr/F4VRUtils.h"
-#include "f4vr/PlayerNodes.h"
+#include "core/common/CommonUtils.h"
+#include "core/game/GameUtils.h"
+#include "core/game/PlayerNodes.h"
 
 namespace ImFl
 {
     /**
      * Get a readable label for a VR controller hand enum.
      */
-    const char* Utils::getHandLabel(const vrcf::Hand hand)
+    const char* Utils::getHandLabel(const input::Hand hand)
     {
         switch (hand) {
-        case vrcf::Hand::Left:
+        case input::Hand::Left:
             return "Left";
-        case vrcf::Hand::Right:
+        case input::Hand::Right:
             return "Right";
-        case vrcf::Hand::Primary:
+        case input::Hand::Primary:
             return "Primary";
-        case vrcf::Hand::Offhand:
+        case input::Hand::Offhand:
             return "Offhand";
         default:
             return "Unknown";
@@ -63,15 +62,16 @@ namespace ImFl
     {
         auto key = getGoboCacheKey(goboFilePath);
         if (const auto it = _goboTextures.find(key); it != _goboTextures.end()) {
-            return it->second;
+            return it->second.get();
         }
         F4CF_PERF_SCOPE("load");
 
         logger::info("Loading gobo texture: {}", goboFilePath);
-        RE::NiTexture* newGoboTexture = nullptr;
-        f4vr::LoadTextureByPath(goboFilePath.c_str(), 1, newGoboTexture, 0, 0, 0);
-        _goboTextures.emplace(std::move(key), newGoboTexture);
-        return newGoboTexture;
+        RE::NiPointer<RE::NiTexture> newGoboTexture;
+        RE::BSShaderManager::GetTexture(goboFilePath.c_str(), true, newGoboTexture, false, false, false);
+        const auto texture = newGoboTexture.get();
+        _goboTextures.emplace(std::move(key), std::move(newGoboTexture));
+        return texture;
     }
 
     /**
@@ -103,7 +103,7 @@ namespace ImFl
      */
     bool Utils::isFlashlightOn()
     {
-        return f4vr::isPipboyLightOn(f4vr::getPlayer());
+        return game::getPlayer()->IsPipboyLightOn();
     }
 
     /**
@@ -111,9 +111,9 @@ namespace ImFl
      */
     void Utils::turnFlashlightOn()
     {
-        const auto player = f4vr::getPlayer();
-        if (!f4vr::isPipboyLightOn(player)) {
-            f4vr::togglePipboyLight(player);
+        const auto player = game::getPlayer();
+        if (!player->IsPipboyLightOn()) {
+            player->TogglePipBoyLight(false);
         }
     }
 
@@ -124,14 +124,14 @@ namespace ImFl
      */
     void Utils::turnFlashlightOff(const bool withSound)
     {
-        const auto player = f4vr::getPlayer();
-        if (!f4vr::isPipboyLightOn(player)) {
+        const auto player = game::getPlayer();
+        if (!player->IsPipboyLightOn()) {
             return;
         }
         if (withSound) {
-            f4vr::togglePipboyLight(player);
+            player->TogglePipBoyLight(false);
         } else {
-            f4vr::PlayerCharacter_ShowPipboyLight(player, false, false);
+            player->ShowPipboyLight(false, false);
         }
     }
 
@@ -150,7 +150,7 @@ namespace ImFl
     void Utils::updateVanillaFlashlightToggleDisabled()
     {
         if (_originalPipboyLightDelay <= 0) {
-            const auto setting = f4vr::getIniSetting("fPipboyLightDelay:Controls", true);
+            const auto setting = game::getIniSetting("fPipboyLightDelay:Controls", true);
             if (!setting) {
                 return;
             }
@@ -160,7 +160,7 @@ namespace ImFl
         if (_vanillaFlashlightToggleDisabled == g_config.disableVanillaFlashlightToggle) {
             return;
         }
-        const auto setting = f4vr::getIniSetting("fPipboyLightDelay:Controls", true);
+        const auto setting = game::getIniSetting("fPipboyLightDelay:Controls", true);
         if (g_config.disableVanillaFlashlightToggle) {
             logger::info("Disable vanilla flashlight toggle");
             setting->SetFloat(99);
@@ -174,7 +174,7 @@ namespace ImFl
     /**
      * Keep the flashlight on while the Pip-Boy is open, or restore the vanilla behavior of turning it off, by patching
      * the IsPipboyLightOn call in PipboyManager::InitPipboy to report the light off (see
-     * f4vr::PipboyManager_InitPipboy_IsPipboyLightOnCall): the game then neither hides the light as the Pip-Boy opens
+     * RE::VRHookSites::InitPipboyIsPipboyLightOn): the game then neither hides the light as the Pip-Boy opens
      * nor shows it again as it closes. Writes code, so runs on the game thread. The call site's bytes are checked
      * first, leaving a different game build or another mod's patch of the same spot alone.
      */
@@ -192,7 +192,7 @@ namespace ImFl
         const auto& expected = keepOn ? CALL_IS_PIPBOY_LIGHT_ON : LIGHT_OFF;
         const auto& replacement = keepOn ? LIGHT_OFF : CALL_IS_PIPBOY_LIGHT_ON;
 
-        const auto address = f4vr::PipboyManager_InitPipboy_IsPipboyLightOnCall.address();
+        const auto address = RE::VRHookSites::InitPipboyIsPipboyLightOn.address();
         if (std::memcmp(reinterpret_cast<const void*>(address), expected.data(), expected.size()) != 0) {
             logger::warn("Unexpected code where the Pip-Boy turns the flashlight off (another mod patched it?), not changing it");
             return;

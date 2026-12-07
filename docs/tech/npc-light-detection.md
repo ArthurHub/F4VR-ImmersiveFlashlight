@@ -130,7 +130,7 @@ reads offer to answer that and two of them answer a different question — all m
   supposed to escalate. (Both reads have their own traps besides — see below — but the semantics are the
   disqualifier.)
 - **`Actor::RequestDetectionLevel(Actor* target, DETECTION_PRIORITY)`** is the read, via
-  `f4vr::getDetectionLevel()` — AddressLib **943772** → VR `0x140dfb270`, already declared by
+  `Actor::RequestDetectionLevel()` — AddressLib **943772** → VR `0x140dfb270`, already declared by
   CommonLibF4VR, taking and returning plain scalars. It is the engine's own perception answer, so light,
   distance, facing and sneak are already in it.
 
@@ -180,7 +180,7 @@ Two VR traps found on the way, recorded because they will bite the next combat-r
 - **`Actor::IsInCombat()` (vtable `0xFE`) always returns false on the VR runtime**, even for an enemy
   actively shooting the player. The bundled CommonLibF4VR headers declare that slot as taking no
   arguments; f4sevr's VR SDK declares the same slot as `IsInCombat(UInt64, UInt64)`. The framework wraps
-  the native instead — `f4vr::isInActiveCombat()` = `Actor::IsInActiveCombat`, AddressLib **84790** → VR
+  the native instead — `Actor::IsInActiveCombat`, AddressLib **84790** → VR
   `0x140e50350` (status 4), no vtable index involved, and stricter besides: false once the combat group
   has ended.
 - **`Actor::currentCombatTarget` (offset `0x380`) is sticky.** It keeps naming the player long after a
@@ -201,7 +201,7 @@ raider's face from four meters away should not make them wander over to look at 
 - the NPC is **hostile** to the player. Re-checked here even when the candidate filter already did it,
   because that filter is optional (`bNpcDetectionOnlyHostileNpcs`) and escalating on a
   neutral over a flashlight would be wrong,
-- the NPC is **facing** the player: `f4vr::getActorFacingAngleTo()` within `SPOTTED_FACING_DEGREES`
+- the NPC is **facing** the player: `Actor::GetFacingAngleTo()` within `SPOTTED_FACING_DEGREES`
   (hardcoded 90 — a half-angle to either side, so the whole forward hemisphere).
   Facing is the actor's own heading (`data.angle.z`), measured horizontally — **not**
   `Actor::GetEyeVector()`, which was tried first and returns unusable values on the VR runtime: it fills
@@ -229,7 +229,7 @@ by the detection event itself, so forcing it adds nothing in either state.
 
 No combat call is made by this feature, for the reasons above. The three engine entry points were mapped
 and **all three verified working on VR 1.2.72**, so they stay in the framework behind
-`f4vr::startCombat(actor, target, method)` / `f4vr::StartCombatMethod` for any future caller. Recorded
+`game::startCombat(actor, target, method)` / `game::StartCombatMethod` for any future caller. Recorded
 because "make an NPC attack X" is a recurring need and this took four rounds to pin down.
 
 The precondition that matters: **all three do nothing to an actor already in combat with the target.**
@@ -285,7 +285,7 @@ patch:
    distance. Not configurable — the gate exists to make the event plausible, and
    `iNpcDetectionLitSpotSoundLevel` remains the knob for how much the event is worth.
 2. **facing it**, `SPOTTED_FACING_DEGREES` (90°, the same forward-hemisphere half-angle §3.1 uses on the
-   player) via `f4vr::isActorFacing`.
+   player) via `Actor::IsFacing`.
 3. **hostile**, if `bNpcDetectionOnlyHostileNpcs` is on — inherited from the shared filter rather than
    hardcoded, so turning that flag off still lets a settler notice the patch on his wall.
 4. **with line of sight to the spot**, up to 2 raycasts nearest-first. Facing alone doesn't answer the wall
@@ -329,7 +329,7 @@ goes after. Reviewing that mod turned up four engine surfaces that reach it, all
 
 It looked like the prize: a plain native, no hook, callable exactly the way the tick already calls
 `SetActorsDetectionEvent`. It was implemented behind a debug probe, called in-game with the beam on a
-hostile — and moved `f4vr::getDetectionLevel(npc, player)` not at all. That null result is **structural**, not
+hostile — and moved `Actor::RequestDetectionLevel(player)` not at all. That null result is **structural**, not
 a tuning failure, established by disassembling the VR binary rather than by guessing:
 
 - The function is exactly what its name says. Its body reads `mov rax,[rcx+0x10]` (`AIProcess::high`), writes
@@ -495,7 +495,7 @@ One bug masked this and is worth recording: `Flashlight::adjustFlashlightTransfo
 the light node's `local` each frame but doesn't propagate it to `world` (the engine does that later, at
 render). So reading `lightNode->world` in the same frame returned the **head-light-parent** transform
 (light at the HMD, following head look), not the hand. `getBeamCone()` now calls
-`f4vr::updateTransforms(lightNode)` before reading its world. An earlier `−Z` guess (reverse-engineered
+`RE::NiNodeUtils::UpdateTransformFromParent(lightNode)` before reading its world. An earlier `−Z` guess (reverse-engineered
 from the weapon mount's `Euler(90, 0, −90)`) happened to point "down" only because of this stale head
 transform.
 

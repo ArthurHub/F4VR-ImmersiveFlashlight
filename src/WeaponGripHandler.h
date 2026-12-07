@@ -3,7 +3,7 @@
 #include <cstdint>
 #include <functional>
 
-#include "vrcf/VRControllersManager.h"
+#include "vr/input/VRControllersManager.h"
 
 namespace ImFl
 {
@@ -36,7 +36,7 @@ namespace ImFl
         static bool isWeaponCarriedByOffhand();
         static bool isOffhandHoldingWeapon();
         static bool isPrimaryHandFreeOfWeapon();
-        static vrcf::InputBinding adjustBindingForInputRemap(const vrcf::InputBinding& binding);
+        static input::InputBinding adjustBindingForInputRemap(const input::InputBinding& binding);
         static void setWeaponTransformFinalizedListener(std::function<void()> listener);
 
     private:

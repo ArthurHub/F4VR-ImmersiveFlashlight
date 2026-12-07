@@ -4,7 +4,7 @@
 #include "FlashlightState.h"
 #include "RestrictionHandler.h"
 #include "Utils.h"
-#include "f4vr/F4VRUtils.h"
+#include "core/game/GameUtils.h"
 
 namespace ImFl
 {
@@ -60,7 +60,7 @@ namespace ImFl
 
         applyMountTransform();
         if (const auto node = _beamGlow.node()) {
-            f4vr::updateTransformsDown(node, true);
+            RE::NiNodeUtils::UpdateTransformsDown(node, true);
         }
         logger::info("OnWeaponBeamMesh: attached to weapon flashlight mesh");
     }

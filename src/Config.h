@@ -6,16 +6,13 @@
 
 #include "Resources.h"
 #include "api/FRIKApi.h"
-#include "config/ConfigBase.h"
-#include "f4vr/WandActivationSphere.h"
-#include "modsconfig/ModsConfigFO4Api.h"
-#include "vrcf/VRControllersManager.h"
+#include "core/config/ConfigBase.h"
+#include "core/modsconfig/ModsConfigFO4Api.h"
+#include "vr/game/WandActivationSphere.h"
+#include "vr/input/VRControllersManager.h"
 
 namespace ImFl
 {
-    static const auto BASE_MOD_PATH = BASE_PATH + "\\" + std::string(Version::PROJECT);
-    static const auto CONFIG_PATH = BASE_MOD_PATH + "\\" + std::string(Version::PROJECT) + ".toml";
-
     /**
      * The possible flashlight locations in-game.
      */
@@ -101,7 +98,7 @@ namespace ImFl
     {
     public:
         explicit Config()
-            : ConfigBase(Version::PROJECT, CONFIG_PATH, IDR_CONFIG)
+            : ConfigBase(Version::PROJECT, IDR_CONFIG)
         {}
 
         void setFlashlightLocation(FlashlightConfigLocation location, bool inPowerArmor);
@@ -270,13 +267,13 @@ namespace ImFl
         // auto-mirrored when left-handed); `zonePA` is its optional power-armor variant (selected via
         // WandActivationConfig::zoneFor, falling back to `zone`). The base sphere mesh is unit-diameter, so
         // the zone scale is the grab diameter. Loaded from the [ImFl_BodyActivationSphere] INI section.
-        f4vr::WandActivationConfig bodyActivation;
+        game::WandActivationConfig bodyActivation;
 
         // Head activation sphere (Flashlight::checkHeadActivation): bring the offhand near the HMD; `primary`
         // (tap) puts the light on the head / toggles it off, `secondary` (long-press) pulls a head-mounted
         // light to the offhand. Zone authored in HMD-local space (not mirrored, no PA variant — the HMD sits
         // the same in/out of power armor). Each binding "none" disables its gesture. Section [ImFl_HeadActivationSphere].
-        f4vr::WandActivationConfig headActivation;
+        game::WandActivationConfig headActivation;
 
         // Primary-hand activation sphere (Flashlight::checkPrimaryHandActivation): bring the offhand near the
         // primary-hand wand; `primary` (tap) moves the light between the offhand and the primary hand / weapon
@@ -284,7 +281,7 @@ namespace ImFl
         // Zone authored in primary-hand-local space (not mirrored, no PA variant). Only its scale is used when
         // the sphere is re-anchored to the weapon flashlight mesh (weaponFlashlightAnchorPrimaryHandSphereToMesh).
         // Section [ImFl_PrimaryHandActivationSphere].
-        f4vr::WandActivationConfig primaryHandActivation;
+        game::WandActivationConfig primaryHandActivation;
 
         // Force every activation sphere to always render at its zone's true size — a global master over each
         // sphere's own WandActivationConfig::showSphere and sphere scale (WandActivationSphere::Frame::showZone),
@@ -295,7 +292,7 @@ namespace ImFl
         // grips the foregrip and can't reach the primary-hand activation sphere (checkWeaponFlashlightToggle).
         // Active only while the offhand is gripping the weapon (FRIK) and the light is / would be on the
         // weapon; a press toggles it on/off from anywhere. "none" disables it.
-        vrcf::InputBinding toggleWeaponFlashlightTwoHandedBinding;
+        input::InputBinding toggleWeaponFlashlightTwoHandedBinding;
 
         // Disable the vanilla game's global flashlight toggle so only this mod's gestures control the light.
         bool disableVanillaFlashlightToggle = false;

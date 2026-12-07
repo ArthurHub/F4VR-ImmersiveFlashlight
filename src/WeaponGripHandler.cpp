@@ -2,7 +2,7 @@
 
 #include "api/FRIKApi.h"
 #include "api/RockBridge.h"
-#include "f4vr/F4VRUtils.h"
+#include "core/game/GameUtils.h"
 
 namespace
 {
@@ -25,7 +25,7 @@ namespace
     {
         using ImFl::RockBridge;
         const auto grips = RockBridge::getHandGrips();
-        const bool leftHanded = f4vr::isLeftHandedMode();
+        const bool leftHanded = RE::VRSettings::IsLeftHandedMode();
         const auto& primary = leftHanded ? grips.left : grips.right;
         const auto& offhand = leftHanded ? grips.right : grips.left;
         const bool primaryOnGameWeapon = primary.weaponSlot == RockBridge::GAME_WEAPON_SLOT;
@@ -82,7 +82,7 @@ namespace ImFl
             return;
         }
 
-        vrcf::VRControllers.setControllerStateAdjuster([](const vr::ETrackedControllerRole role, vr::VRControllerState_t& state) {
+        input::controllers().setControllerStateAdjuster([](const vr::ETrackedControllerRole role, vr::VRControllerState_t& state) {
             if (!_rockTriggerRemapActive) {
                 return;
             }
@@ -199,9 +199,9 @@ namespace ImFl
      * binding would hide the remapped fire trigger instead, and the free hand's physical trigger is already
      * hidden from the game by ROCK. So trigger bindings are fed unsuppressed then; otherwise unchanged.
      */
-    vrcf::InputBinding WeaponGripHandler::adjustBindingForInputRemap(const vrcf::InputBinding& binding)
+    input::InputBinding WeaponGripHandler::adjustBindingForInputRemap(const input::InputBinding& binding)
     {
-        const bool onTrigger = binding.type == vrcf::ActivationType::AxisDirection ? binding.axis == vrcf::Axis::Trigger : binding.button == vr::k_EButton_SteamVR_Trigger;
+        const bool onTrigger = binding.type == input::ActivationType::AxisDirection ? binding.axis == input::Axis::Trigger : binding.button == vr::k_EButton_SteamVR_Trigger;
         if (!_rockTriggerRemapActive || !onTrigger) {
             return binding;
         }

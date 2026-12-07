@@ -7,7 +7,7 @@
 #include <unordered_map>
 #include <utility>
 
-#include "vrcf/VRControllersManager.h"
+#include "vr/input/VRControllersManager.h"
 
 namespace ImFl
 {
@@ -18,7 +18,7 @@ namespace ImFl
 
         static bool isVRFPSStabilizerModInstalled();
         static bool isPluginLoaded(std::string_view pluginName);
-        static const char* getHandLabel(vrcf::Hand hand);
+        static const char* getHandLabel(input::Hand hand);
         static RE::NiTexture* loadGoboTexture(const std::string& goboFilePath);
         static void loadConfiguredGoboTextures();
         static bool isFlashlightOn();
@@ -52,7 +52,7 @@ namespace ImFl
         inline static std::string _gestureBlockingMenu;
 
         // keyed by getGoboCacheKey(): the same file reaches loadGoboTexture() spelled differently
-        inline static std::unordered_map<std::string, RE::NiTexture*> _goboTextures;
+        inline static std::unordered_map<std::string, RE::NiPointer<RE::NiTexture>> _goboTextures;
 
         // Tracks the applied vanilla Pipboy-light-toggle disable state (nullopt until first applied, so the
         // first call always runs) and the original "fPipboyLightDelay:Controls" value to restore on re-enable.

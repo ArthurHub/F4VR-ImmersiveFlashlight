@@ -7,7 +7,7 @@
 #include "api/ROCK/Hands.h"
 #include "api/ROCK/Input.h"
 #include "api/ROCK/Weapon.h"
-#include "vrcf/VRControllersManager.h"
+#include "vr/input/VRControllersManager.h"
 
 using namespace rock::api;
 
@@ -20,7 +20,7 @@ namespace
     // ROCK interface tables bound to the owner; null when ROCK is absent or doesn't offer the interface.
     const hands::Api* g_hands = nullptr;
     const weapon::Api* g_weapon = nullptr;
-    const input::Api* g_input = nullptr;
+    const rock::api::input::Api* g_input = nullptr;
     // Run from ROCK's after-solve phase callback.
     void (*g_onWeaponSolved)() = nullptr;
 
@@ -147,7 +147,7 @@ namespace ImFl
 
         constexpr auto triggerConsequence = "the free hand's trigger is unreadable while ROCK fires from the left hand";
         g_weapon = acquireRockInterface<weapon::Api>(query, client, static_cast<std::uint32_t>(weapon::Permission::Read), "Weapon", triggerConsequence);
-        g_input = acquireRockInterface<input::Api>(query, client, static_cast<std::uint32_t>(input::Permission::Read), "Input", triggerConsequence);
+        g_input = acquireRockInterface<rock::api::input::Api>(query, client, static_cast<std::uint32_t>(rock::api::input::Permission::Read), "Input", triggerConsequence);
         const auto* animationApi = acquireRockInterface<animation::Api>(query,
             client,
             static_cast<std::uint32_t>(animation::Permission::Callbacks),
@@ -196,7 +196,7 @@ namespace ImFl
      */
     std::optional<bool> RockBridge::isPhysicalTriggerHeld(const bool left)
     {
-        input::RawWandButtonState raw{};
+        rock::api::input::RawWandButtonState raw{};
         if (!g_input || g_input->getRawWandButtonState(g_owner, left ? Hand::Left : Hand::Right, vr::k_EButton_SteamVR_Trigger, &raw) != Status::Ok || !raw.available) {
             return std::nullopt;
         }

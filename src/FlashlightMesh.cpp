@@ -4,10 +4,10 @@
 #include "FlashlightState.h"
 #include "api/FRIKApi.h"
 #include "api/FRIKApiV2.h"
-#include "common/MatrixUtils.h"
-#include "f4vr/EffectShaderMaterials.h"
-#include "f4vr/F4VRUtils.h"
-#include "f4vr/PlayerNodes.h"
+#include "core/common/MatrixUtils.h"
+#include "core/game/EffectShaderMaterials.h"
+#include "core/game/GameUtils.h"
+#include "core/game/PlayerNodes.h"
 
 namespace
 {
@@ -38,7 +38,7 @@ namespace
      */
     const frik::api::FRIKApi::HandPoseData& activeHandPose()
     {
-        return ImFl::g_config.getFlashlightHandPose(ImFl::FlashlightState::flashlightGripStyle, f4vr::isInPowerArmor());
+        return ImFl::g_config.getFlashlightHandPose(ImFl::FlashlightState::flashlightGripStyle, game::isInPowerArmor());
     }
 
     /**
@@ -46,7 +46,7 @@ namespace
      */
     const RE::NiTransform& activeMeshTransform()
     {
-        return ImFl::g_config.getFlashlightMeshTransform(ImFl::FlashlightState::flashlightGripStyle, f4vr::isInPowerArmor());
+        return ImFl::g_config.getFlashlightMeshTransform(ImFl::FlashlightState::flashlightGripStyle, game::isInPowerArmor());
     }
 
     /**
@@ -137,7 +137,7 @@ namespace ImFl
             // Another FRIK hand pose on top of ours (e.g. melee fists, a grabbed object): the hand isn't holding the light.
             hide(false,
                 handPoseState == frik::api::FRIKApi::HandPoseTagState::None ? "FRIK hand pose not set"
-                    : f4vr::isMeleeWeaponDrawn()                            ? "hand pose overridden, melee drawn"
+                    : game::isMeleeWeaponDrawn()                            ? "hand pose overridden, melee drawn"
                                                                             : "hand pose overridden");
             return;
         }
@@ -156,7 +156,7 @@ namespace ImFl
 
     RE::NiAVObject* FlashlightMesh::getLightAnchorNode() const
     {
-        return _attachedTo && _meshNode && f4vr::isNodeVisible(_meshNode.get()) ? _beamAttachNode : nullptr;
+        return _attachedTo && _meshNode && RE::NiNodeUtils::IsVisible(_meshNode.get()) ? _beamAttachNode : nullptr;
     }
 
     /** Forces the cached mesh to detach so it can reattach to fresh skeleton nodes later. */
@@ -173,12 +173,12 @@ namespace ImFl
     {
         F4CF_PERF_FUNCTION();
         if (!_meshNode) {
-            _meshNode.reset(f4vr::getClonedNiNodeForNifFileSetName(NIF_PATH, MESH_NODE_NAME));
+            _meshNode.reset(game::getClonedNiNodeForNifFileSetName(NIF_PATH, MESH_NODE_NAME));
             logger::info("FlashlightMesh: cloned NIF for location {}", static_cast<int>(FlashlightState::flashlightLocation));
 
-            f4vr::makeEffectShaderMaterialsPrivate(_meshNode.get());
-            _lensNode = f4vr::findAVObject(_meshNode.get(), LENS_NODE_NAME);
-            _beamAttachNode = f4vr::findNode(_meshNode.get(), BEAM_ATTACH_NODE_NAME);
+            game::makeEffectShaderMaterialsPrivate(_meshNode.get());
+            _lensNode = RE::NiNodeUtils::FindObject(_meshNode.get(), LENS_NODE_NAME);
+            _beamAttachNode = RE::NiNodeUtils::FindNode(_meshNode.get(), BEAM_ATTACH_NODE_NAME);
             if (_beamAttachNode) {
                 _beamGlow.attach(_beamAttachNode);
             } else {
@@ -217,7 +217,7 @@ namespace ImFl
 
         const auto transform = activeMeshTransform();
 
-        const bool leftHandBone = (FlashlightState::flashlightLocation == FlashlightLocation::InOffhand) != f4vr::isLeftHandedMode();
+        const bool leftHandBone = (FlashlightState::flashlightLocation == FlashlightLocation::InOffhand) != RE::VRSettings::IsLeftHandedMode();
         const float sign = leftHandBone ? -1.0f : 1.0f;
         _meshNode->local.translate = RE::NiPoint3(transform.translate.x, transform.translate.y, sign * transform.translate.z);
 
@@ -226,7 +226,7 @@ namespace ImFl
         _meshNode->local.rotate = common::MatrixUtils::getMatrixFromEulerAnglesDegrees(sign * heading, roll, attitude);
         _meshNode->local.scale = transform.scale;
 
-        f4vr::updateTransformsDown(_meshNode.get(), true);
+        RE::NiNodeUtils::UpdateTransformsDown(_meshNode.get(), true);
     }
 
     /** Detaches the mesh from its current parent while keeping the cloned node cached. */
@@ -255,8 +255,8 @@ namespace ImFl
      */
     void FlashlightMesh::hide(const bool clearPose, const char* reason) const
     {
-        if (_meshNode && f4vr::isNodeVisible(_meshNode.get())) {
-            f4vr::setNodeVisibility(_meshNode.get(), false);
+        if (_meshNode && RE::NiNodeUtils::IsVisible(_meshNode.get())) {
+            RE::NiNodeUtils::SetVisible(_meshNode.get(), false);
             logger::info("FlashlightMesh: hidden ({})", reason);
         }
         if (clearPose) {
@@ -269,9 +269,9 @@ namespace ImFl
      */
     void FlashlightMesh::show() const
     {
-        if (_meshNode && !f4vr::isNodeVisible(_meshNode.get())) {
-            f4vr::updateTransformsDown(_meshNode.get(), true);
-            f4vr::setNodeVisibility(_meshNode.get(), true);
+        if (_meshNode && !RE::NiNodeUtils::IsVisible(_meshNode.get())) {
+            RE::NiNodeUtils::UpdateTransformsDown(_meshNode.get(), true);
+            RE::NiNodeUtils::SetVisible(_meshNode.get(), true);
             logger::info("FlashlightMesh: shown in {}", FlashlightState::getFlashlightLocationLabel(FlashlightState::flashlightLocation));
         }
     }
@@ -300,7 +300,7 @@ namespace ImFl
             return;
         }
 
-        f4vr::forEachEffectShaderMaterial(_lensNode, [&](RE::BSEffectShaderMaterial& material, RE::BSGeometry&) {
+        game::forEachEffectShaderMaterial(_lensNode, [&](RE::BSEffectShaderMaterial& material, RE::BSGeometry&) {
             material.baseColor.r = look->color[0];
             material.baseColor.g = look->color[1];
             material.baseColor.b = look->color[2];
@@ -314,10 +314,12 @@ namespace ImFl
     RE::NiNode* FlashlightMesh::resolveParentNode()
     {
         if (FlashlightState::flashlightLocation == FlashlightLocation::InOffhand) {
-            return f4vr::isLeftHandedMode() ? f4vr::findNode(f4vr::getCommonNode(), "RArm_Hand") : f4vr::findNode(f4vr::getCommonNode(), "LArm_Hand");
+            return RE::VRSettings::IsLeftHandedMode() ? RE::NiNodeUtils::FindNode(game::getCommonNode(), "RArm_Hand")
+                                                      : RE::NiNodeUtils::FindNode(game::getCommonNode(), "LArm_Hand");
         }
         if (FlashlightState::flashlightLocation == FlashlightLocation::InPrimaryHand) {
-            return !f4vr::isLeftHandedMode() ? f4vr::findNode(f4vr::getCommonNode(), "RArm_Hand") : f4vr::findNode(f4vr::getCommonNode(), "LArm_Hand");
+            return !RE::VRSettings::IsLeftHandedMode() ? RE::NiNodeUtils::FindNode(game::getCommonNode(), "RArm_Hand")
+                                                       : RE::NiNodeUtils::FindNode(game::getCommonNode(), "LArm_Hand");
         }
         return nullptr;
     }

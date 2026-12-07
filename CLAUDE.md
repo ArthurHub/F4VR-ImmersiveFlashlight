@@ -56,7 +56,7 @@ cmake --build --preset package  # versioned .7z of the DLL + data/mod in build/p
 | [Config](src/Config.cpp) | Typed TOML values, per-location beam settings, hot-reload. |
 | [devbench](src/devbench/) | The mod's state, events and actions of the `immersiveflashlightvr` devbench tool. |
 
-The framework (`external/F4VR-CommonFramework`) provides `WandActivationSphere`, `vrui`, input bindings, config, Mods Config previews, devbench and perf. Each has a README under `external/F4VR-CommonFramework/src/<area>/`.
+The framework (`external/F4VR-CommonFramework`) provides `WandActivationSphere`, `vrui`, input bindings, config, Mods Config previews, devbench and perf. Each has a README under `external/F4VR-CommonFramework/src/core/<area>/`, or `src/vr/<area>/` for the VR-only ones (`vrui`, input).
 
 ## Rules
 

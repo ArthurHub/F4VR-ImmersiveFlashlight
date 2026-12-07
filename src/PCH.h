@@ -9,8 +9,8 @@
 
 using namespace std::literals;
 
-#include "Logger.h"
-#include "perf/Perf.h"
+#include "core/Logger.h"
+#include "core/perf/Perf.h"
 
 using namespace f4cf;
 

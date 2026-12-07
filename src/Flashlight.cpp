@@ -8,13 +8,16 @@
 #include "RestrictionHandler.h"
 #include "Utils.h"
 #include "WeaponGripHandler.h"
-#include "common/MatrixUtils.h"
-#include "devbench/DevBench.h"
-#include "f4vr/F4VRUtils.h"
-#include "f4vr/PlayerNodes.h"
-#include "f4vr/WandMovement.h"
-#include "vrcf/VRControllersManager.h"
-#include "vrcf/VRControllersSuppressor.h"
+#include "core/common/MatrixUtils.h"
+#include "core/devbench/DevBench.h"
+#include "core/game/GameUtils.h"
+#include "core/game/PlayerNodes.h"
+#include "core/input/InputBinding.h"
+#include "vr/game/Hands.h"
+#include "vr/game/VRPlayerNodes.h"
+#include "vr/game/WandMovement.h"
+#include "vr/input/VRControllersManager.h"
+#include "vr/input/VRControllersSuppressor.h"
 
 using namespace common;
 
@@ -28,7 +31,7 @@ namespace
     RE::NiTransform mirrorZoneIfNeeded(const RE::NiTransform& zone)
     {
         RE::NiTransform mirroredZone = zone;
-        const float sign = f4vr::isLeftHandedMode() ? -1.0f : 1.0f;
+        const float sign = RE::VRSettings::IsLeftHandedMode() ? -1.0f : 1.0f;
         mirroredZone.translate = RE::NiPoint3(zone.translate.x, zone.translate.y, sign * zone.translate.z);
         return mirroredZone;
     }
@@ -36,25 +39,25 @@ namespace
     /**
      * The other logical/physical hand (primary <-> offhand, right <-> left).
      */
-    vrcf::Hand otherHand(const vrcf::Hand hand)
+    input::Hand otherHand(const input::Hand hand)
     {
         switch (hand) {
-        case vrcf::Hand::Primary:
-            return vrcf::Hand::Offhand;
-        case vrcf::Hand::Offhand:
-            return vrcf::Hand::Primary;
-        case vrcf::Hand::Right:
-            return vrcf::Hand::Left;
-        case vrcf::Hand::Left:
+        case input::Hand::Primary:
+            return input::Hand::Offhand;
+        case input::Hand::Offhand:
+            return input::Hand::Primary;
+        case input::Hand::Right:
+            return input::Hand::Left;
+        case input::Hand::Left:
         default:
-            return vrcf::Hand::Right;
+            return input::Hand::Right;
         }
     }
 
     /**
      * The same binding on the other hand, including a modifier pinned to a specific hand.
      */
-    vrcf::InputBinding onOtherHand(const vrcf::InputBinding& binding)
+    input::InputBinding onOtherHand(const input::InputBinding& binding)
     {
         auto mirrored = binding;
         mirrored.hand = otherHand(binding.hand);
@@ -72,13 +75,13 @@ namespace
      */
     bool hasWeaponToMountLightOn()
     {
-        return !ImFl::FlashlightState::isRuntimeLocationOverrideActive() || f4vr::isNodeVisible(f4vr::getWeaponNode());
+        return !ImFl::FlashlightState::isRuntimeLocationOverrideActive() || RE::NiNodeUtils::IsVisible(game::getWeaponNode());
     }
 
     /**
      * Publish a fired gesture as the devbench "gesture" event, with where it left the light.
      */
-    void emitGestureEvent(const char* gesture, const vrcf::Hand hand)
+    void emitGestureEvent(const char* gesture, const input::Hand hand)
     {
         f4cf::devbench::emit("gesture", [&] {
             return nlohmann::json{
@@ -98,7 +101,7 @@ namespace ImFl
           _headSphere("ImFl_HeadActivate"),
           _primaryHandSphere("ImFl_PrimaryHandActivate")
     {
-        _wasInPowerArmor = f4vr::isInPowerArmor();
+        _wasInPowerArmor = game::isInPowerArmor();
 
         // initial setup of flashlight location and values
         FlashlightState::refreshFlashlightLocation();
@@ -199,7 +202,7 @@ namespace ImFl
      */
     void Flashlight::handlePowerArmorTransition()
     {
-        const bool isInPowerArmor = f4vr::isInPowerArmor();
+        const bool isInPowerArmor = game::isInPowerArmor();
         if (isInPowerArmor != _wasInPowerArmor) {
             _wasInPowerArmor = isInPowerArmor;
             _bodyFlashlightMesh.invalidate();
@@ -232,10 +235,10 @@ namespace ImFl
         if (!g_config.flipReversedWandMovement || _gesturesBlockedByMenu || !Utils::isFlashlightOn() || FlashlightState::flashlightLocation != FlashlightLocation::InOffhand) {
             return;
         }
-        if (const auto lightNode = f4vr::getFirstChild(f4vr::getVRPlayerNodes()->headLightParentNode)) {
+        if (const auto lightNode = RE::NiNodeUtils::GetFirstChild(game::getVRPlayerNodes()->headLightParentNode)) {
             // this codebase keeps world rotations transposed: row 0 of `rotate` is where local +X (the beam) points
             const auto& rotation = lightNode->world.rotate;
-            f4vr::WandMovement::alignTo("ImFl_WandMovement", RE::NiPoint3(rotation.entry[0][0], rotation.entry[0][1], rotation.entry[0][2]));
+            game::WandMovement::alignTo("ImFl_WandMovement", RE::NiPoint3(rotation.entry[0][0], rotation.entry[0][1], rotation.entry[0][2]));
         }
     }
 
@@ -266,7 +269,7 @@ namespace ImFl
      */
     bool Flashlight::isBodyStowEnabled() const
     {
-        return g_config.showFlashlightOnBody && !_flashlightUnavailable && f4vr::getRootNode() != nullptr;
+        return g_config.showFlashlightOnBody && !_flashlightUnavailable && game::getRootNode() != nullptr;
     }
 
     /**
@@ -298,7 +301,7 @@ namespace ImFl
                 .bindingIconStyle = &g_config.bodyActivation.bindingIconStyle,
                 .config = &g_config.bodyActivation,
             },
-            [](const vrcf::InputBinding& binding) {
+            [](const input::InputBinding& binding) {
                 bodyGrab(binding.hand);
                 return true;
             });
@@ -330,7 +333,7 @@ namespace ImFl
     {
         const bool on = Utils::isFlashlightOn();
         const auto location = FlashlightState::flashlightLocation;
-        const bool weaponInPrimaryHand = f4vr::isWeaponDrawn() && !WeaponGripHandler::isPrimaryHandFreeOfWeapon();
+        const bool weaponInPrimaryHand = game::isWeaponDrawn() && !WeaponGripHandler::isPrimaryHandFreeOfWeapon();
         const bool offhandTapActive = !WeaponGripHandler::isOffhandHoldingWeapon() &&
             (location == FlashlightLocation::InOffhand || location == FlashlightLocation::OnWeapon || FlashlightState::isHeadMountedFlashlight() ||
                 (location == FlashlightLocation::InPrimaryHand && !on));
@@ -339,8 +342,8 @@ namespace ImFl
             (location == FlashlightLocation::InPrimaryHand || location == FlashlightLocation::OnWeapon || FlashlightState::isHeadMountedFlashlight() ||
                 (location == FlashlightLocation::InOffhand && !on));
         return {
-            .primary = offhandTapActive ? WeaponGripHandler::adjustBindingForInputRemap(g_config.bodyActivation.primary) : vrcf::VRControllersManager::DisabledBinding,
-            .secondary = primaryTapActive ? WeaponGripHandler::adjustBindingForInputRemap(g_config.bodyActivation.secondary) : vrcf::VRControllersManager::DisabledBinding,
+            .primary = offhandTapActive ? WeaponGripHandler::adjustBindingForInputRemap(g_config.bodyActivation.primary) : input::DISABLED_BINDING,
+            .secondary = primaryTapActive ? WeaponGripHandler::adjustBindingForInputRemap(g_config.bodyActivation.secondary) : input::DISABLED_BINDING,
         };
     }
 
@@ -348,9 +351,9 @@ namespace ImFl
      * Body grab fired by a hand: returns the light (off) when it is already held in that hand, otherwise grabs
      * it into that hand (turning it on).
      */
-    void Flashlight::bodyGrab(const vrcf::Hand hand)
+    void Flashlight::bodyGrab(const input::Hand hand)
     {
-        const auto newLocation = f4vr::isPrimaryHand(hand) ? FlashlightLocation::InPrimaryHand : FlashlightLocation::InOffhand;
+        const auto newLocation = game::isPrimaryHand(hand) ? FlashlightLocation::InPrimaryHand : FlashlightLocation::InOffhand;
         if (Utils::isFlashlightOn() && FlashlightState::flashlightLocation == newLocation) {
             logger::info("Returning flashlight to body from {} hand", Utils::getHandLabel(hand));
             Utils::turnFlashlightOff();
@@ -359,7 +362,7 @@ namespace ImFl
                 Utils::getHandLabel(hand),
                 Utils::isFlashlightOn() ? "on" : "off",
                 FlashlightState::getFlashlightLocationLabel(FlashlightState::flashlightLocation));
-            FlashlightState::switchFlashlightConfigLocation(f4vr::isPrimaryHand(hand) ? FlashlightConfigLocation::InPrimaryHand : FlashlightConfigLocation::InOffhand);
+            FlashlightState::switchFlashlightConfigLocation(game::isPrimaryHand(hand) ? FlashlightConfigLocation::InPrimaryHand : FlashlightConfigLocation::InOffhand);
             Utils::turnFlashlightOn();
         }
         emitGestureEvent("bodyGrab", hand);
@@ -397,7 +400,7 @@ namespace ImFl
                 .bindingIconStyle = &g_config.headActivation.bindingIconStyle,
                 .config = &g_config.headActivation,
             },
-            [&](const vrcf::InputBinding& binding) {
+            [&](const input::InputBinding& binding) {
                 if (binding == bindings.secondary) {
                     headToHand(binding.hand);
                 } else {
@@ -415,7 +418,7 @@ namespace ImFl
         return {
             .name = "head",
             .sphere = &_headSphere,
-            .node = f4vr::getVRPlayerNodes()->hmdNode,
+            .node = game::getVRPlayerNodes()->hmdNode,
             .zone = g_config.headActivation.zone,
             .enabled = !_gesturesBlockedByMenu && !_flashlightUnavailable,
             .bindings = getHeadBindings(),
@@ -429,7 +432,7 @@ namespace ImFl
      */
     Flashlight::GestureBindings Flashlight::getHeadBindings()
     {
-        const auto gestureBinding = [](const vrcf::InputBinding& binding) {
+        const auto gestureBinding = [](const input::InputBinding& binding) {
             const auto handBinding = WeaponGripHandler::isPrimaryHandFreeOfWeapon() ? onOtherHand(binding) : binding;
             return WeaponGripHandler::adjustBindingForInputRemap(handBinding);
         };
@@ -443,15 +446,15 @@ namespace ImFl
         const bool headTapActive = RestrictionHandler::isHeadFlashlightAllowed() || (Utils::isFlashlightOn() && FlashlightState::isHeadMountedFlashlight());
 
         return {
-            .primary = headTapActive ? gestureBinding(g_config.headActivation.primary) : vrcf::VRControllersManager::DisabledBinding,
-            .secondary = headToOffhandActive ? gestureBinding(g_config.headActivation.secondary) : vrcf::VRControllersManager::DisabledBinding,
+            .primary = headTapActive ? gestureBinding(g_config.headActivation.primary) : input::DISABLED_BINDING,
+            .secondary = headToOffhandActive ? gestureBinding(g_config.headActivation.secondary) : input::DISABLED_BINDING,
         };
     }
 
     /**
      * Head tap: puts the light on the head - on from off, switched there from a hand, or off when already head-mounted.
      */
-    void Flashlight::headTap(const vrcf::Hand hand)
+    void Flashlight::headTap(const input::Hand hand)
     {
         if (!Utils::isFlashlightOn()) {
             logger::info("Turning flashlight ON on head");
@@ -470,10 +473,10 @@ namespace ImFl
     /**
      * Head long-press: pulls the head-mounted light into the hand that pressed.
      */
-    void Flashlight::headToHand(const vrcf::Hand hand)
+    void Flashlight::headToHand(const input::Hand hand)
     {
         logger::info("Switching flashlight from head to {} hand", Utils::getHandLabel(hand));
-        FlashlightState::switchFlashlightConfigLocation(f4vr::isPrimaryHand(hand) ? FlashlightConfigLocation::InPrimaryHand : FlashlightConfigLocation::InOffhand);
+        FlashlightState::switchFlashlightConfigLocation(game::isPrimaryHand(hand) ? FlashlightConfigLocation::InPrimaryHand : FlashlightConfigLocation::InOffhand);
         emitGestureEvent("head", hand);
     }
 
@@ -510,7 +513,7 @@ namespace ImFl
                 .bindingIconStyle = &g_config.primaryHandActivation.bindingIconStyle,
                 .config = &g_config.primaryHandActivation,
             },
-            [&](const vrcf::InputBinding& binding) {
+            [&](const input::InputBinding& binding) {
                 if (binding == bindings.secondary) {
                     weaponToOffhand(binding.hand);
                 } else {
@@ -528,7 +531,7 @@ namespace ImFl
     Flashlight::GestureZone Flashlight::getPrimaryHandZone() const
     {
         auto zone = g_config.primaryHandActivation.zone;
-        auto node = f4vr::getPrimaryHandWandNode();
+        auto node = game::getPrimaryHandWandNode();
         if (g_config.weaponFlashlightAnchorPrimaryHandSphereToMesh) {
             const auto [meshNode, meshTransform] = RestrictionHandler::getOnWeaponFlashlightMeshNode();
             if (meshNode) {
@@ -560,7 +563,7 @@ namespace ImFl
         const bool on = Utils::isFlashlightOn();
         const auto location = FlashlightState::flashlightLocation;
 
-        const bool weaponDrawn = f4vr::isWeaponDrawn();
+        const bool weaponDrawn = game::isWeaponDrawn();
         const bool weaponCanHoldLight = RestrictionHandler::isWeaponFlashlightAllowed();
         const bool primaryHandUsable = !RestrictionHandler::isWeaponEquipped() || weaponCanHoldLight;
 
@@ -578,9 +581,8 @@ namespace ImFl
         const bool weaponToOffhandActive = !offhandOnWeapon && on && location == FlashlightLocation::OnWeapon;
 
         return {
-            .primary = tapActive ? WeaponGripHandler::adjustBindingForInputRemap(g_config.primaryHandActivation.primary) : vrcf::VRControllersManager::DisabledBinding,
-            .secondary =
-                weaponToOffhandActive ? WeaponGripHandler::adjustBindingForInputRemap(g_config.primaryHandActivation.secondary) : vrcf::VRControllersManager::DisabledBinding,
+            .primary = tapActive ? WeaponGripHandler::adjustBindingForInputRemap(g_config.primaryHandActivation.primary) : input::DISABLED_BINDING,
+            .secondary = weaponToOffhandActive ? WeaponGripHandler::adjustBindingForInputRemap(g_config.primaryHandActivation.secondary) : input::DISABLED_BINDING,
         };
     }
 
@@ -588,7 +590,7 @@ namespace ImFl
      * Primary-hand tap: offhand -> primary hand (empty) or -> weapon (weapon drawn), primary hand -> offhand,
      * head -> weapon, weapon -> off. From off it turns the light on at the weapon, the only place it is fed from off.
      */
-    void Flashlight::primaryHandTap(const vrcf::Hand hand)
+    void Flashlight::primaryHandTap(const input::Hand hand)
     {
         if (!Utils::isFlashlightOn()) {
             logger::info("Turning flashlight ON on weapon");
@@ -611,7 +613,7 @@ namespace ImFl
     /**
      * Primary-hand long-press: pulls the on-weapon light back to the offhand.
      */
-    void Flashlight::weaponToOffhand(const vrcf::Hand hand)
+    void Flashlight::weaponToOffhand(const input::Hand hand)
     {
         logger::info("Switching flashlight from weapon to offhand");
         FlashlightState::switchFlashlightConfigLocation(FlashlightConfigLocation::InOffhand);
@@ -649,7 +651,7 @@ namespace ImFl
             return;
         }
 
-        if (vrcf::VRControllers.check(binding)) {
+        if (input::controllers().check(binding)) {
             weaponToggle(binding.hand);
         }
     }
@@ -657,10 +659,10 @@ namespace ImFl
     /**
      * Two-handed toggle: turns the weapon light on or off.
      */
-    void Flashlight::weaponToggle(const vrcf::Hand hand)
+    void Flashlight::weaponToggle(const input::Hand hand)
     {
         logger::info("Toggle weapon flashlight in two-handed grip");
-        f4vr::togglePipboyLight(f4vr::getPlayer());
+        game::getPlayer()->TogglePipBoyLight(false);
         emitGestureEvent("weaponToggle", hand);
     }
 
@@ -680,8 +682,8 @@ namespace ImFl
         constexpr auto NOT_FED = "not fed in this state, or its binding is unset";
 
         // the binding the frame would feed for this gesture, and the action it fires
-        auto binding = vrcf::VRControllersManager::DisabledBinding;
-        void (*action)(vrcf::Hand) = nullptr;
+        auto binding = input::DISABLED_BINDING;
+        void (*action)(input::Hand) = nullptr;
         switch (gesture) {
         case SimulatedGesture::BodyGrabOffhand:
         case SimulatedGesture::BodyGrabPrimaryHand: {
@@ -746,7 +748,7 @@ namespace ImFl
     void Flashlight::adjustFlashlightTransformToHandOrHead(const RE::NiAVObject* inHandLightAnchor)
     {
         F4CF_PERF_FUNCTION();
-        const auto lightNode = f4vr::getFirstChild(f4vr::getVRPlayerNodes()->headLightParentNode);
+        const auto lightNode = RE::NiNodeUtils::GetFirstChild(game::getVRPlayerNodes()->headLightParentNode);
         if (!lightNode) {
             return;
         }
@@ -757,7 +759,7 @@ namespace ImFl
 
         if (!FlashlightState::isHeadMountedFlashlight()) {
             // update world transforms after reverting to original
-            f4vr::updateTransforms(lightNode);
+            RE::NiNodeUtils::UpdateTransformFromParent(lightNode);
 
             const RE::NiAVObject* attachNode;
             RE::NiMatrix3 rotationOffset;
@@ -770,7 +772,7 @@ namespace ImFl
                     rotationOffset = g_config.weaponFlashlightMountTransform.rotate;
                     positionOffset = g_config.weaponFlashlightMountTransform.translate;
                 } else {
-                    attachNode = f4vr::getWeaponNode();
+                    attachNode = game::getWeaponNode();
                     rotationOffset = MatrixUtils::getMatrixFromEulerAnglesDegrees(90, 0, -90);
                     positionOffset = RE::NiPoint3(15.0f, 4.0f, -4.0f);
                 }
@@ -782,7 +784,7 @@ namespace ImFl
             } else {
                 // In-hand without the model, or the on-weapon config preview with no weapon in hand (see hasWeaponToMountLightOn).
                 const bool isOffhand = FlashlightState::flashlightLocation == FlashlightLocation::InOffhand;
-                attachNode = isOffhand ? f4vr::getOffhandWandNode() : f4vr::getPrimaryHandWandNode();
+                attachNode = isOffhand ? game::getOffhandWandNode() : game::getPrimaryHandWandNode();
                 const auto& handTransform = g_config.getFlashlightInHandLightTransform(isOffhand, FlashlightState::flashlightGripStyle);
                 rotationOffset = handTransform.rotate;
                 // not clear to me why I need to manipulate the offset this way, but it works (need to dig into it)
@@ -808,13 +810,13 @@ namespace ImFl
     void Flashlight::onWeaponTransformFinalized()
     {
         F4CF_PERF_FUNCTION();
-        if (FlashlightState::flashlightLocation != FlashlightLocation::OnWeapon || !Utils::isFlashlightOn() || !f4vr::getWeaponNode()) {
+        if (FlashlightState::flashlightLocation != FlashlightLocation::OnWeapon || !Utils::isFlashlightOn() || !game::getWeaponNode()) {
             return;
         }
         // on-weapon only, so no in-hand anchor
         adjustFlashlightTransformToHandOrHead(nullptr);
-        if (const auto lightNode = f4vr::getFirstChild(f4vr::getVRPlayerNodes()->headLightParentNode)) {
-            f4vr::updateTransforms(lightNode);
+        if (const auto lightNode = RE::NiNodeUtils::GetFirstChild(game::getVRPlayerNodes()->headLightParentNode)) {
+            RE::NiNodeUtils::UpdateTransformFromParent(lightNode);
         }
     }
 
@@ -845,7 +847,7 @@ namespace ImFl
         }
 
         if (Utils::isVRFPSStabilizerModInstalled()) {
-            f4vr::showNotification(
+            game::showNotification(
                 "Warning: VR FPS Stabilizer mod detected.\nIt conflicts with flashlight shadows.\nDisable the mod or turn shadows off in Immersive Flashlight VR config.");
             _lastVRFPSStabilizerWarningTime = nowMillis();
         }

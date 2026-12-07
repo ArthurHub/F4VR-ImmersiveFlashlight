@@ -3,8 +3,8 @@
 How the game builds, removes and uses the Pip-Boy light the mod drives; why opening the Pip-Boy turned
 it off; and how the mod changes beam values on the light that is already on instead of turning it off
 and on. Implemented in `src/LiveLight.{h,cpp}` (refresh), `Utils::updateKeepFlashlightOnInPipboy()`
-(Pip-Boy patch) and `FlashlightState::refreshLightValues()`, with the engine entry points in the
-framework's `f4vr/F4VROffsets.h`.
+(Pip-Boy patch) and `FlashlightState::refreshLightValues()`, with the engine entry points in
+CommonLibF4VR (`RE::PlayerCharacter`, `RE::BSLight`, `RE::VRHookSites`).
 
 Every address is **Fallout4VR.exe 1.2.72** (image base `0x140000000`). They come from static
 disassembly of the binary, with names from the VR address library (`fo4_database.csv` in
@@ -13,8 +13,8 @@ _italics_ have no address-library name and are named here for what the code does
 
 ## 1. How the game builds the light
 
-`PlayerCharacter::TogglePipboyLight` (AddressLib 520007, `0x140f27720`, the framework's
-`f4vr::togglePipboyLight`) is three steps: `UIUtils::PlayMenuSound("UIPipBoyLightOn"/"Off")`,
+`PlayerCharacter::TogglePipboyLight` (AddressLib 520007, `0x140f27720`, CommonLibF4VR's
+`PlayerCharacter::TogglePipBoyLight`) is three steps: `UIUtils::PlayMenuSound("UIPipBoyLightOn"/"Off")`,
 `PlayerCharacter::ShowPipboyLight(!on, false)`, and
 `BSInputDeviceManager::SetInputDeviceLightState(2, on)` (the gamepad light bar).
 

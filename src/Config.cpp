@@ -8,8 +8,8 @@
 #include <sstream>
 
 #include "Utils.h"
-#include "common/MatrixUtils.h"
-#include "render/PrimitiveDraw.h"
+#include "core/common/MatrixUtils.h"
+#include "core/render/PrimitiveDraw.h"
 
 using namespace common;
 
@@ -434,10 +434,10 @@ namespace ImFl
         grabSphereDefault.scale = 20.0f;
         bodyActivation = loadWandActivationConfig(config,
             SECTION_BODY_ACTIVATION_SPHERE,
-            f4vr::WandActivationConfig{
+            game::WandActivationConfig{
                 .zone = grabSphereDefault,
-                .primary = { .hand = vrcf::Hand::Offhand, .type = vrcf::ActivationType::Tap, .button = vr::k_EButton_SteamVR_Trigger, .suppress = true },
-                .secondary = { .hand = vrcf::Hand::Primary, .type = vrcf::ActivationType::Tap, .button = vr::k_EButton_SteamVR_Trigger, .suppress = true },
+                .primary = { .hand = input::Hand::Offhand, .type = input::ActivationType::Tap, .button = vr::k_EButton_SteamVR_Trigger, .suppress = true },
+                .secondary = { .hand = input::Hand::Primary, .type = input::ActivationType::Tap, .button = vr::k_EButton_SteamVR_Trigger, .suppress = true },
                 .iconStyle = { .texture = FLASHLIGHT_ICON },
             });
 
@@ -445,11 +445,11 @@ namespace ImFl
         headSphereDefault.scale = 24.0f;
         headActivation = loadWandActivationConfig(config,
             SECTION_HEAD_ACTIVATION_SPHERE,
-            f4vr::WandActivationConfig{
+            game::WandActivationConfig{
                 .zone = headSphereDefault,
-                .primary = { .hand = vrcf::Hand::Offhand, .type = vrcf::ActivationType::Tap, .button = vr::k_EButton_SteamVR_Trigger, .suppress = true },
-                .secondary = { .hand = vrcf::Hand::Offhand, .type = vrcf::ActivationType::LongPress, .button = vr::k_EButton_SteamVR_Trigger, .suppress = true },
-                .showIcon = f4vr::ActivationSphereVisibility::Never,
+                .primary = { .hand = input::Hand::Offhand, .type = input::ActivationType::Tap, .button = vr::k_EButton_SteamVR_Trigger, .suppress = true },
+                .secondary = { .hand = input::Hand::Offhand, .type = input::ActivationType::LongPress, .button = vr::k_EButton_SteamVR_Trigger, .suppress = true },
+                .showIcon = game::ActivationSphereVisibility::Never,
                 .iconStyle = { .texture = HAND_ICON },
             });
 
@@ -457,16 +457,16 @@ namespace ImFl
         primaryHandSphereDefault.scale = 20.0f;
         primaryHandActivation = loadWandActivationConfig(config,
             SECTION_PRIMARY_HAND_ACTIVATION_SPHERE,
-            f4vr::WandActivationConfig{
+            game::WandActivationConfig{
                 .zone = primaryHandSphereDefault,
-                .primary = { .hand = vrcf::Hand::Offhand, .type = vrcf::ActivationType::Tap, .button = vr::k_EButton_SteamVR_Trigger, .suppress = true },
-                .secondary = { .hand = vrcf::Hand::Offhand, .type = vrcf::ActivationType::LongPress, .button = vr::k_EButton_SteamVR_Trigger, .suppress = true },
+                .primary = { .hand = input::Hand::Offhand, .type = input::ActivationType::Tap, .button = vr::k_EButton_SteamVR_Trigger, .suppress = true },
+                .secondary = { .hand = input::Hand::Offhand, .type = input::ActivationType::LongPress, .button = vr::k_EButton_SteamVR_Trigger, .suppress = true },
                 .iconStyle = { .texture = FLASHLIGHT_ICON },
             });
         toggleWeaponFlashlightTwoHandedBinding = getInputBindingValue(config,
             SECTION_WEAPON_MOUNT,
             "kToggleWeaponFlashlightTwoHandedBinding",
-            vrcf::InputBinding{ .hand = vrcf::Hand::Offhand, .type = vrcf::ActivationType::Tap, .button = vr::k_EButton_SteamVR_Trigger });
+            input::InputBinding{ .hand = input::Hand::Offhand, .type = input::ActivationType::Tap, .button = vr::k_EButton_SteamVR_Trigger });
 
         disableVanillaFlashlightToggle = config[DEFAULT_SECTION]["bDisableVanillaFlashlightToggle"].value_or(false);
         keepFlashlightOnInPipboy = config[DEFAULT_SECTION]["bKeepFlashlightOnInPipboy"].value_or(true);

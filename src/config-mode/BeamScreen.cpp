@@ -6,16 +6,17 @@
 #include "FlashlightState.h"
 #include "Utils.h"
 #include "api/FRIKApi.h"
-#include "f4vr/PlayerNodes.h"
-#include "modsconfig/ModsConfigFO4Api.h"
-#include "vrcf/VRControllersManager.h"
-#include "vrcf/VRControllersSuppressor.h"
-#include "vrui/BindingPrompt.h"
-#include "vrui/UIButtonPanel.h"
-#include "vrui/UIManager.h"
-#include "vrui/UITextPanel.h"
-#include "vrui/UIToggleButtonPanel.h"
-#include "vrui/UIToggleGroupContainer.h"
+#include "core/game/PlayerNodes.h"
+#include "core/modsconfig/ModsConfigFO4Api.h"
+#include "vr/input/VRControllersHaptic.h"
+#include "vr/input/VRControllersManager.h"
+#include "vr/input/VRControllersSuppressor.h"
+#include "vr/vrui/BindingPrompt.h"
+#include "vr/vrui/UIButtonPanel.h"
+#include "vr/vrui/UIManager.h"
+#include "vr/vrui/UITextPanel.h"
+#include "vr/vrui/UIToggleButtonPanel.h"
+#include "vr/vrui/UIToggleGroupContainer.h"
 
 using namespace vrui;
 using namespace common;
@@ -45,7 +46,7 @@ namespace
 
     // even padding top and bottom: the first and last rows' prompts reach past their text to the padding
     constexpr UIPanelStyle BEAM_VALUES_PANEL_STYLE = [] {
-        auto style = F4VR_PANEL_STYLE;
+        auto style = F4CF_PANEL_STYLE;
         style.padding = { .top = 0.08f, .right = 0.3f, .bottom = 0.08f, .left = 0.3f };
         return style;
     }();
@@ -53,9 +54,9 @@ namespace
     /**
      * The thumbstick push of one hand along one axis, as the beam tuning reads it, for its prompt icon.
      */
-    vrcf::InputBinding tuningStick(const vrcf::Hand hand, const vrcf::Direction direction)
+    input::InputBinding tuningStick(const input::Hand hand, const input::Direction direction)
     {
-        return vrcf::InputBinding{ .hand = hand, .type = vrcf::ActivationType::AxisDirection, .axis = vrcf::Axis::Thumbstick, .direction = direction };
+        return input::InputBinding{ .hand = hand, .type = input::ActivationType::AxisDirection, .axis = input::Axis::Thumbstick, .direction = direction };
     }
 
     struct ColorOption
@@ -133,7 +134,7 @@ namespace
                 logger::warn("Beam value '{}' is not taken by the config menu, and is not kept", id);
                 if (!refusedEditsNotified) {
                     refusedEditsNotified = true;
-                    f4vr::showNotification("Beam changes can't be kept:\nopen the beam tuning from Mods Config");
+                    game::showNotification("Beam changes can't be kept:\nopen the beam tuning from Mods Config");
                 }
             }
         }
@@ -141,14 +142,14 @@ namespace
 
     void loadGoboTextureFiles()
     {
-        const fs::path pathBase{ R"(data\Textures\ImmersiveFlashlightVR\Gobos)" };
+        const std::filesystem::path pathBase{ R"(data\Textures\ImmersiveFlashlightVR\Gobos)" };
         goboTextureFilePaths.clear();
 
         try {
-            if (!fs::exists(pathBase) || !fs::is_directory(pathBase)) {
+            if (!std::filesystem::exists(pathBase) || !std::filesystem::is_directory(pathBase)) {
                 logger::warn("Gobo texture directory not found: {}", pathBase.string());
             } else {
-                for (const auto& entry : fs::directory_iterator(pathBase)) {
+                for (const auto& entry : std::filesystem::directory_iterator(pathBase)) {
                     if (!entry.is_regular_file()) {
                         continue;
                     }
@@ -164,7 +165,7 @@ namespace
                     goboTextureFilePaths.emplace_back(fullPath.string());
                 }
             }
-        } catch (const fs::filesystem_error& e) {
+        } catch (const std::filesystem::filesystem_error& e) {
             logger::warn("Failed to enumerate gobo texture files in {}: {}", pathBase.string(), e.what());
         }
 
@@ -233,10 +234,10 @@ namespace ImFl::config
         }
 
         // unblock player input if needed
-        vrcf::VRControllersSuppress.release(CONTROLLERS_SUPRESS_KEY);
+        input::suppressor().release(CONTROLLERS_SUPRESS_KEY);
 
         // release the UI
-        g_uiManager->detachElement(_ui, true);
+        vrui::uiManager().detachElement(_ui, true);
         _ui.reset();
         _beamTuningTglBtn.reset();
         _onHeadFLBtn.reset();
@@ -266,9 +267,9 @@ namespace ImFl::config
             return;
         }
 
-        _ui->setPosition(0, 0, f4vr::isNodeVisible(f4vr::getWeaponNode()) ? 6.0f : 0.0f);
+        _ui->setPosition(0, 0, RE::NiNodeUtils::IsVisible(game::getWeaponNode()) ? 6.0f : 0.0f);
 
-        vrcf::VRControllersSuppress.setAllSuppressed(CONTROLLERS_SUPRESS_KEY, _beamTuningTglBtn->isToggleOn());
+        input::suppressor().setAllSuppressed(CONTROLLERS_SUPRESS_KEY, _beamTuningTglBtn->isToggleOn());
 
         setFlashlightButtonsToggleStateByLocation();
 
@@ -291,28 +292,28 @@ namespace ImFl::config
             return;
         }
 
-        const auto primaryDirection = vrcf::VRControllers.getThumbstickPressedDirection(vrcf::Hand::Primary, 0.8f, 0.5f);
-        const auto offhandDirection = vrcf::VRControllers.getThumbstickPressedDirection(vrcf::Hand::Offhand, 0.8f, 0.5f);
+        const auto primaryDirection = input::controllers().getThumbstickPressedDirection(input::Hand::Primary, 0.8f, 0.5f);
+        const auto offhandDirection = input::controllers().getThumbstickPressedDirection(input::Hand::Offhand, 0.8f, 0.5f);
 
         if (primaryDirection.has_value()) {
-            vrcf::VRHaptics.trigger(vrcf::Hand::Primary, vrcf::HapticPattern::Tick);
+            input::haptics().trigger(input::Hand::Primary, input::HapticPattern::Tick);
             switch (primaryDirection.value()) {
-            case vrcf::Direction::Up:
+            case input::Direction::Up:
                 *FlashlightState::flashlightFade = fminf(*FlashlightState::flashlightFade + 0.1f, 4.0f);
                 markValueTuned(TunedValue::Intensity);
                 handOverBeamValues({ FlashlightBeamValue::Fade });
                 break;
-            case vrcf::Direction::Down:
+            case input::Direction::Down:
                 *FlashlightState::flashlightFade = fmaxf(*FlashlightState::flashlightFade - 0.1f, 0.2f);
                 markValueTuned(TunedValue::Intensity);
                 handOverBeamValues({ FlashlightBeamValue::Fade });
                 break;
-            case vrcf::Direction::Right:
+            case input::Direction::Right:
                 *FlashlightState::flashlightRadius = min(*FlashlightState::flashlightRadius + 200, 10000);
                 markValueTuned(TunedValue::Distance);
                 handOverBeamValues({ FlashlightBeamValue::Radius });
                 break;
-            case vrcf::Direction::Left:
+            case input::Direction::Left:
                 *FlashlightState::flashlightRadius = max(*FlashlightState::flashlightRadius - 200, 1000);
                 markValueTuned(TunedValue::Distance);
                 handOverBeamValues({ FlashlightBeamValue::Radius });
@@ -322,14 +323,14 @@ namespace ImFl::config
         }
 
         if (offhandDirection.has_value()) {
-            if (offhandDirection.value() == vrcf::Direction::Up) {
-                vrcf::VRHaptics.trigger(vrcf::Hand::Offhand, vrcf::HapticPattern::Tick);
+            if (offhandDirection.value() == input::Direction::Up) {
+                input::haptics().trigger(input::Hand::Offhand, input::HapticPattern::Tick);
                 *FlashlightState::flashlightFov = fminf(*FlashlightState::flashlightFov + 5, 150);
                 markValueTuned(TunedValue::Spread);
                 handOverBeamValues({ FlashlightBeamValue::Fov });
                 FlashlightState::refreshLightValues(LightRefreshMode::InPlace);
-            } else if (offhandDirection.value() == vrcf::Direction::Down) {
-                vrcf::VRHaptics.trigger(vrcf::Hand::Offhand, vrcf::HapticPattern::Tick);
+            } else if (offhandDirection.value() == input::Direction::Down) {
+                input::haptics().trigger(input::Hand::Offhand, input::HapticPattern::Tick);
                 *FlashlightState::flashlightFov = fmaxf(*FlashlightState::flashlightFov - 5, 5);
                 markValueTuned(TunedValue::Spread);
                 handOverBeamValues({ FlashlightBeamValue::Fov });
@@ -352,7 +353,7 @@ namespace ImFl::config
      * and the thumbstick push that tunes it at the right edge. The value and its prompt are highlighted
      * while it is the one the last thumbstick adjustment changed.
      */
-    vrui::TextRow BeamScreen::beamValueRow(const std::string_view label, const std::string& value, const TunedValue tunedValue, const vrcf::InputBinding& stick) const
+    vrui::TextRow BeamScreen::beamValueRow(const std::string_view label, const std::string& value, const TunedValue tunedValue, const input::InputBinding& stick) const
     {
         const auto highlighted = tunedValue == _lastTunedValue && nowMillis() - _lastTunedValueTime < TUNED_VALUE_HIGHLIGHT_MS;
         const auto color = highlighted ? std::optional(render::colors::Yellow) : std::nullopt;
@@ -430,7 +431,7 @@ namespace ImFl::config
      */
     void BeamScreen::resetConfig()
     {
-        f4vr::showNotification(std::format("{} flashlight beam values reset to default", getFlashlightLocationLabel(FlashlightState::flashlightLocation)));
+        game::showNotification(std::format("{} flashlight beam values reset to default", getFlashlightLocationLabel(FlashlightState::flashlightLocation)));
         g_config.resetFlashlightValuesToDefault(FlashlightState::flashlightLocation);
         handOverBeamValues({ FlashlightBeamValue::Fade, FlashlightBeamValue::Radius, FlashlightBeamValue::Fov, FlashlightBeamValue::Color, FlashlightBeamValue::GoboPath });
         FlashlightState::refreshLightValues(LightRefreshMode::InPlace);
@@ -458,8 +459,8 @@ namespace ImFl::config
      */
     void BeamScreen::switchingToOnWeaponConfig()
     {
-        if (!f4vr::isNodeVisible(f4vr::getWeaponNode())) {
-            f4vr::showNotification("No weapon in hand,\nshowing the on-weapon beam from the primary hand");
+        if (!RE::NiNodeUtils::IsVisible(game::getWeaponNode())) {
+            game::showNotification("No weapon in hand,\nshowing the on-weapon beam from the primary hand");
         }
         setConfigModeFlashlightLocation(FlashlightLocation::OnWeapon);
     }
@@ -549,15 +550,15 @@ namespace ImFl::config
             rows.push_back(beamValueRow("INTENSITY",
                 std::format("{:.1f}", *FlashlightState::flashlightFade),
                 TunedValue::Intensity,
-                tuningStick(vrcf::Hand::Primary, vrcf::Direction::UpDown)));
+                tuningStick(input::Hand::Primary, input::Direction::UpDown)));
             rows.push_back(beamValueRow("DISTANCE",
                 std::format("{}", *FlashlightState::flashlightRadius),
                 TunedValue::Distance,
-                tuningStick(vrcf::Hand::Primary, vrcf::Direction::RightLeft)));
+                tuningStick(input::Hand::Primary, input::Direction::RightLeft)));
             rows.push_back(beamValueRow("SPREAD",
                 std::format("{:.0f}\xC2\xB0", *FlashlightState::flashlightFov),
                 TunedValue::Spread,
-                tuningStick(vrcf::Hand::Offhand, vrcf::Direction::UpDown)));
+                tuningStick(input::Hand::Offhand, input::Direction::UpDown)));
         });
 
         // the preset buttons and the values panel share the middle of the row, one pair or the other showing
@@ -585,7 +586,7 @@ namespace ImFl::config
         updateBeamTuningPanelVisibility();
 
         const auto footer = std::make_shared<UITextPanel>("ImFl_BeamFooter");
-        footer->setStyle(F4VR_PANEL_STYLE);
+        footer->setStyle(F4CF_PANEL_STYLE);
         footer->setTextHeight(0.22f);
         footer->setContent([](std::vector<TextRow>& rows) {
             rows.emplace_back("TUNE VALUES SEPARATELY PER LOCATION");
@@ -597,7 +598,7 @@ namespace ImFl::config
         row4Container->addElement(footer);
 
         const auto header = std::make_shared<UITextPanel>("ImFl_Title");
-        header->setStyle(UIPanelStyle{ .color = F4VR_PANEL_STYLE.color });
+        header->setStyle(UIPanelStyle{ .color = F4CF_PANEL_STYLE.color });
         header->setTextHeight(0.5f);
         header->setContent([](std::vector<TextRow>& rows) { rows.emplace_back("IMMERSIVE FLASHLIGHT: CONFIG", std::nullopt, f4cf::render::TextDecoration::Underline); });
 
@@ -608,7 +609,7 @@ namespace ImFl::config
         _ui->addElement(_row1ToggleContainer);
         _ui->addElement(header);
 
-        g_uiManager->attachPresetToPrimaryWandTop(_ui, { 0, 0, 0 });
+        vrui::uiManager().attachPresetToPrimaryWandTop(_ui, { 0, 0, 0 });
         FlashlightState::setFlashlightRuntimeLocationOverride(FlashlightState::flashlightLocation);
     }
 }
