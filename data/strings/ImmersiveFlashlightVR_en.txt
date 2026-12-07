@@ -1,5 +1,6 @@
-; Immersive Flashlight VR's English texts, embedded in the DLL (src/ModTexts.cpp). A translation is a copy named
-; ImmersiveFlashlightVR_<language>.txt in Data\Interface\Translations, the text after each tab changed (docs/translating.md).
+; Immersive Flashlight VR's English texts, which the build writes into Data\Interface\Translations with the framework's
+; (src/ModTexts.cpp). A translation is a copy named ImmersiveFlashlightVR_<language>.txt, the text after each tab
+; changed (docs/translating.md).
 ; Each line is a $ token, a tab and the text; a line that is not one, as this one, is skipped. {} is a value the mod
 ; puts in, and \n a line break.
 

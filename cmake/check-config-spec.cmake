@@ -16,7 +16,7 @@ file(REMOVE_RECURSE "${STAGE_DIR}")
 file(MAKE_DIRECTORY "${STAGE_DIR}")
 file(COPY "${ROOT_DIR}/data/mod/" DESTINATION "${STAGE_DIR}")
 include("${FRAMEWORK_DIR}/cmake/strings.cmake")
-f4cf_write_strings_template("${ROOT_DIR}/data/strings/${NAME}_en.txt" "${STAGE_DIR}/Interface/Translations/${NAME}_en.txt")
+f4cf_write_strings("${ROOT_DIR}/data/strings/${NAME}_en.txt" "${STAGE_DIR}/Interface/Translations" ${NAME})
 
 execute_process(
   COMMAND "${FRAMEWORK_DIR}/tools/config-spec-check/ModsConfigSpecCheck.exe"

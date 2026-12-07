@@ -4,8 +4,3 @@
 #define IDR_CONFIG 101
 
 IDR_CONFIG RCDATA "@ROOT_DIR@/data/config/ImmersiveFlashlightVR.toml"
-
-// The English texts, in the game's translation file format (src/ModTexts.cpp)
-#define IDR_STRINGS 102
-
-IDR_STRINGS RCDATA "@ROOT_DIR@/data/strings/ImmersiveFlashlightVR_en.txt"

@@ -67,11 +67,11 @@ cmake --build --preset custom-debug   # or custom-release, or custom-package to 
 
 Set `COPY_PLUGIN_CONFIGURATIONS` in that preset to limit the copy to some build configurations: `all` (the default) or a `;` list such as `"Release"` or `"Debug;RelWithDebInfo"` (case-insensitive).
 
-The copy also writes `Interface\Translations\ImmersiveFlashlightVR_en.txt`, the mod's English texts and the framework's, as the release ships it: Mods Config reads the config spec's `$config.*` tokens from that file, not from the DLL.
+The copy also writes the mod's texts into `Interface\Translations`, as the release ships them: `ImmersiveFlashlightVR_en.txt`, the mod's English with the framework's. The mod reads its texts from there, and Mods Config the config spec's `$config.*` tokens: the DLL embeds no texts, so an install without the file shows the keys.
 
 ### Texts
 
-The texts the player reads are keys of [data/strings/ImmersiveFlashlightVR_en.txt](../data/strings/ImmersiveFlashlightVR_en.txt), one `$key`, a tab and the text per line, `\n` a line break. The DLL embeds the file and shows a key with `common::text(key)` or `notify(key, args...)` ([src/ModTexts.h](../src/ModTexts.h)). The config spec's texts are `$config.*` tokens of the same file. A new or changed text goes in that file, never as a literal in the code or the spec; `cmake -P cmake/check-config-spec.cmake`, which pre-commit runs, reports a token the file lacks. Translators start from the file the release ships: [translating.md](translating.md).
+The texts the player reads are keys of [data/strings/ImmersiveFlashlightVR_en.txt](../data/strings/ImmersiveFlashlightVR_en.txt), one `$key`, a tab and the text per line, `\n` a line break. The build writes the file into the game (see above), and the code shows a key with `common::text(key)` or `notify(key, args...)` ([src/ModTexts.h](../src/ModTexts.h)). The config spec's texts are `$config.*` tokens of the same file. A new or changed text goes in that file, never as a literal in the code or the spec; `cmake -P cmake/check-config-spec.cmake`, which pre-commit runs, reports a token the file lacks. Translators start from the file the release ships: [translating.md](translating.md).
 
 ## Code style
 

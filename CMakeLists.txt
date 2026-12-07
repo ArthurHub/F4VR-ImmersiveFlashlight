@@ -85,7 +85,6 @@ source_group(TREE ${ROOT_DIR} FILES ${headers} ${sources} ${inls})
 # >>> Resource files
 list(APPEND resource_files
   "${ROOT_DIR}/data/config/${NAME}.toml"
-  "${ROOT_DIR}/data/strings/${NAME}_en.txt"
 )
 # NOTE: Additional resources added here
 

@@ -54,7 +54,7 @@ cmake --build --preset package  # versioned .7z of the DLL + data/mod in build/p
 | [NpcDetectionHandler](src/NpcDetectionHandler.cpp) | NPCs react to the beam. See [npc-light-detection.md](docs/tech/npc-light-detection.md). |
 | [BeamScreen](src/config-mode/BeamScreen.cpp) | In-world beam tuning per location, built from framework `vrui` panels. Hands its edits to Mods Config. |
 | [Config](src/Config.cpp) | Typed TOML values, per-location beam settings, hot-reload. |
-| [ModTexts](src/ModTexts.cpp) | Loads the mod's texts into the framework's `common::Texts`; `notify(key, args...)` shows a HUD message by key. |
+| [ModTexts](src/ModTexts.cpp) | Loads the mod's texts from `Interface\Translations` into the framework's `common::Texts`; `notify(key, args...)` shows a HUD message by key. |
 | [devbench](src/devbench/) | The mod's state, events and actions of the `immersiveflashlightvr` devbench tool. |
 
 The framework (`external/F4VR-CommonFramework`) provides `WandActivationSphere`, `vrui`, input bindings, config, Mods Config previews, devbench and perf. Each has a README under `external/F4VR-CommonFramework/src/core/<area>/`, or `src/vr/<area>/` for the VR-only ones (`vrui`, input).
@@ -66,7 +66,7 @@ The framework (`external/F4VR-CommonFramework`) provides `WandActivationSphere`,
 - **Game thread:** engine calls and light refreshes run there. A config reload, even one from the file watcher's thread, is applied in `Flashlight::onFrameUpdate()` (`consumeValuesReloaded()`).
 - **vrui handlers** fire mid-`UIManager` iteration: set a flag and attach or detach in the next frame update.
 - **Handedness:** zones and transforms are authored right-handed, and the caller mirrors them (Z) for a left-handed player.
-- **Texts:** a text the player reads is a key of [data/strings/ImmersiveFlashlightVR_en.txt](data/strings/ImmersiveFlashlightVR_en.txt), never a literal: `common::text(key)` / `common::formatText(key, args...)`, or `notify(key, args...)` for a HUD message. `\n` in a text is a line break. Logs, devbench and debug draw stay in English. Translating: [docs/translating.md](docs/translating.md).
+- **Texts:** a text the player reads is a key of [data/strings/ImmersiveFlashlightVR_en.txt](data/strings/ImmersiveFlashlightVR_en.txt), never a literal: `common::text(key)` / `common::formatText(key, args...)`, or `notify(key, args...)` for a HUD message. `\n` in a text is a line break. The DLL embeds no texts: the build writes the file into the game as `Interface\Translations\ImmersiveFlashlightVR_en.txt` (`f4cf_copy_to_game`'s `STRINGS`, and `f4cf_write_strings` in the packaging), and the mod and Mods Config read it there. Logs, devbench and debug draw stay in English. Translating: [docs/translating.md](docs/translating.md).
 
 ## Config
 
