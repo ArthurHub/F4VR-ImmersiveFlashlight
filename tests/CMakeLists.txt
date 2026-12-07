@@ -1,12 +1,30 @@
 # The mod's unit tests, run with ctest on the build machine with no game, built of the framework's test pieces
-# (external/F4VR-CommonFramework/docs/mod-tests.md). The tests of linked/ are linked with the framework and
-# CommonLibF4. e2e/ is the in-game suite, run with pytest, and not part of these.
+# (external/F4VR-CommonFramework/docs/mod-tests.md). The tests of this folder test the mod's plain-std sources, with
+# no PCH, F4SE or CommonLibF4: keep pure logic in such files, so it is tested this way. The tests of linked/ are linked
+# with the framework and CommonLibF4. e2e/ is the in-game suite, run with pytest, and not part of these.
 # A test file is named *Tests.cpp, its name unique across the folders, and the mod's name and its folder start each
 # test's CTest name ("ImmersiveFlashlightVR: linked: Texts: ..."), the tree of the VS Code Testing panel.
 
 if(NOT TARGET F4CF::test_main)
   message(FATAL_ERROR ">> Catch2 not found for the unit tests. Add \"catch2\" to vcpkg.json, or configure with -DMOD_BUILD_TESTS=OFF.")
 endif()
+
+# >>> The plain-std tests: each source under test is compiled here by itself
+add_executable(${PROJECT_NAME}_tests
+  FlashlightLocationRulesTests.cpp
+  # the plain-std sources under test, as ${SOURCE_DIR}/<file>.cpp
+  ${SOURCE_DIR}/FlashlightLocationRules.cpp
+)
+
+# No link-time optimization, which the framework's test pieces are not compiled for
+set_target_properties(${PROJECT_NAME}_tests PROPERTIES INTERPROCEDURAL_OPTIMIZATION OFF)
+target_compile_features(${PROJECT_NAME}_tests PRIVATE cxx_std_23)
+target_include_directories(${PROJECT_NAME}_tests PRIVATE ${SOURCE_DIR})
+target_compile_options(${PROJECT_NAME}_tests PRIVATE /utf-8 /permissive- /W4 /external:anglebrackets /external:W0)
+target_link_libraries(${PROJECT_NAME}_tests PRIVATE F4CF::test_main)
+
+f4cf_discover_tests_by_folder(${PROJECT_NAME}_tests PREFIX ${PROJECT_NAME})
+
 
 # >>> The tests of linked/. There is no game in the process: F4CF::test_no_game sets REL::NO_GAME, so a game address
 # resolves into a range that cannot be used, and a test that calls the game fails with an access violation.

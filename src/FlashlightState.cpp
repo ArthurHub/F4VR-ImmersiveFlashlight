@@ -51,6 +51,57 @@ namespace
 
 namespace ImFl
 {
+    namespace
+    {
+        /**
+         * The game's state as the location rules ask for it, each read when asked.
+         */
+        class GameLocationFacts final : public LocationFacts
+        {
+        public:
+            bool isInPowerArmor() const override
+            {
+                return game::isInPowerArmor();
+            }
+            bool isWeaponEquipped() const override
+            {
+                return RestrictionHandler::isWeaponEquipped();
+            }
+            bool isUnarmedWeaponDrawn() const override
+            {
+                return game::isUnarmedWeaponDrawn();
+            }
+            bool isWeaponOneHandedInOffhand() const override
+            {
+                return WeaponGripHandler::isWeaponOneHandedInOffhand();
+            }
+            bool isTwoHandedGripActive() const override
+            {
+                return WeaponGripHandler::isTwoHandedGripActive();
+            }
+            bool isWeaponCarriedByOffhand() const override
+            {
+                return WeaponGripHandler::isWeaponCarriedByOffhand();
+            }
+            bool isOffhandHoldingWeapon() const override
+            {
+                return WeaponGripHandler::isOffhandHoldingWeapon();
+            }
+            bool isPrimaryHandFreeOfWeapon() const override
+            {
+                return WeaponGripHandler::isPrimaryHandFreeOfWeapon();
+            }
+            bool isHeadFlashlightAllowed() const override
+            {
+                return RestrictionHandler::isHeadFlashlightAllowed();
+            }
+            bool canWeaponCarryFlashlight() const override
+            {
+                return RestrictionHandler::canWeaponCarryFlashlight();
+            }
+        };
+    }
+
     /**
      * Check if the active runtime location is any head-mounted flashlight variant.
      */
@@ -343,88 +394,24 @@ namespace ImFl
 
     /**
      * Get the real flashlight location based on config and current game state, or nullopt when the light has nowhere
-     * to go. A temporary override takes priority. Otherwise the location the config asks for
-     * (getRequestedFlashlightLocation()) is taken when available, else, with the restriction fallback on, the first
-     * available of the head, the offhand, the free primary hand, then the weapon. The config location is never
-     * rewritten, so the light returns to it once it is available again.
+     * to go. A temporary override takes priority, else location_rules::resolve() picks it. The config location is
+     * never rewritten, so the light returns to it once it is available again.
      */
     std::optional<FlashlightLocation> FlashlightState::resolveFlashlightLocation()
     {
         if (_runtimeLocationOverride.has_value()) {
             return _runtimeLocationOverride.value();
         }
-
-        if (!g_config.restrictionFallback) {
-            const auto requestedLocation = getRequestedFlashlightLocation();
-            return isLocationAvailable(requestedLocation) ? std::optional(requestedLocation) : std::nullopt;
-        }
-
-        const auto headLocation = game::isInPowerArmor() ? FlashlightLocation::OnPAHead : FlashlightLocation::OnHead;
-        for (const auto location :
-            { getRequestedFlashlightLocation(), headLocation, FlashlightLocation::InOffhand, FlashlightLocation::InPrimaryHand, FlashlightLocation::OnWeapon }) {
-            if (isLocationAvailable(location)) {
-                return location;
-            }
-        }
-        return std::nullopt;
+        return location_rules::resolve(getActiveFlashlightConfigLocation(), _heldInFreePrimaryHand, g_config.restrictionFallback, GameLocationFacts());
     }
 
     /**
-     * The location the config asks for in the current game state, whether or not it is available.
-     * A hand config mounts the light on the weapon when the weapon occupies that hand (config InOffhand: a two-handed
-     * grip). A weapon carried one-handed in the offhand leaves the primary hand free, so either hand config holds the
-     * light in the primary hand. A weapon carried by the offhand with the firing grip detached (can't be fired)
-     * keeps the light on the weapon like a two-handed hold, unless it was put in the free primary hand.
+     * The location the config asks for in the current game state, whether or not it is available
+     * (location_rules::requestedLocation()).
      */
     FlashlightLocation FlashlightState::getRequestedFlashlightLocation()
     {
-        const auto configLocation = getActiveFlashlightConfigLocation();
-
-        if (configLocation == FlashlightConfigLocation::OnHead) {
-            return game::isInPowerArmor() ? FlashlightLocation::OnPAHead : FlashlightLocation::OnHead;
-        }
-
-        // The weapon rides one-handed in the offhand and the primary hand is free: hold the light there.
-        if (WeaponGripHandler::isWeaponOneHandedInOffhand()) {
-            return FlashlightLocation::InPrimaryHand;
-        }
-
-        if (configLocation == FlashlightConfigLocation::InOffhand) {
-            // Unless the offhand grips a two-handed weapon, it holds the light.
-            if (!WeaponGripHandler::isTwoHandedGripActive() && !WeaponGripHandler::isWeaponCarriedByOffhand()) {
-                return FlashlightLocation::InOffhand;
-            }
-        } else if (!RestrictionHandler::isWeaponEquipped() || game::isUnarmedWeaponDrawn() || (_heldInFreePrimaryHand && WeaponGripHandler::isWeaponCarriedByOffhand())) {
-            // config InPrimaryHand: an empty hand (nothing drawn) or bare fists holds the light itself, as does the
-            // freed hand the light was put in while the offhand carries the weapon.
-            return FlashlightLocation::InPrimaryHand;
-        }
-
-        // The weapon occupies the hand: mount the light on it.
-        return FlashlightLocation::OnWeapon;
-    }
-
-    /**
-     * Whether the light may take the given location now: the head needs the headgear requirement met (the PA head
-     * always may), a hand must be free of the weapon (bare fists hold the light), and the weapon must be drawn and
-     * may carry the light (see RestrictionHandler::canWeaponCarryFlashlight()).
-     */
-    bool FlashlightState::isLocationAvailable(const FlashlightLocation location)
-    {
-        switch (location) {
-        case FlashlightLocation::OnHead:
-            return RestrictionHandler::isHeadFlashlightAllowed();
-        case FlashlightLocation::OnPAHead:
-            return true;
-        case FlashlightLocation::InOffhand:
-            return !WeaponGripHandler::isTwoHandedGripActive() && !WeaponGripHandler::isOffhandHoldingWeapon();
-        case FlashlightLocation::InPrimaryHand:
-            return !RestrictionHandler::isWeaponEquipped() || game::isUnarmedWeaponDrawn() || WeaponGripHandler::isPrimaryHandFreeOfWeapon();
-        case FlashlightLocation::OnWeapon:
-            return RestrictionHandler::canWeaponCarryFlashlight();
-        default:
-            return false;
-        }
+        return location_rules::requestedLocation(getActiveFlashlightConfigLocation(), _heldInFreePrimaryHand, GameLocationFacts());
     }
 
     /**

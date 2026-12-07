@@ -61,7 +61,6 @@ namespace ImFl
 
     private:
         static std::optional<FlashlightLocation> resolveFlashlightLocation();
-        static bool isLocationAvailable(FlashlightLocation location);
         static void refreshConfigReferences();
         static RE::TESObjectLIGH* getLightForm();
 

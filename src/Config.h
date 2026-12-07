@@ -4,6 +4,7 @@
 #include <utility>
 #include <vector>
 
+#include "FlashlightLocationRules.h"
 #include "Resources.h"
 #include "api/FRIKApi.h"
 #include "core/config/ConfigBase.h"
@@ -13,25 +14,6 @@
 
 namespace ImFl
 {
-    /**
-     * The possible flashlight locations in-game.
-     */
-    enum class FlashlightLocation : uint8_t
-    {
-        OnHead = 0,
-        OnPAHead,
-        InOffhand,
-        InPrimaryHand,
-        OnWeapon
-    };
-
-    enum class FlashlightConfigLocation : uint8_t
-    {
-        OnHead = 0,
-        InOffhand,
-        InPrimaryHand
-    };
-
     /**
      * How the player is holding the flashlight in-hand.
      * Forward: thumb-up grip, controller forward axis ~aligned with light direction.
