@@ -38,6 +38,10 @@ jobs:
       - name: Build
         run: cmake --build build --config Release
 
+      # the unit tests (tests/CMakeLists.txt), among them the check of the texts and their translations
+      - name: Test
+        run: ctest --test-dir build -C Release --output-on-failure
+
       # the pre-commit hook's check of the config spec, which the maintenance job skips (.pre-commit-config.yaml)
       - name: Check the config spec
         run: cmake -P cmake/check-config-spec.cmake

@@ -1,0 +1,314 @@
+; Immersive Flashlight VR's French texts (Français), translated by machine from its English: a better wording is
+; welcome, on GitHub (https://github.com/ArthurHub/F4VR-ImmersiveFlashlight/issues) or Nexus.
+; Each line is a $ token, a tab and the text. Keep each {} and tag, and \n, a line break; {1} {0} puts the values in
+; another order.
+
+; The beam tuning screen's title and its footer
+$beam.title	IMMERSIVE FLASHLIGHT : RÉGLAGES
+$beam.footer.perLocation	RÉGLEZ LES VALEURS SÉPARÉMENT POUR CHAQUE EMPLACEMENT
+$beam.footer.reset	RÉINITIALISER REMET LES VALEURS PAR DÉFAUT DU MOD
+$beam.footer.save	ENREGISTREZ OU ABANDONNEZ LES MODIFICATIONS DANS LE MENU DE CONFIGURATION
+
+; The location buttons: the line over each, and the location under it
+$beam.location	LAMPE
+$beam.location.onHead	SUR LA TÊTE
+$beam.location.onPAHead	CASQUE D'ARMURE
+$beam.location.inHand	EN MAIN
+$beam.location.onWeapon	SUR L'ARME
+
+; The beam tuning toggle, and the values the thumbsticks tune while it is on
+$beam.tuning	FAISCEAU
+$beam.tuning.bottom	RÉGLAGE
+$beam.value.intensity	INTENSITÉ
+$beam.value.distance	PORTÉE
+$beam.value.spread	OUVERTURE
+
+; The preset buttons: the line over both, the gobo's place in the list (the gobo, of the count), and the color's name
+$beam.switch	CHANGER
+$beam.gobo	GOBO
+$beam.gobo.index	GOBO {}/{}
+$beam.color.custom	PERSO
+$beam.color.fullWhite	BLANC PUR
+$beam.color.coolWhite	BLANC FROID
+$beam.color.mostlyWhite	PRESQUE BLANC
+$beam.color.warmWhite	BLANC CHAUD
+$beam.color.warmDim	CHAUD TAMISÉ
+$beam.color.amber	AMBRE
+$beam.color.red	ROUGE
+$beam.color.green	VERT
+$beam.color.blue	BLEU
+$beam.color.purple	VIOLET
+
+; The buttons under the presets
+$beam.reset	RÉINITIALISER
+$beam.exit	QUITTER
+
+; The HUD messages of the beam tuning: the location whose values a reset set back, named by a notify.location.* text
+$notify.reset	Valeurs du faisceau de la lampe ({}) réinitialisées par défaut
+$notify.location.onHead	sur la tête
+$notify.location.onPAHead	sur le casque d'armure assistée
+$notify.location.inHand	en main
+$notify.location.onWeapon	sur l'arme
+$notify.editsNotKept	Les modifications du faisceau ne peuvent pas être conservées :\nouvrez le réglage du faisceau depuis Mods Config
+$notify.noWeapon	Aucune arme en main,\nle faisceau sur l'arme part de la main principale
+
+; The HUD messages of a light turned off with no place for it: by both rules, or by the one of the place asked for
+$notify.lightOff.both	Lampe éteinte : votre couvre-chef ne peut pas la porter, et l'arme dans vos mains n'a pas de lampe.
+$notify.lightOff.headgear	Lampe éteinte : votre couvre-chef ne peut pas la porter.
+$notify.lightOff.weapon	Lampe éteinte : cette arme n'a pas de lampe.
+
+; The HUD warning of a mod that conflicts with the flashlight's shadows
+$notify.fpsStabilizer	Attention : VR FPS Stabilizer détecté.\nIl perturbe les ombres de la lampe.\nDésactivez le mod ou coupez les ombres dans la configuration d'Immersive Flashlight VR.
+
+; The answer in Mods Config's help line to Open beam tuning with no game loaded
+$config.openBeam.noGame	Le réglage du faisceau s'ouvre une fois une partie chargée.
+
+; The mod's page in Mods Config: the config spec's texts (data/mod/ModsConfigFO4/Config/ImmersiveFlashlightVR/spec.json).
+; A label.* text is a short label more than one row shows, and an html text keeps its <font> tags.
+$config.help	La lumière du Pip-Boy sur votre tête, dans vos mains ou sur votre arme : ses faisceaux, et les gestes qui la déplacent.
+$config.beams.coolWhite	Blanc froid
+$config.beams.mostlyWhite	Presque blanc
+$config.beams.warmWhite	Blanc chaud
+$config.beams.warmDim	Chaud tamisé
+$config.beams.amber	Ambre
+$config.beams.red	Rouge
+$config.beams.green	Vert
+$config.beams.blue	Bleu
+$config.beams.purple	Violet
+$config.beams.uv	UV
+$config.version	<font color='#AAAAAA' size=13>Version : {clientState:modVersion}</font>
+$config.section.about	À propos
+$config.about	Un remplacement en VR de la lampe du Pip-Boy, que vous maniez comme une vraie : prenez-la à votre ceinture, tenez-la dans l'une ou l'autre main, portez-la à votre tête ou fixez-la sur votre arme. Remettez-la à votre ceinture pour l'éteindre. Chaque emplacement a son propre faisceau, et les modifications s'appliquent en direct.
+$config.section.help	Aide
+$config.wiki	Wiki d'Immersive Flashlight
+$config.wiki.help	Ouvre le wiki d'Immersive Flashlight dans votre navigateur. Retirez le casque pour le lire sur votre écran.
+$config.button.open	Ouvrir
+$config.guide.positions	<font color='#10FA78'>Emplacements de la lampe :</font> votre lampe peut être dans l'une ou l'autre main, sur votre arme ou sur votre tête (avec ou sans armure assistée). Son emplacement est mémorisé séparément dans et hors de l'armure assistée.
+$config.guide.interact	<font color='#10FA78'>Interagir :</font> approchez votre main d'un point d'interaction de la lampe. Vous sentez un bref retour haptique quand vous êtes à portée. Appuyez sur la gâchette pour interagir.
+$config.guide.belt	<font color='#10FA78'>Lampe à la ceinture :</font> tendez la main vers la lampe à votre ceinture et appuyez sur la gâchette pour la prendre en main. Remettez-la à votre ceinture pour l'éteindre.
+$config.guide.head	<font color='#10FA78'>Lampe frontale :</font> approchez votre main secondaire de votre tête et appuyez sur la gâchette pour allumer directement la lampe sur la tête, sans la prendre d'abord en main.
+$config.guide.transfer	<font color='#10FA78'>Déplacer la lumière :</font> approchez votre main secondaire de votre main principale et appuyez sur la gâchette pour passer la lumière d'une main à l'autre ou sur votre arme. Sa destination dépend de son emplacement actuel et du fait que vous tenez une arme ou non.
+$config.guide.autoSwitch	<font color='#10FA78'>Changement automatique :</font> une lumière dans votre main principale passe sur votre arme à feu quand vous la dégainez, et s'éteint avec une arme de mêlée. Une lumière dans votre main secondaire passe sur l'arme à feu quand vous la tenez à deux mains.
+$config.guide.beam	<font color='#10FA78'>Réglages du faisceau :</font> chaque emplacement de la lampe a ses propres réglages de faisceau. Personnalisez-les séparément sur la page Faisceau.
+$config.guide.requirements	<font color='#10FA78'>Conditions :</font> par défaut, la lumière sur la tête demande un casque ou un casque de chantier. Certains mods d'armes demandent un accessoire de lampe visible pour monter la lumière sur une arme. Les deux restrictions se changent sur la page Général.
+$config.guide.enemies	<font color='#10FA78'>Vigilance des ennemis :</font> les PNJ hostiles peuvent venir voir quand votre faisceau les éclaire ou éclaire une zone proche d'eux. Réglez ce comportement sur la page Avancé.
+$config.section.developer	Développeur
+$config.logLevel	Niveau du journal
+$config.logLevel.help	La quantité que le mod écrit dans son journal.
+$config.logLevel.info	Info
+$config.logLevel.info.help	Le journal de base.
+$config.logLevel.debug	Débogage
+$config.logLevel.debug.help	Plus de journal, pour trouver un problème.
+$config.logLevel.trace	Trace
+$config.logLevel.trace.help	Énormément de journal, à chaque image. Ralentit le jeu.
+$config.debugDrawEnabled	Affichage de débogage
+$config.debugDrawEnabled.help	Dessine l'affichage de débogage du mod dans le monde : ce que les PNJ autour de vous voient du faisceau.
+$config.vruiDevLayout	Disposition de dev de l'UI VR
+$config.vruiDevLayout.help	Règle le placement de l'UI dans le monde par un fichier de disposition de dev pendant que le jeu tourne.
+$config.devLayoutFile	Fichier de disposition de dev
+$config.devLayoutFile.help	Ouvre le fichier de disposition de dev sur votre bureau. Retirez le casque pour le modifier ; une modification enregistrée apparaît aussitôt dans le jeu.
+$config.page.general	Général
+$config.page.general.help	Où est la lumière, ses ombres, et ce dont la lampe a besoin.
+$config.section.currentLocation	Emplacement actuel
+$config.flashlightLocation	Emplacement sur le corps
+$config.flashlightLocation.help	Où est la lumière hors de l'armure assistée. La déplacer avec vos mains le règle aussi.
+$config.label.head	Tête
+$config.label.offhand	Main secondaire
+$config.label.primaryHand	Main principale
+$config.flashlightLocationInPA	Emplacement en armure assistée
+$config.flashlightLocationInPA.help	Où est la lumière en armure assistée, gardé à part de celui hors de l'armure. Sur la tête, c'est la lampe du casque.
+$config.label.light	Lumière
+$config.shadows	Ombres
+$config.shadows.help	Si le faisceau projette des ombres. Les ombres coûtent un peu de performances.
+$config.shadows.on	Oui
+$config.shadows.on.help	Le faisceau projette des ombres.
+$config.shadows.off	Non
+$config.shadows.off.help	Pas d'ombres, pour plus de performances.
+$config.warning.shadowQuality	<font color='#FFBF33'>ATTENTION : la qualité des ombres du jeu est inférieure à Élevée</font>, ce qui peut abîmer les ombres du faisceau. Réglez-la sur ÉLEVÉE dans les Paramètres > Performances du jeu, ou coupez les ombres de la lampe.
+$config.warnAboutFPSStabilizerMod	Avertir de VR FPS Stabilizer
+$config.warnAboutFPSStabilizerMod.help	Affiche un avertissement quand VR FPS Stabilizer est installé, car il baisse la qualité des ombres du jeu pendant que vous jouez, ce qui abîme les ombres du faisceau.
+$config.warning.fpsStabilizer	<font color='#FFBF33'>ATTENTION : VR FPS Stabilizer est installé</font> - il baisse la qualité des ombres du jeu pendant que vous jouez, ce qui peut abîmer les ombres du faisceau. Coupez les ombres de la lampe, ou retirez-le.
+$config.keepFlashlightOnInPipboy	Garder la lumière en ouvrant le Pip-Boy
+$config.keepFlashlightOnInPipboy.help	Garde la lumière allumée pendant que le Pip-Boy est ouvert. Désactivé, la lumière s'éteint pendant que le Pip-Boy est ouvert, comme dans le jeu de base.
+$config.disableVanillaFlashlightToggle	Désactiver l'interrupteur de lampe du jeu
+$config.disableVanillaFlashlightToggle.help	Coupe l'interrupteur de lampe propre au jeu (appui long sur la gâchette de la main secondaire), pour que seuls les gestes de ce mod allument et éteignent la lumière.
+$config.section.features	Fonctions
+$config.showFlashlightOnBody	Prendre la lampe sur le corps
+$config.showFlashlightOnBody.help	Une lampe pend à votre ceinture tant qu'elle n'est pas dans votre main : tendez la main pour prendre la lumière, ou remettez-la pour l'éteindre. Désactivé, il n'y a ni modèle ni prise.
+$config.flashlightHeadgearRequirement	Couvre-chef requis pour la lampe frontale
+$config.flashlightHeadgearRequirement.help	Ce qu'il vous faut sur la tête pour que la lumière y aille, hors de l'armure assistée. Sans cela, la lumière sur la tête n'est pas permise.
+$config.label.notRequired	Non requis
+$config.flashlightHeadgearRequirement.notRequired.help	La lumière peut toujours aller sur la tête.
+$config.flashlightHeadgearRequirement.anyHeadgear	Tout couvre-chef
+$config.flashlightHeadgearRequirement.anyHeadgear.help	Tout ce qui occupe l'emplacement de la tête.
+$config.flashlightHeadgearRequirement.helmetsOnly	Casques seulement
+$config.flashlightHeadgearRequirement.helmetsOnly.help	Casques et casques de chantier, pas les chapeaux souples.
+$config.weaponFlashlightMeshRequired	Lampe requise sur l'arme
+$config.weaponFlashlightMeshRequired.help	Si la lumière ne va sur une arme que si celle-ci a un modèle de lampe. Sans lui, la lumière sur l'arme n'est pas permise.
+$config.weaponFlashlightMeshRequired.notRequired.help	La lumière peut toujours aller sur l'arme.
+$config.weaponFlashlightMeshRequired.required	Requise
+$config.weaponFlashlightMeshRequired.required.help	Seulement une arme avec un modèle de lampe.
+$config.weaponFlashlightMeshRequired.requiredWithAWeaponMod	Requise avec un mod d'arme
+$config.weaponFlashlightMeshRequired.requiredWithAWeaponMod.help	Seulement une arme avec un modèle de lampe, tant que VRCP DOOM Merged ou Tactical Weapon Mods est installé.
+$config.weaponMod.doom	Mod de lampe d'arme pris en charge détecté : VRCP DOOM Merged.
+$config.weaponMod.tactical	Mod de lampe d'arme pris en charge détecté : Tactical Weapon Mods.
+$config.weaponMod.none	Aucun mod de lampe d'arme pris en charge détecté. « Non requis » et « Requise avec un mod d'arme » laissent la lumière aller sur toute arme, et « Requise » la tient loin de toute arme sans modèle de lampe.
+$config.restrictionFallback	Déplacer la lumière quand sa place n'est pas permise
+$config.restrictionFallback.help	Quand une condition exclut l'emplacement de la lumière, elle passe à la place libre suivante : votre tête, une main libre, puis l'arme, et revient dès que sa place est de nouveau permise. Désactivé, la lumière s'éteint à la place.
+$config.npcDetectionEnabled	Les ennemis détectent la lumière du joueur
+$config.npcDetectionEnabled.help	Les ennemis que votre faisceau atteint, ou qui voient où il se pose, remarquent la lumière et viennent chercher sa source. Affinez-le sur la page Avancé.
+$config.page.beam	Faisceau
+$config.page.beam.help	L'aspect du faisceau à chaque emplacement où la lumière peut être.
+$config.openBeam	Régler les faisceaux dans le monde
+$config.openBeam.help	Ouvre le réglage des faisceaux d'Immersive Flashlight sur votre main : passez la lumière d'un emplacement à l'autre et réglez chaque faisceau en le voyant.
+$config.button.tune	Régler
+$config.label.intensity	Intensité
+$config.flashlightOnHeadFade.help	La luminosité du faisceau sur la tête.
+$config.label.distance	Portée
+$config.flashlightOnHeadRadius.help	Jusqu'où le faisceau éclaire sur la tête, en unités de jeu.
+$config.label.spread	Ouverture
+$config.flashlightOnHeadFov.help	La largeur du faisceau sur la tête, en degrés.
+$config.label.color	Couleur
+$config.flashlightOnHeadColor.help	La couleur de la lumière sur la tête.
+$config.label.gobo	Gobo
+$config.flashlightOnHeadGoboPath.help	La texture qui façonne le faisceau sur la tête : ses anneaux, son bord et son atténuation.
+$config.label.position	Position
+$config.flashlightOnHeadTransform.help	Où se trouve la lumière sur la tête, et où elle pointe, par rapport à votre tête.
+$config.section.headInPowerArmor	Tête en armure assistée
+$config.flashlightOnPAHeadFade.help	La luminosité du faisceau sur le casque d'armure assistée.
+$config.flashlightOnPAHeadRadius.help	Jusqu'où le faisceau éclaire sur le casque d'armure assistée, en unités de jeu.
+$config.flashlightOnPAHeadFov.help	La largeur du faisceau sur le casque d'armure assistée, en degrés.
+$config.flashlightOnPAHeadColor.help	La couleur de la lumière sur le casque d'armure assistée.
+$config.flashlightOnPAHeadGoboPath.help	La texture qui façonne le faisceau sur le casque d'armure assistée : ses anneaux, son bord et son atténuation.
+$config.flashlightOnPAHeadTransform.help	Où se trouve la lumière sur le casque d'armure assistée, et où elle pointe, par rapport au casque.
+$config.section.inHand	En main
+$config.flashlightInHandFade.help	La luminosité du faisceau dans l'une ou l'autre main.
+$config.flashlightInHandRadius.help	Jusqu'où le faisceau éclaire dans l'une ou l'autre main, en unités de jeu.
+$config.flashlightInHandFov.help	La largeur du faisceau dans l'une ou l'autre main, en degrés.
+$config.flashlightInHandColor.help	La couleur de la lumière dans l'une ou l'autre main.
+$config.flashlightInHandGoboPath.help	La texture qui façonne le faisceau dans l'une ou l'autre main : ses anneaux, son bord et son atténuation.
+$config.section.onWeapon	Sur l'arme
+$config.flashlightOnWeaponFade.help	La luminosité du faisceau sur l'arme.
+$config.flashlightOnWeaponRadius.help	Jusqu'où le faisceau éclaire sur l'arme, en unités de jeu.
+$config.flashlightOnWeaponFov.help	La largeur du faisceau sur l'arme, en degrés.
+$config.flashlightOnWeaponColor.help	La couleur de la lumière sur l'arme.
+$config.flashlightOnWeaponGoboPath.help	La texture qui façonne le faisceau sur l'arme : ses anneaux, son bord et son atténuation.
+$config.section.allBeams	Tous les faisceaux
+$config.section.allBeams.help	Ce que tous les faisceaux partagent : où ils commencent à éclairer, et le rayon visible d'une lampe en main ou sur l'arme.
+$config.flashlightNearDistance	Distance proche
+$config.flashlightNearDistance.help	À quelle distance la lumière commence à éclairer et à projeter des ombres. Vos propres mains, votre tête et votre équipement ne projettent ainsi pas d'ombres.
+$config.beamGlowBaseIntensity	Lueur de base
+$config.beamGlowBaseIntensity.help	La luminosité du rayon visible sortant de la lentille de la lampe, à toute intensité. Avec Lueur selon l'intensité aussi à 0, il n'y a pas de rayon visible.
+$config.beamGlowIntensity	Lueur selon l'intensité
+$config.beamGlowIntensity.help	À quel point le rayon visible devient plus lumineux avec l'intensité du faisceau.
+$config.beamGlowFovOffset	Lueur plus étroite de
+$config.beamGlowFovOffset.help	De combien de degrés le rayon visible est plus étroit que l'ouverture du faisceau, le gobo assombrissant le bord du faisceau.
+$config.page.gestures	Gestes
+$config.page.gestures.help	Où tendre la main pour prendre, déplacer, allumer et éteindre la lumière, et les boutons qui le font.
+$config.showAllActivationSpheres	Afficher toutes les sphères d'activation
+$config.showAllActivationSpheres.help	Affiche la zone de chaque geste à sa taille réelle, pour voir où tendre la main pendant que vous les réglez.
+$config.bodyActivationSphere	Prise sur le corps
+$config.bodyActivationSphere.help	Tendez une main vers la lampe à votre ceinture pour prendre la lumière dans cette main, ou pour la remettre.
+$config.bodyActivationSphere.primaryBinding	Prendre avec la main secondaire
+$config.bodyActivationSphere.secondaryBinding	Prendre avec la main principale
+$config.headActivationSphere.help	Approchez la main secondaire de votre tête pour y mettre la lumière, ou pour l'éteindre. Sa zone est juste devant vos yeux, elle n'affiche donc ni icônes ni sphère.
+$config.headActivationSphere.primaryBinding	Mettre sur la tête, ou éteindre
+$config.headActivationSphere.secondaryBinding	Tirer dans la main secondaire
+$config.primaryHandActivationSphere	Main principale ou lampe d'arme
+$config.primaryHandActivationSphere.help	Approchez la main secondaire de la main principale, ou de la lampe d'une arme, pour déplacer la lumière entre elles.
+$config.primaryHandActivationSphere.primaryBinding	Passer d'une main à l'autre, ou sur l'arme
+$config.primaryHandActivationSphere.secondaryBinding	Tirer de l'arme dans la main secondaire
+$config.section.twoHandedWeaponToggle	Interrupteur d'arme à deux mains
+$config.toggleWeaponFlashlightTwoHandedBinding	Allumer/éteindre la lumière de l'arme
+$config.toggleWeaponFlashlightTwoHandedBinding.help	Allume ou éteint la lumière quand elle est sur l'arme et que vous tenez l'arme à deux mains.
+$config.page.advanced	Avancé
+$config.page.advanced.help	Comment la lampe est tenue et placée, et comment les ennemis remarquent son faisceau.
+$config.label.grip	Prise
+$config.flashlightGripMode.help	Comment la main tient la lampe : vers l'avant comme une torche, ou en prise inversée comme un pic à glace.
+$config.flashlightGripMode.auto	Auto
+$config.flashlightGripMode.auto.help	Selon l'orientation de la manette.
+$config.flashlightGripMode.forwardOnly	Avant seulement
+$config.flashlightGripMode.overhandOnly	Inversée seulement
+$config.flashlightGripOverhandTiltDegrees	Inversée à partir de
+$config.flashlightGripOverhandTiltDegrees.help	De combien la manette est tournée depuis la verticale, en degrés, pour que la prise passe en inversée.
+$config.flashlightGripHysteresisDegrees	Retour à l'avant
+$config.flashlightGripHysteresisDegrees.help	De combien de degrés en moins elle doit être tournée pour que la prise repasse vers l'avant. Plus est plus stable, moins est plus rapide.
+$config.flipReversedWandMovement	Corriger le déplacement inversé
+$config.flipReversedWandMovement.help	Avec le déplacement selon la direction de la manette, tenir la lumière dans la main secondaire avec la manette pointée vers l'arrière inverse votre déplacement. Ceci le retourne pour que vous alliez où pointe le faisceau. Seulement avec le déplacement selon la direction de la manette activé dans les paramètres du jeu.
+$config.section.flashlightModel	Modèle de lampe
+$config.showFlashlightMesh	Afficher le modèle
+$config.showFlashlightMesh.help	Affiche une lampe dans votre main pendant que vous tenez la lumière.
+$config.flashlightMeshTransform	Vers l'avant
+$config.flashlightMeshTransform.help	Où se trouve la lampe dans la main, tenue vers l'avant. Réglé pour la main droite, et inversé à gauche.
+$config.flashlightMeshTransformOverhand	Inversée
+$config.flashlightMeshTransformOverhand.help	Où se trouve la lampe dans la main, en prise inversée. Réglé pour la main droite, et inversé à gauche.
+$config.flashlightMeshTransformPA	Vers l'avant en armure assistée
+$config.flashlightMeshTransformPA.help	Où se trouve la lampe dans la main, tenue vers l'avant en armure assistée. Réglé pour la main droite, et inversé à gauche.
+$config.flashlightMeshTransformOverhandPA	Inversée en armure assistée
+$config.flashlightMeshTransformOverhandPA.help	Où se trouve la lampe dans la main, en prise inversée en armure assistée. Réglé pour la main droite, et inversé à gauche.
+$config.section.lightInTheHand	Lumière dans la main
+$config.section.lightInTheHand.help	Utilisé tant que le modèle de lampe n'est pas affiché : avec le modèle, la lumière sort de sa lentille.
+$config.flashlightInOffhandTransform	Main secondaire vers l'avant
+$config.flashlightInOffhandTransform.help	Où se trouve la lumière dans la main secondaire, tenue vers l'avant, depuis la manette.
+$config.flashlightInPrimaryHandTransform	Main principale vers l'avant
+$config.flashlightInPrimaryHandTransform.help	Où se trouve la lumière dans la main principale, tenue vers l'avant, depuis la manette.
+$config.flashlightInOffhandTransformOverhand	Main secondaire inversée
+$config.flashlightInOffhandTransformOverhand.help	Où se trouve la lumière dans la main secondaire, en prise inversée, depuis la manette.
+$config.flashlightInPrimaryHandTransformOverhand	Main principale inversée
+$config.flashlightInPrimaryHandTransformOverhand.help	Où se trouve la lumière dans la main principale, en prise inversée, depuis la manette.
+$config.section.bodyStow	Rangement sur le corps
+$config.flashlightBodyTransform	À la ceinture
+$config.flashlightBodyTransform.help	Où se trouve la lampe à votre ceinture. Réglé pour les droitiers, et inversé pour les gauchers.
+$config.flashlightBodyTransformPA	À la ceinture en armure assistée
+$config.flashlightBodyTransformPA.help	Où se trouve la lampe à la ceinture de l'armure assistée. Réglé pour les droitiers, et inversé pour les gauchers.
+$config.section.weaponMount	Fixation sur l'arme
+$config.section.weaponMount.help	Où le faisceau part du modèle de lampe de l'arme si elle en a un, et où il pointe. Seulement tant qu'une lampe sur l'arme est requise.
+$config.weaponFlashlightMountBeamToMesh	Faisceau depuis la lampe de l'arme
+$config.weaponFlashlightMountBeamToMesh.help	Fait partir le faisceau de l'arme de son modèle de lampe, pas du canon. Demande que l'arme ait un modèle de lampe venant d'un des mods pris en charge.
+$config.weaponFlashlightAnchorPrimaryHandSphereToMesh	Geste sur la lampe de l'arme
+$config.weaponFlashlightAnchorPrimaryHandSphereToMesh.help	Place la zone de geste de la main principale sur le modèle de lampe de l'arme, pour atteindre la lampe de l'arme avec la main secondaire. Demande que l'arme ait un modèle de lampe venant d'un des mods pris en charge.
+$config.weaponFlashlightMountTransform	Faisceau sur la lampe
+$config.weaponFlashlightMountTransform.help	Où le faisceau part du modèle de lampe de l'arme, et où il pointe.
+$config.section.enemyLightDetection	Détection de la lumière par les ennemis
+$config.section.enemyLightDetection.help	Comment les ennemis remarquent votre faisceau, et comment ils y réagissent.
+$config.npcDetectionOnlyWhenSneaking	Seulement en discrétion
+$config.npcDetectionOnlyWhenSneaking.help	Les ennemis ne remarquent le faisceau que pendant que vous êtes en discrétion.
+$config.npcDetectionOnlyHostileNpcs	Hostiles seulement
+$config.npcDetectionOnlyHostileNpcs.help	Seuls ceux qui vous sont hostiles remarquent le faisceau, pour que les colons sur le chemin ne cachent pas l'ennemi derrière eux. Les compagnons, jamais.
+$config.npcDetectionIntervalMs	Vérifier toutes les
+$config.npcDetectionIntervalMs.help	À quelle fréquence le faisceau est vérifié contre ceux qui vous entourent, en millisecondes.
+$config.npcDetectionMaxRange	Portée d'alerte
+$config.npcDetectionMaxRange.help	Jusqu'où le faisceau peut alerter quelqu'un, en unités de jeu, quelle que soit la distance qu'il éclaire.
+$config.npcDetectionFovMult	Partie éclairée du faisceau
+$config.npcDetectionFovMult.help	Quelle part du faisceau compte comme éclairée : 1 va jusqu'à son bord faible, moins seulement son cœur lumineux.
+$config.npcDetectionDirectEnabled	Dans le faisceau
+$config.npcDetectionDirectEnabled.help	Quelqu'un qui se tient dans votre faisceau le remarque.
+$config.npcDetectionDirectSoundLevel	Dans le faisceau : à quel point alarmant
+$config.npcDetectionDirectSoundLevel.help	À quel point votre faisceau sur quelqu'un est alarmant, aussi fort qu'un son de ce niveau. 0 signifie aucun.
+$config.npcDetectionLitSpotEnabled	Où il se pose
+$config.npcDetectionLitSpotEnabled.help	Quelqu'un près de la zone que votre faisceau éclaire sur un mur ou le sol la remarque.
+$config.npcDetectionLitSpotSoundLevel	Où il se pose : à quel point alarmant
+$config.npcDetectionLitSpotSoundLevel.help	À quel point la zone éclairée est alarmante, aussi forte qu'un son de ce niveau. 0 signifie aucun.
+$config.npcDetectionSpottedEventLevel	Repérage immédiat à
+$config.npcDetectionSpottedEventLevel.help	La force qu'un éclairage d'un hostile tourné vers vous doit avoir, sur l'échelle de Dans le faisceau : à quel point alarmant, pour qu'il vous repère aussitôt et fonce droit sur vous.
+$config.npcDetectionLightLevelEnabled	La lumière vous révèle
+$config.npcDetectionLightLevelEnabled.help	Votre faisceau sur quelqu'un vous rend visible de tous, pas seulement audible.
+$config.npcDetectionLightLevelBaseline	Éclairé quand allumée
+$config.npcDetectionLightLevelBaseline.help	À quel point vous semblez éclairé du seul fait que la lumière est allumée. Gardez-le sous Éclairé par un faible contact.
+$config.npcDetectionLightLevelMin	Éclairé par un faible contact
+$config.npcDetectionLightLevelMin.help	À quel point un contact faible ou lointain vous fait paraître éclairé : 20 à 40 est une pièce sombre, 150 un lampadaire, 400 une pièce lumineuse.
+$config.npcDetectionLightLevelMax	Éclairé par un contact proche
+$config.npcDetectionLightLevelMax.help	À quel point un contact à bout portant vous fait paraître éclairé.
+$config.npcDetectionLightLevelCurve	Courbe d'éclairage
+$config.npcDetectionLightLevelCurve.help	À quelle vitesse vous devenez éclairé quand le faisceau se rapproche : 1 est régulier, plus reste sombre jusqu'à ce qu'il soit proche.
+$config.npcDetectionLightLevelDecayMs	Fondu
+$config.npcDetectionLightLevelDecayMs.help	Combien de temps vous restez éclairé après le départ du faisceau, en millisecondes, pour qu'un balayage ne clignote pas.
+
+; The framework's own texts
+$f4cf.switcher.off	Non
+$f4cf.switcher.on	Oui
+$f4cf.keyboard.space	Espace
+$f4cf.keyboard.clear	Effacer
+$f4cf.keyboard.done	Terminé
+$f4cf.wrist.restore	RESTAURER
+$f4cf.wrist.exit	QUITTER

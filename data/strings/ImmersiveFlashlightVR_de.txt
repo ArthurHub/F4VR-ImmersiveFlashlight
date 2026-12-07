@@ -1,0 +1,314 @@
+; Immersive Flashlight VR's German texts (Deutsch), translated by machine from its English: a better wording is
+; welcome, on GitHub (https://github.com/ArthurHub/F4VR-ImmersiveFlashlight/issues) or Nexus.
+; Each line is a $ token, a tab and the text. Keep each {} and tag, and \n, a line break; {1} {0} puts the values in
+; another order.
+
+; The beam tuning screen's title and its footer
+$beam.title	IMMERSIVE FLASHLIGHT: EINSTELLUNGEN
+$beam.footer.perLocation	WERTE FÜR JEDEN ORT GETRENNT EINSTELLEN
+$beam.footer.reset	ZURÜCKSETZEN STELLT DIE STANDARDWERTE DER MOD HER
+$beam.footer.save	ÄNDERUNGEN IM KONFIGURATIONSMENÜ SPEICHERN ODER VERWERFEN
+
+; The location buttons: the line over each, and the location under it
+$beam.location	TASCHENLAMPE
+$beam.location.onHead	AM KOPF
+$beam.location.onPAHead	AM PR-HELM
+$beam.location.inHand	IN DER HAND
+$beam.location.onWeapon	AN DER WAFFE
+
+; The beam tuning toggle, and the values the thumbsticks tune while it is on
+$beam.tuning	LICHTKEGEL
+$beam.tuning.bottom	EINSTELLEN
+$beam.value.intensity	HELLIGKEIT
+$beam.value.distance	REICHWEITE
+$beam.value.spread	BREITE
+
+; The preset buttons: the line over both, the gobo's place in the list (the gobo, of the count), and the color's name
+$beam.switch	WECHSELN
+$beam.gobo	GOBO
+$beam.gobo.index	GOBO {}/{}
+$beam.color.custom	EIGENE
+$beam.color.fullWhite	REINWEISS
+$beam.color.coolWhite	KALTWEISS
+$beam.color.mostlyWhite	FAST WEISS
+$beam.color.warmWhite	WARMWEISS
+$beam.color.warmDim	WARM GEDIMMT
+$beam.color.amber	BERNSTEIN
+$beam.color.red	ROT
+$beam.color.green	GRÜN
+$beam.color.blue	BLAU
+$beam.color.purple	VIOLETT
+
+; The buttons under the presets
+$beam.reset	ZURÜCKSETZEN
+$beam.exit	BEENDEN
+
+; The HUD messages of the beam tuning: the location whose values a reset set back, named by a notify.location.* text
+$notify.reset	Lichtkegel der Taschenlampe ({}) auf Standard zurückgesetzt
+$notify.location.onHead	am Kopf
+$notify.location.onPAHead	am Powerrüstungshelm
+$notify.location.inHand	in der Hand
+$notify.location.onWeapon	an der Waffe
+$notify.editsNotKept	Änderungen am Lichtkegel können nicht behalten werden:\nöffne die Einstellung über Mods Config
+$notify.noWeapon	Keine Waffe in der Hand,\nder Lichtkegel an der Waffe kommt aus der Primärhand
+
+; The HUD messages of a light turned off with no place for it: by both rules, or by the one of the place asked for
+$notify.lightOff.both	Taschenlampe aus: Deine Kopfbedeckung kann sie nicht halten, und die Waffe in deinen Händen hat keine Taschenlampe.
+$notify.lightOff.headgear	Taschenlampe aus: Deine Kopfbedeckung kann sie nicht halten.
+$notify.lightOff.weapon	Taschenlampe aus: Diese Waffe hat keine Taschenlampe.
+
+; The HUD warning of a mod that conflicts with the flashlight's shadows
+$notify.fpsStabilizer	Warnung: VR FPS Stabilizer erkannt.\nEr stört die Schatten der Taschenlampe.\nDeaktiviere die Mod oder schalte die Schatten in den Einstellungen von Immersive Flashlight VR aus.
+
+; The answer in Mods Config's help line to Open beam tuning with no game loaded
+$config.openBeam.noGame	Die Lichtkegel-Einstellung öffnet sich, sobald ein Spiel geladen ist.
+
+; The mod's page in Mods Config: the config spec's texts (data/mod/ModsConfigFO4/Config/ImmersiveFlashlightVR/spec.json).
+; A label.* text is a short label more than one row shows, and an html text keeps its <font> tags.
+$config.help	Das Pip-Boy-Licht an deinem Kopf, in deinen Händen oder an deiner Waffe: seine Lichtkegel und die Gesten, die es bewegen.
+$config.beams.coolWhite	Kaltweiß
+$config.beams.mostlyWhite	Fast weiß
+$config.beams.warmWhite	Warmweiß
+$config.beams.warmDim	Warm gedimmt
+$config.beams.amber	Bernstein
+$config.beams.red	Rot
+$config.beams.green	Grün
+$config.beams.blue	Blau
+$config.beams.purple	Violett
+$config.beams.uv	UV
+$config.version	<font color='#AAAAAA' size=13>Version: {clientState:modVersion}</font>
+$config.section.about	Über
+$config.about	Ein VR-Ersatz für die Pip-Boy-Taschenlampe, den du wie eine echte benutzt: Nimm sie vom Gürtel, halte sie in einer der Hände, führe sie an den Kopf oder montiere sie an deiner Waffe. Steck sie zurück an den Gürtel, um sie auszuschalten. Jeder Ort hat seinen eigenen Lichtkegel, und Änderungen wirken sofort.
+$config.section.help	Hilfe
+$config.wiki	Immersive-Flashlight-Wiki
+$config.wiki.help	Öffnet das Wiki von Immersive Flashlight in deinem Browser. Nimm das Headset ab, um es auf deinem Monitor zu lesen.
+$config.button.open	Öffnen
+$config.guide.positions	<font color='#10FA78'>Orte der Taschenlampe:</font> Deine Taschenlampe kann in einer der Hände, an deiner Waffe oder an deinem Kopf sein (mit oder ohne Powerrüstung). Ihr Ort wird in und außerhalb der Powerrüstung getrennt gespeichert.
+$config.guide.interact	<font color='#10FA78'>Bedienung:</font> Bewege deine Hand nahe an einen Interaktionspunkt der Taschenlampe. Ein kurzes haptisches Ticken zeigt dir, dass du in Reichweite bist. Tippe auf den Abzug, um zu interagieren.
+$config.guide.belt	<font color='#10FA78'>Taschenlampe am Gürtel:</font> Greif nach der Taschenlampe an deinem Gürtel und tippe auf den Abzug, um sie in die Hand zu nehmen. Steck sie zurück an den Gürtel, um sie auszuschalten.
+$config.guide.head	<font color='#10FA78'>Kopflampe:</font> Führe deine Nebenhand an deinen Kopf und tippe auf den Abzug, um das Licht direkt am Kopf einzuschalten, ohne es erst in die Hand zu nehmen.
+$config.guide.transfer	<font color='#10FA78'>Licht weitergeben:</font> Führe deine Nebenhand an deine Primärhand und tippe auf den Abzug, um das Licht zwischen den Händen oder auf deine Waffe zu bewegen. Wohin es geht, hängt von seinem Ort ab und davon, ob du eine Waffe hältst.
+$config.guide.autoSwitch	<font color='#10FA78'>Automatischer Wechsel:</font> Ein Licht in deiner Primärhand geht auf deine Schusswaffe, wenn du sie ziehst, und geht bei Nahkampfwaffen aus. Ein Licht in deiner Nebenhand geht auf die Schusswaffe, wenn du sie beidhändig greifst.
+$config.guide.beam	<font color='#10FA78'>Lichtkegel-Einstellungen:</font> Jeder Ort der Taschenlampe hat seine eigenen Lichtkegel-Einstellungen. Passe sie einzeln auf der Seite Lichtkegel an.
+$config.guide.requirements	<font color='#10FA78'>Voraussetzungen:</font> Standardmäßig braucht das Licht am Kopf einen Helm oder Schutzhelm. Bei manchen Waffenmods braucht eine Waffe einen sichtbaren Taschenlampenaufsatz, um das Licht zu tragen. Beide Einschränkungen lassen sich auf der Seite Allgemein ändern.
+$config.guide.enemies	<font color='#10FA78'>Aufmerksamkeit der Gegner:</font> Feindliche NPCs können nachsehen kommen, wenn dein Lichtkegel sie trifft oder sie nahe an einer Stelle sind, die er beleuchtet. Dieses Verhalten stellst du auf der Seite Erweitert ein.
+$config.section.developer	Entwickler
+$config.logLevel	Log-Stufe
+$config.logLevel.help	Wie viel die Mod in ihr Log schreibt.
+$config.logLevel.info	Info
+$config.logLevel.info.help	Das grundlegende Log.
+$config.logLevel.debug	Debug
+$config.logLevel.debug.help	Mehr Log-Einträge, um ein Problem zu finden.
+$config.logLevel.trace	Trace
+$config.logLevel.trace.help	Sehr viele Log-Einträge, in jedem Frame. Verlangsamt das Spiel.
+$config.debugDrawEnabled	Debug-Anzeige
+$config.debugDrawEnabled.help	Zeichnet die Debug-Anzeige der Mod in die Welt: was die NPCs um dich herum vom Lichtkegel sehen.
+$config.vruiDevLayout	VR-UI-Dev-Layout
+$config.vruiDevLayout.help	Stellt die Platzierung der UI in der Welt über eine Dev-Layout-Datei ein, während das Spiel läuft.
+$config.devLayoutFile	Dev-Layout-Datei
+$config.devLayoutFile.help	Öffnet die Dev-Layout-Datei auf deinem Desktop. Nimm das Headset ab, um sie zu bearbeiten; eine gespeicherte Änderung erscheint sofort im Spiel.
+$config.page.general	Allgemein
+$config.page.general.help	Wo das Licht ist, seine Schatten und was die Taschenlampe braucht.
+$config.section.currentLocation	Aktueller Ort
+$config.flashlightLocation	Ort am Körper
+$config.flashlightLocation.help	Wo das Licht außerhalb der Powerrüstung ist. Bewegst du es mit den Händen, wird das hier auch gesetzt.
+$config.label.head	Kopf
+$config.label.offhand	Nebenhand
+$config.label.primaryHand	Primärhand
+$config.flashlightLocationInPA	Ort in Powerrüstung
+$config.flashlightLocationInPA.help	Wo das Licht in der Powerrüstung ist, getrennt vom Ort außerhalb. Am Kopf ist es die Lampe des Helms.
+$config.label.light	Licht
+$config.shadows	Schatten
+$config.shadows.help	Ob der Lichtkegel Schatten wirft. Schatten kosten etwas Leistung.
+$config.shadows.on	An
+$config.shadows.on.help	Der Lichtkegel wirft Schatten.
+$config.shadows.off	Aus
+$config.shadows.off.help	Keine Schatten, für mehr Leistung.
+$config.warning.shadowQuality	<font color='#FFBF33'>WARNUNG: Die Schattenqualität des Spiels ist unter Hoch</font>, was die Schatten des Lichtkegels kaputt machen kann. Stelle sie in den Einstellungen des Spiels unter Leistung auf HOCH oder schalte die Schatten der Taschenlampe aus.
+$config.warnAboutFPSStabilizerMod	Vor VR FPS Stabilizer warnen
+$config.warnAboutFPSStabilizerMod.help	Zeigt eine Warnung, wenn VR FPS Stabilizer installiert ist, da er die Schattenqualität des Spiels während des Spielens senkt, was die Schatten des Lichtkegels kaputt macht.
+$config.warning.fpsStabilizer	<font color='#FFBF33'>WARNUNG: VR FPS Stabilizer ist installiert</font> - er senkt die Schattenqualität des Spiels während des Spielens, was die Schatten des Lichtkegels kaputt machen kann. Schalte die Schatten der Taschenlampe aus oder entferne ihn.
+$config.keepFlashlightOnInPipboy	Licht beim Öffnen des Pip-Boys anlassen
+$config.keepFlashlightOnInPipboy.help	Lässt das Licht an, während der Pip-Boy offen ist. Wenn aus, geht das Licht aus, während der Pip-Boy offen ist, wie im Grundspiel.
+$config.disableVanillaFlashlightToggle	Taschenlampen-Schalter des Spiels deaktivieren
+$config.disableVanillaFlashlightToggle.help	Schaltet den eigenen Taschenlampen-Schalter des Spiels ab (langes Drücken des Abzugs der Nebenhand), sodass nur die Gesten dieser Mod das Licht ein- und ausschalten.
+$config.section.features	Funktionen
+$config.showFlashlightOnBody	Taschenlampe vom Körper greifen
+$config.showFlashlightOnBody.help	Eine Taschenlampe hängt an deinem Gürtel, solange sie nicht in deiner Hand ist: Greif danach, um das Licht zu nehmen, oder steck sie zurück, um es auszuschalten. Wenn aus, gibt es kein Modell und kein Greifen.
+$config.flashlightHeadgearRequirement	Kopfbedeckung für Kopflampe nötig
+$config.flashlightHeadgearRequirement.help	Was du außerhalb der Powerrüstung auf dem Kopf brauchst, damit das Licht dorthin kann. Ohne sie ist das Licht am Kopf nicht erlaubt.
+$config.label.notRequired	Nicht nötig
+$config.flashlightHeadgearRequirement.notRequired.help	Das Licht kann immer an den Kopf.
+$config.flashlightHeadgearRequirement.anyHeadgear	Jede Kopfbedeckung
+$config.flashlightHeadgearRequirement.anyHeadgear.help	Alles im Kopf-Slot.
+$config.flashlightHeadgearRequirement.helmetsOnly	Nur Helme
+$config.flashlightHeadgearRequirement.helmetsOnly.help	Helme und Schutzhelme, keine weichen Hüte.
+$config.weaponFlashlightMeshRequired	Taschenlampe an der Waffe nötig
+$config.weaponFlashlightMeshRequired.help	Ob das Licht nur an eine Waffe kann, die ein Taschenlampenmodell hat. Ohne eines ist das Licht an der Waffe nicht erlaubt.
+$config.weaponFlashlightMeshRequired.notRequired.help	Das Licht kann immer an die Waffe.
+$config.weaponFlashlightMeshRequired.required	Nötig
+$config.weaponFlashlightMeshRequired.required.help	Nur eine Waffe mit Taschenlampenmodell.
+$config.weaponFlashlightMeshRequired.requiredWithAWeaponMod	Nötig mit Waffenmod
+$config.weaponFlashlightMeshRequired.requiredWithAWeaponMod.help	Nur eine Waffe mit Taschenlampenmodell, solange VRCP DOOM Merged oder Tactical Weapon Mods installiert ist.
+$config.weaponMod.doom	Unterstützte Waffen-Taschenlampen-Mod erkannt: VRCP DOOM Merged.
+$config.weaponMod.tactical	Unterstützte Waffen-Taschenlampen-Mod erkannt: Tactical Weapon Mods.
+$config.weaponMod.none	Keine unterstützte Waffen-Taschenlampen-Mod erkannt. „Nicht nötig“ und „Nötig mit Waffenmod“ lassen das Licht an jede Waffe, und „Nötig“ hält es von jeder Waffe ohne Taschenlampenmodell fern.
+$config.restrictionFallback	Licht bewegen, wenn sein Ort nicht erlaubt ist
+$config.restrictionFallback.help	Schließt eine Voraussetzung den Ort des Lichts aus, geht es zum nächsten freien Ort: dein Kopf, eine freie Hand, dann die Waffe, und kehrt zurück, sobald sein Ort wieder erlaubt ist. Wenn aus, geht das Licht stattdessen aus.
+$config.npcDetectionEnabled	Gegner bemerken das Licht des Spielers
+$config.npcDetectionEnabled.help	Gegner, die dein Lichtkegel erreicht oder die sehen, wo er auftrifft, bemerken das Licht und suchen nach seiner Quelle. Fein einstellen kannst du das auf der Seite Erweitert.
+$config.page.beam	Lichtkegel
+$config.page.beam.help	Wie der Lichtkegel an jedem Ort aussieht, an dem das Licht sein kann.
+$config.openBeam	Lichtkegel in der Welt einstellen
+$config.openBeam.help	Öffnet die Lichtkegel-Einstellung von Immersive Flashlight an deiner Hand: Wechsle das Licht zwischen seinen Orten und stelle jeden Lichtkegel ein, während du ihn siehst.
+$config.button.tune	Einstellen
+$config.label.intensity	Helligkeit
+$config.flashlightOnHeadFade.help	Wie hell der Lichtkegel am Kopf ist.
+$config.label.distance	Reichweite
+$config.flashlightOnHeadRadius.help	Wie weit der Lichtkegel am Kopf Dinge beleuchtet, in Spieleinheiten.
+$config.label.spread	Breite
+$config.flashlightOnHeadFov.help	Wie breit der Lichtkegel am Kopf ist, in Grad.
+$config.label.color	Farbe
+$config.flashlightOnHeadColor.help	Die Farbe des Lichts am Kopf.
+$config.label.gobo	Gobo
+$config.flashlightOnHeadGoboPath.help	Die Textur, die den Lichtkegel am Kopf formt: seine Ringe, seinen Rand und wie er ausläuft.
+$config.label.position	Position
+$config.flashlightOnHeadTransform.help	Wo das Licht am Kopf sitzt und wohin es zeigt, relativ zu deinem Kopf.
+$config.section.headInPowerArmor	Kopf in Powerrüstung
+$config.flashlightOnPAHeadFade.help	Wie hell der Lichtkegel am Powerrüstungshelm ist.
+$config.flashlightOnPAHeadRadius.help	Wie weit der Lichtkegel am Powerrüstungshelm Dinge beleuchtet, in Spieleinheiten.
+$config.flashlightOnPAHeadFov.help	Wie breit der Lichtkegel am Powerrüstungshelm ist, in Grad.
+$config.flashlightOnPAHeadColor.help	Die Farbe des Lichts am Powerrüstungshelm.
+$config.flashlightOnPAHeadGoboPath.help	Die Textur, die den Lichtkegel am Powerrüstungshelm formt: seine Ringe, seinen Rand und wie er ausläuft.
+$config.flashlightOnPAHeadTransform.help	Wo das Licht am Powerrüstungshelm sitzt und wohin es zeigt, relativ zum Helm.
+$config.section.inHand	In der Hand
+$config.flashlightInHandFade.help	Wie hell der Lichtkegel in einer der Hände ist.
+$config.flashlightInHandRadius.help	Wie weit der Lichtkegel in einer der Hände Dinge beleuchtet, in Spieleinheiten.
+$config.flashlightInHandFov.help	Wie breit der Lichtkegel in einer der Hände ist, in Grad.
+$config.flashlightInHandColor.help	Die Farbe des Lichts in einer der Hände.
+$config.flashlightInHandGoboPath.help	Die Textur, die den Lichtkegel in einer der Hände formt: seine Ringe, seinen Rand und wie er ausläuft.
+$config.section.onWeapon	An der Waffe
+$config.flashlightOnWeaponFade.help	Wie hell der Lichtkegel an der Waffe ist.
+$config.flashlightOnWeaponRadius.help	Wie weit der Lichtkegel an der Waffe Dinge beleuchtet, in Spieleinheiten.
+$config.flashlightOnWeaponFov.help	Wie breit der Lichtkegel an der Waffe ist, in Grad.
+$config.flashlightOnWeaponColor.help	Die Farbe des Lichts an der Waffe.
+$config.flashlightOnWeaponGoboPath.help	Die Textur, die den Lichtkegel an der Waffe formt: seine Ringe, seinen Rand und wie er ausläuft.
+$config.section.allBeams	Alle Lichtkegel
+$config.section.allBeams.help	Was alle Lichtkegel teilen: wo sie zu leuchten beginnen und der sichtbare Strahl einer Taschenlampe in der Hand oder an der Waffe.
+$config.flashlightNearDistance	Nahdistanz
+$config.flashlightNearDistance.help	Wie nah das Licht beginnt, Dinge zu beleuchten und Schatten zu werfen. So werfen deine eigenen Hände, dein Kopf und deine Ausrüstung keine Schatten.
+$config.beamGlowBaseIntensity	Grundleuchten
+$config.beamGlowBaseIntensity.help	Wie hell der sichtbare Strahl aus der Linse der Taschenlampe bei jeder Helligkeit ist. Mit Leuchten nach Helligkeit ebenfalls auf 0 gibt es keinen sichtbaren Strahl.
+$config.beamGlowIntensity	Leuchten nach Helligkeit
+$config.beamGlowIntensity.help	Wie viel heller der sichtbare Strahl mit der Helligkeit des Lichtkegels wird.
+$config.beamGlowFovOffset	Leuchten schmaler um
+$config.beamGlowFovOffset.help	Um wie viele Grad der sichtbare Strahl schmaler ist als die Breite des Lichtkegels, da das Gobo den Rand des Lichtkegels abdunkelt.
+$config.page.gestures	Gesten
+$config.page.gestures.help	Wohin du greifst, um das Licht zu nehmen, zu bewegen und ein- und auszuschalten, und die Tasten dafür.
+$config.showAllActivationSpheres	Alle Aktivierungskugeln zeigen
+$config.showAllActivationSpheres.help	Zeigt die Zone jeder Geste in ihrer wahren Größe, damit du siehst, wohin du greifen musst, während du sie einstellst.
+$config.bodyActivationSphere	Vom Körper greifen
+$config.bodyActivationSphere.help	Führe eine Hand zur Taschenlampe an deinem Gürtel, um das Licht in diese Hand zu nehmen oder es zurückzustecken.
+$config.bodyActivationSphere.primaryBinding	Mit der Nebenhand greifen
+$config.bodyActivationSphere.secondaryBinding	Mit der Primärhand greifen
+$config.headActivationSphere.help	Führe die Nebenhand an deinen Kopf, um das Licht dort anzubringen oder es auszuschalten. Ihre Zone liegt direkt vor deinen Augen, daher zeigt sie keine Symbole und keine Kugel.
+$config.headActivationSphere.primaryBinding	An den Kopf setzen oder ausschalten
+$config.headActivationSphere.secondaryBinding	In die Nebenhand ziehen
+$config.primaryHandActivationSphere	Primärhand oder Waffen-Taschenlampe
+$config.primaryHandActivationSphere.help	Führe die Nebenhand an die Primärhand oder an die Taschenlampe einer Waffe, um das Licht zwischen ihnen zu bewegen.
+$config.primaryHandActivationSphere.primaryBinding	Zwischen den Händen oder auf die Waffe bewegen
+$config.primaryHandActivationSphere.secondaryBinding	Von der Waffe in die Nebenhand ziehen
+$config.section.twoHandedWeaponToggle	Schalter bei beidhändiger Waffe
+$config.toggleWeaponFlashlightTwoHandedBinding	Waffenlicht umschalten
+$config.toggleWeaponFlashlightTwoHandedBinding.help	Schaltet das Licht ein oder aus, wenn es an der Waffe ist und du die Waffe mit beiden Händen hältst.
+$config.page.advanced	Erweitert
+$config.page.advanced.help	Wie die Taschenlampe gehalten und platziert wird und wie Gegner ihren Lichtkegel bemerken.
+$config.label.grip	Griff
+$config.flashlightGripMode.help	Wie die Hand die Taschenlampe hält: nach vorn wie eine Fackel oder im Obergriff wie einen Eispickel.
+$config.flashlightGripMode.auto	Auto
+$config.flashlightGripMode.auto.help	Danach, wie der Controller gedreht ist.
+$config.flashlightGripMode.forwardOnly	Nur nach vorn
+$config.flashlightGripMode.overhandOnly	Nur Obergriff
+$config.flashlightGripOverhandTiltDegrees	Obergriff ab
+$config.flashlightGripOverhandTiltDegrees.help	Wie weit der Controller aus der Senkrechten gedreht sein muss, in Grad, damit der Griff in den Obergriff wechselt.
+$config.flashlightGripHysteresisDegrees	Zurück nach vorn
+$config.flashlightGripHysteresisDegrees.help	Um wie viele Grad weniger er gedreht sein muss, damit der Griff wieder nach vorn wechselt. Mehr ist ruhiger, weniger ist schneller.
+$config.flipReversedWandMovement	Umgekehrte Bewegung korrigieren
+$config.flipReversedWandMovement.help	Bei Bewegung nach Controller-Richtung kehrt das Licht in der Nebenhand, mit nach hinten zeigendem Controller, deine Bewegung um. Dies dreht sie, sodass du dich dorthin bewegst, wohin der Lichtkegel zeigt. Nur mit Bewegung nach Controller-Richtung in den Einstellungen des Spiels.
+$config.section.flashlightModel	Taschenlampenmodell
+$config.showFlashlightMesh	Modell zeigen
+$config.showFlashlightMesh.help	Zeigt eine Taschenlampe in deiner Hand, während du das Licht hältst.
+$config.flashlightMeshTransform	Nach vorn
+$config.flashlightMeshTransform.help	Wo die Taschenlampe in der Hand sitzt, nach vorn gehalten. Für die rechte Hand eingestellt und links gespiegelt.
+$config.flashlightMeshTransformOverhand	Obergriff
+$config.flashlightMeshTransformOverhand.help	Wo die Taschenlampe in der Hand sitzt, im Obergriff gehalten. Für die rechte Hand eingestellt und links gespiegelt.
+$config.flashlightMeshTransformPA	Nach vorn in Powerrüstung
+$config.flashlightMeshTransformPA.help	Wo die Taschenlampe in der Hand sitzt, nach vorn gehalten in Powerrüstung. Für die rechte Hand eingestellt und links gespiegelt.
+$config.flashlightMeshTransformOverhandPA	Obergriff in Powerrüstung
+$config.flashlightMeshTransformOverhandPA.help	Wo die Taschenlampe in der Hand sitzt, im Obergriff gehalten in Powerrüstung. Für die rechte Hand eingestellt und links gespiegelt.
+$config.section.lightInTheHand	Licht in der Hand
+$config.section.lightInTheHand.help	Gilt, während das Taschenlampenmodell nicht gezeigt wird: Mit dem Modell kommt das Licht aus seiner Linse.
+$config.flashlightInOffhandTransform	Nebenhand nach vorn
+$config.flashlightInOffhandTransform.help	Wo das Licht in der Nebenhand sitzt, nach vorn gehalten, vom Controller aus.
+$config.flashlightInPrimaryHandTransform	Primärhand nach vorn
+$config.flashlightInPrimaryHandTransform.help	Wo das Licht in der Primärhand sitzt, nach vorn gehalten, vom Controller aus.
+$config.flashlightInOffhandTransformOverhand	Nebenhand Obergriff
+$config.flashlightInOffhandTransformOverhand.help	Wo das Licht in der Nebenhand sitzt, im Obergriff gehalten, vom Controller aus.
+$config.flashlightInPrimaryHandTransformOverhand	Primärhand Obergriff
+$config.flashlightInPrimaryHandTransformOverhand.help	Wo das Licht in der Primärhand sitzt, im Obergriff gehalten, vom Controller aus.
+$config.section.bodyStow	Am Körper verstaut
+$config.flashlightBodyTransform	Am Gürtel
+$config.flashlightBodyTransform.help	Wo die Taschenlampe an deinem Gürtel sitzt. Für Rechtshänder eingestellt und für Linkshänder gespiegelt.
+$config.flashlightBodyTransformPA	Am Gürtel in Powerrüstung
+$config.flashlightBodyTransformPA.help	Wo die Taschenlampe am Gürtel der Powerrüstung sitzt. Für Rechtshänder eingestellt und für Linkshänder gespiegelt.
+$config.section.weaponMount	Waffenhalterung
+$config.section.weaponMount.help	Wo der Lichtkegel am Taschenlampenmodell der Waffe beginnt, falls sie eines hat, und wohin er zeigt. Nur solange eine Taschenlampe an der Waffe nötig ist.
+$config.weaponFlashlightMountBeamToMesh	Lichtkegel aus der Waffen-Taschenlampe
+$config.weaponFlashlightMountBeamToMesh.help	Lässt den Lichtkegel der Waffe an ihrem Taschenlampenmodell beginnen, nicht am Lauf. Die Waffe braucht dafür ein Taschenlampenmodell aus einer der unterstützten Mods.
+$config.weaponFlashlightAnchorPrimaryHandSphereToMesh	Geste an der Waffen-Taschenlampe
+$config.weaponFlashlightAnchorPrimaryHandSphereToMesh.help	Legt die Gestenzone der Primärhand auf das Taschenlampenmodell der Waffe, sodass du die Lampe der Waffe mit der Nebenhand erreichst. Die Waffe braucht dafür ein Taschenlampenmodell aus einer der unterstützten Mods.
+$config.weaponFlashlightMountTransform	Lichtkegel an der Taschenlampe
+$config.weaponFlashlightMountTransform.help	Wo der Lichtkegel am Taschenlampenmodell der Waffe beginnt und wohin er zeigt.
+$config.section.enemyLightDetection	Lichterkennung durch Gegner
+$config.section.enemyLightDetection.help	Wie Gegner deinen Lichtkegel bemerken und wie sie darauf reagieren.
+$config.npcDetectionOnlyWhenSneaking	Nur beim Schleichen
+$config.npcDetectionOnlyWhenSneaking.help	Gegner bemerken den Lichtkegel nur, während du schleichst.
+$config.npcDetectionOnlyHostileNpcs	Nur Feinde
+$config.npcDetectionOnlyHostileNpcs.help	Nur wer dir feindlich gesinnt ist, bemerkt den Lichtkegel, damit Siedler im Weg den Gegner hinter ihnen nicht verdecken. Begleiter tun es nie.
+$config.npcDetectionIntervalMs	Prüfen alle
+$config.npcDetectionIntervalMs.help	Wie oft der Lichtkegel gegen die Personen in deiner Nähe geprüft wird, in Millisekunden.
+$config.npcDetectionMaxRange	Reichweite
+$config.npcDetectionMaxRange.help	Wie weit der Lichtkegel jemanden alarmieren kann, in Spieleinheiten, egal wie weit er leuchtet.
+$config.npcDetectionFovMult	Beleuchteter Teil des Lichtkegels
+$config.npcDetectionFovMult.help	Wie viel des Lichtkegels als beleuchtet zählt: 1 ist bis zu seinem schwachen Rand, weniger nur sein heller Kern.
+$config.npcDetectionDirectEnabled	Im Lichtkegel
+$config.npcDetectionDirectEnabled.help	Wer in deinem Lichtkegel steht, bemerkt ihn.
+$config.npcDetectionDirectSoundLevel	Im Lichtkegel: wie alarmierend
+$config.npcDetectionDirectSoundLevel.help	Wie alarmierend dein Lichtkegel auf jemandem ist, so laut wie ein Geräusch dieser Stufe. 0 ist keiner.
+$config.npcDetectionLitSpotEnabled	Wo er auftrifft
+$config.npcDetectionLitSpotEnabled.help	Wer nahe an der Stelle ist, die dein Lichtkegel an einer Wand oder auf dem Boden beleuchtet, bemerkt ihn.
+$config.npcDetectionLitSpotSoundLevel	Wo er auftrifft: wie alarmierend
+$config.npcDetectionLitSpotSoundLevel.help	Wie alarmierend die beleuchtete Stelle ist, so laut wie ein Geräusch dieser Stufe. 0 ist keiner.
+$config.npcDetectionSpottedEventLevel	Sofort entdeckt ab
+$config.npcDetectionSpottedEventLevel.help	Wie stark ein Treffer auf einen Feind, der dich ansieht, sein muss, auf der Skala von Im Lichtkegel: wie alarmierend, damit er dich sofort entdeckt und direkt auf dich zukommt.
+$config.npcDetectionLightLevelEnabled	Das Licht zeigt dich
+$config.npcDetectionLightLevelEnabled.help	Dein Lichtkegel auf jemandem macht dich für alle sichtbar, nicht nur hörbar.
+$config.npcDetectionLightLevelBaseline	Beleuchtet, solange an
+$config.npcDetectionLightLevelBaseline.help	Wie beleuchtet du aussiehst, nur weil das Licht an ist. Halte es unter Beleuchtet bei schwachem Treffer.
+$config.npcDetectionLightLevelMin	Beleuchtet bei schwachem Treffer
+$config.npcDetectionLightLevelMin.help	Wie beleuchtet dich ein schwacher oder ferner Treffer aussehen lässt: 20 bis 40 ist ein dunkler Raum, 150 eine Straßenlaterne, 400 ein heller Raum.
+$config.npcDetectionLightLevelMax	Beleuchtet bei nahem Treffer
+$config.npcDetectionLightLevelMax.help	Wie beleuchtet dich ein Treffer aus nächster Nähe aussehen lässt.
+$config.npcDetectionLightLevelCurve	Aufhellkurve
+$config.npcDetectionLightLevelCurve.help	Wie schnell du heller wirst, wenn der Lichtkegel näher kommt: 1 ist gleichmäßig, mehr bleibt dunkel, bis er nah ist.
+$config.npcDetectionLightLevelDecayMs	Ausblenden
+$config.npcDetectionLightLevelDecayMs.help	Wie lange du beleuchtet bleibst, nachdem der Lichtkegel weg ist, in Millisekunden, damit ein Schwenk nicht flackert.
+
+; The framework's own texts
+$f4cf.switcher.off	Aus
+$f4cf.switcher.on	An
+$f4cf.keyboard.space	Leertaste
+$f4cf.keyboard.clear	Leeren
+$f4cf.keyboard.done	Fertig
+$f4cf.wrist.restore	ANZEIGEN
+$f4cf.wrist.exit	BEENDEN

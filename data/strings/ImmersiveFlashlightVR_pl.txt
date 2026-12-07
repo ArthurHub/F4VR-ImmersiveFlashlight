@@ -1,0 +1,314 @@
+; Immersive Flashlight VR's Polish texts (Polski), translated by machine from its English: a better wording is
+; welcome, on GitHub (https://github.com/ArthurHub/F4VR-ImmersiveFlashlight/issues) or Nexus.
+; Each line is a $ token, a tab and the text. Keep each {} and tag, and \n, a line break; {1} {0} puts the values in
+; another order.
+
+; The beam tuning screen's title and its footer
+$beam.title	IMMERSIVE FLASHLIGHT: USTAWIENIA
+$beam.footer.perLocation	USTAWIAJ WARTOŚCI OSOBNO DLA KAŻDEGO MIEJSCA
+$beam.footer.reset	RESETUJ PRZYWRACA DOMYŚLNE WARTOŚCI MODA
+$beam.footer.save	ZAPISZ LUB ODRZUĆ ZMIANY W MENU KONFIGURACJI
+
+; The location buttons: the line over each, and the location under it
+$beam.location	LATARKA
+$beam.location.onHead	NA GŁOWIE
+$beam.location.onPAHead	HEŁM PANCERZA
+$beam.location.inHand	W RĘCE
+$beam.location.onWeapon	NA BRONI
+
+; The beam tuning toggle, and the values the thumbsticks tune while it is on
+$beam.tuning	WIĄZKA
+$beam.tuning.bottom	STROJENIE
+$beam.value.intensity	JASNOŚĆ
+$beam.value.distance	ZASIĘG
+$beam.value.spread	SZEROKOŚĆ
+
+; The preset buttons: the line over both, the gobo's place in the list (the gobo, of the count), and the color's name
+$beam.switch	ZMIEŃ
+$beam.gobo	GOBO
+$beam.gobo.index	GOBO {}/{}
+$beam.color.custom	WŁASNY
+$beam.color.fullWhite	CZYSTA BIEL
+$beam.color.coolWhite	ZIMNA BIEL
+$beam.color.mostlyWhite	PRAWIE BIAŁY
+$beam.color.warmWhite	CIEPŁA BIEL
+$beam.color.warmDim	CIEPŁY PRZYGASZONY
+$beam.color.amber	BURSZTYN
+$beam.color.red	CZERWONY
+$beam.color.green	ZIELONY
+$beam.color.blue	NIEBIESKI
+$beam.color.purple	FIOLETOWY
+
+; The buttons under the presets
+$beam.reset	RESETUJ
+$beam.exit	WYJDŹ
+
+; The HUD messages of the beam tuning: the location whose values a reset set back, named by a notify.location.* text
+$notify.reset	Przywrócono domyślne wartości wiązki latarki ({})
+$notify.location.onHead	na głowie
+$notify.location.onPAHead	na hełmie pancerza wspomaganego
+$notify.location.inHand	w ręce
+$notify.location.onWeapon	na broni
+$notify.editsNotKept	Zmian wiązki nie można zachować:\notwórz strojenie wiązki z Mods Config
+$notify.noWeapon	Brak broni w ręce,\nwiązka z broni wychodzi z ręki głównej
+
+; The HUD messages of a light turned off with no place for it: by both rules, or by the one of the place asked for
+$notify.lightOff.both	Latarka wyłączona: twoje nakrycie głowy jej nie utrzyma, a broń w twoich rękach nie ma latarki.
+$notify.lightOff.headgear	Latarka wyłączona: twoje nakrycie głowy jej nie utrzyma.
+$notify.lightOff.weapon	Latarka wyłączona: ta broń nie ma latarki.
+
+; The HUD warning of a mod that conflicts with the flashlight's shadows
+$notify.fpsStabilizer	Uwaga: wykryto VR FPS Stabilizer.\nKoliduje z cieniami latarki.\nWyłącz moda albo wyłącz cienie w konfiguracji Immersive Flashlight VR.
+
+; The answer in Mods Config's help line to Open beam tuning with no game loaded
+$config.openBeam.noGame	Strojenie wiązki otworzy się po wczytaniu gry.
+
+; The mod's page in Mods Config: the config spec's texts (data/mod/ModsConfigFO4/Config/ImmersiveFlashlightVR/spec.json).
+; A label.* text is a short label more than one row shows, and an html text keeps its <font> tags.
+$config.help	Światło Pip-Boya na twojej głowie, w twoich rękach lub na twojej broni: jego wiązki i gesty, które je przenoszą.
+$config.beams.coolWhite	Zimna biel
+$config.beams.mostlyWhite	Prawie biały
+$config.beams.warmWhite	Ciepła biel
+$config.beams.warmDim	Ciepły przygaszony
+$config.beams.amber	Bursztyn
+$config.beams.red	Czerwony
+$config.beams.green	Zielony
+$config.beams.blue	Niebieski
+$config.beams.purple	Fioletowy
+$config.beams.uv	UV
+$config.version	<font color='#AAAAAA' size=13>Wersja: {clientState:modVersion}</font>
+$config.section.about	O modzie
+$config.about	Zamiennik latarki Pip-Boya dla VR, której używasz jak prawdziwej: zdejmij ją z pasa, trzymaj w dowolnej ręce, przyłóż do głowy albo zamontuj na broni. Odłóż ją na pas, aby ją wyłączyć. Każde miejsce ma własną wiązkę, a zmiany działają od razu.
+$config.section.help	Pomoc
+$config.wiki	Wiki Immersive Flashlight
+$config.wiki.help	Otwiera wiki Immersive Flashlight w przeglądarce. Zdejmij gogle, aby przeczytać ją na monitorze.
+$config.button.open	Otwórz
+$config.guide.positions	<font color='#10FA78'>Miejsca latarki:</font> twoja latarka może być w dowolnej ręce, na twojej broni albo na twojej głowie (w pancerzu wspomaganym lub bez). Jej miejsce jest zapamiętywane osobno w pancerzu wspomaganym i poza nim.
+$config.guide.interact	<font color='#10FA78'>Jak wchodzić w interakcję:</font> zbliż rękę do punktu interakcji latarki. Gdy będziesz w zasięgu, poczujesz krótkie haptyczne tyknięcie. Naciśnij spust, aby wejść w interakcję.
+$config.guide.belt	<font color='#10FA78'>Latarka przy pasie:</font> sięgnij po latarkę przy pasie i naciśnij spust, aby wziąć ją do ręki. Odłóż ją na pas, aby ją wyłączyć.
+$config.guide.head	<font color='#10FA78'>Latarka na głowie:</font> zbliż rękę pomocniczą do głowy i naciśnij spust, aby od razu włączyć światło na głowie, bez brania go najpierw do ręki.
+$config.guide.transfer	<font color='#10FA78'>Przenoszenie światła:</font> zbliż rękę pomocniczą do ręki głównej i naciśnij spust, aby przenieść światło między rękami albo na broń. To, dokąd trafi, zależy od jego obecnego miejsca i od tego, czy trzymasz broń.
+$config.guide.autoSwitch	<font color='#10FA78'>Automatyczna zmiana:</font> światło w ręce głównej przechodzi na broń palną, gdy ją wyciągniesz, i gaśnie przy broni białej. Światło w ręce pomocniczej przechodzi na broń palną, gdy chwycisz ją oburącz.
+$config.guide.beam	<font color='#10FA78'>Ustawienia wiązki:</font> każde miejsce latarki ma własne ustawienia wiązki. Dostosuj je osobno na stronie Wiązka.
+$config.guide.requirements	<font color='#10FA78'>Wymagania:</font> domyślnie światło na głowie wymaga hełmu lub kasku. Niektóre mody broni wymagają widocznej nasadki latarki, aby zamontować światło na broni. Obie restrykcje zmienisz na stronie Ogólne.
+$config.guide.enemies	<font color='#10FA78'>Czujność wrogów:</font> wrogie postacie mogą przyjść sprawdzić, gdy twoja wiązka je oświetli lub oświetli miejsce w ich pobliżu. Ustaw to zachowanie na stronie Zaawansowane.
+$config.section.developer	Deweloper
+$config.logLevel	Poziom logu
+$config.logLevel.help	Ile mod zapisuje w swoim logu.
+$config.logLevel.info	Info
+$config.logLevel.info.help	Podstawowy log.
+$config.logLevel.debug	Debug
+$config.logLevel.debug.help	Więcej logów, aby znaleźć problem.
+$config.logLevel.trace	Trace
+$config.logLevel.trace.help	Bardzo dużo logów, w każdej klatce. Spowalnia grę.
+$config.debugDrawEnabled	Rysowanie debugowe
+$config.debugDrawEnabled.help	Rysuje w świecie nakładkę debugowania moda: co postacie wokół ciebie widzą z wiązki.
+$config.vruiDevLayout	Układ deweloperski UI VR
+$config.vruiDevLayout.help	Ustawia rozmieszczenie UI w świecie przez plik układu deweloperskiego, gdy gra działa.
+$config.devLayoutFile	Plik układu deweloperskiego
+$config.devLayoutFile.help	Otwiera plik układu deweloperskiego na pulpicie. Zdejmij gogle, aby go edytować; zapisaną zmianę od razu widać w grze.
+$config.page.general	Ogólne
+$config.page.general.help	Gdzie jest światło, jego cienie i czego potrzebuje latarka.
+$config.section.currentLocation	Obecne miejsce
+$config.flashlightLocation	Miejsce na ciele
+$config.flashlightLocation.help	Gdzie jest światło poza pancerzem wspomaganym. Przeniesienie go rękami też to ustawia.
+$config.label.head	Głowa
+$config.label.offhand	Ręka pomocnicza
+$config.label.primaryHand	Ręka główna
+$config.flashlightLocationInPA	Miejsce w pancerzu wspomaganym
+$config.flashlightLocationInPA.help	Gdzie jest światło w pancerzu wspomaganym, osobno od miejsca poza nim. Na głowie to lampa hełmu.
+$config.label.light	Światło
+$config.shadows	Cienie
+$config.shadows.help	Czy wiązka rzuca cienie. Cienie kosztują trochę wydajności.
+$config.shadows.on	Wł.
+$config.shadows.on.help	Wiązka rzuca cienie.
+$config.shadows.off	Wył.
+$config.shadows.off.help	Bez cieni, dla lepszej wydajności.
+$config.warning.shadowQuality	<font color='#FFBF33'>UWAGA: jakość cieni w grze jest poniżej Wysokiej</font>, co może zepsuć cienie wiązki. Ustaw ją na WYSOKĄ w Ustawieniach > Wydajność gry albo wyłącz cienie latarki.
+$config.warnAboutFPSStabilizerMod	Ostrzegaj o VR FPS Stabilizer
+$config.warnAboutFPSStabilizerMod.help	Pokazuje ostrzeżenie, gdy zainstalowany jest VR FPS Stabilizer, ponieważ obniża on jakość cieni w grze podczas grania, co psuje cienie wiązki.
+$config.warning.fpsStabilizer	<font color='#FFBF33'>UWAGA: zainstalowano VR FPS Stabilizer</font> - obniża on jakość cieni w grze podczas grania, co może zepsuć cienie wiązki. Wyłącz cienie latarki albo go usuń.
+$config.keepFlashlightOnInPipboy	Nie gaś światła przy otwieraniu Pip-Boya
+$config.keepFlashlightOnInPipboy.help	Utrzymuje światło włączone, gdy Pip-Boy jest otwarty. Wyłączone: światło gaśnie, gdy Pip-Boy jest otwarty, jak w podstawowej grze.
+$config.disableVanillaFlashlightToggle	Wyłącz przełącznik latarki z gry
+$config.disableVanillaFlashlightToggle.help	Wyłącza własny przełącznik latarki gry (długie naciśnięcie spustu ręki pomocniczej), aby tylko gesty tego moda włączały i wyłączały światło.
+$config.section.features	Funkcje
+$config.showFlashlightOnBody	Zdejmowanie latarki z ciała
+$config.showFlashlightOnBody.help	Latarka wisi przy twoim pasie, gdy nie jest w ręce: sięgnij po nią, aby wziąć światło, albo odłóż ją, aby je wyłączyć. Wyłączone: nie ma modelu ani chwytu.
+$config.flashlightHeadgearRequirement	Wymagaj nakrycia głowy dla światła na głowie
+$config.flashlightHeadgearRequirement.help	Co musisz mieć na głowie, aby światło mogło się tam znaleźć, poza pancerzem wspomaganym. Bez tego światło na głowie jest niedozwolone.
+$config.label.notRequired	Niewymagane
+$config.flashlightHeadgearRequirement.notRequired.help	Światło zawsze może trafić na głowę.
+$config.flashlightHeadgearRequirement.anyHeadgear	Dowolne nakrycie głowy
+$config.flashlightHeadgearRequirement.anyHeadgear.help	Cokolwiek w slocie głowy.
+$config.flashlightHeadgearRequirement.helmetsOnly	Tylko hełmy
+$config.flashlightHeadgearRequirement.helmetsOnly.help	Hełmy i kaski, nie miękkie czapki.
+$config.weaponFlashlightMeshRequired	Wymagaj latarki na broni
+$config.weaponFlashlightMeshRequired.help	Czy światło trafia na broń tylko wtedy, gdy broń ma model latarki. Bez niego światło na broni jest niedozwolone.
+$config.weaponFlashlightMeshRequired.notRequired.help	Światło zawsze może trafić na broń.
+$config.weaponFlashlightMeshRequired.required	Wymagane
+$config.weaponFlashlightMeshRequired.required.help	Tylko broń z modelem latarki.
+$config.weaponFlashlightMeshRequired.requiredWithAWeaponMod	Wymagane z modem broni
+$config.weaponFlashlightMeshRequired.requiredWithAWeaponMod.help	Tylko broń z modelem latarki, gdy zainstalowany jest VRCP DOOM Merged lub Tactical Weapon Mods.
+$config.weaponMod.doom	Wykryto obsługiwany mod latarki na broń: VRCP DOOM Merged.
+$config.weaponMod.tactical	Wykryto obsługiwany mod latarki na broń: Tactical Weapon Mods.
+$config.weaponMod.none	Nie wykryto obsługiwanego moda latarki na broń. „Niewymagane” i „Wymagane z modem broni” pozwalają światłu trafić na każdą broń, a „Wymagane” trzyma je z dala od każdej broni bez modelu latarki.
+$config.restrictionFallback	Przenoś światło, gdy jego miejsce jest niedozwolone
+$config.restrictionFallback.help	Gdy wymaganie wyklucza miejsce światła, przechodzi ono do następnego wolnego miejsca: twoja głowa, wolna ręka, potem broń, i wraca, gdy jego miejsce znów jest dozwolone. Wyłączone: światło zamiast tego gaśnie.
+$config.npcDetectionEnabled	Wrogowie wykrywają światło gracza
+$config.npcDetectionEnabled.help	Wrogowie, do których dociera twoja wiązka lub którzy widzą, gdzie pada, zauważają światło i przychodzą szukać jego źródła. Dostrój to na stronie Zaawansowane.
+$config.page.beam	Wiązka
+$config.page.beam.help	Jak wygląda wiązka w każdym miejscu, w którym może być światło.
+$config.openBeam	Strój wiązki w świecie
+$config.openBeam.help	Otwiera strojenie wiązek Immersive Flashlight na twojej ręce: przenoś światło między jego miejscami i strój każdą wiązkę, widząc ją.
+$config.button.tune	Strój
+$config.label.intensity	Jasność
+$config.flashlightOnHeadFade.help	Jak jasna jest wiązka na głowie.
+$config.label.distance	Zasięg
+$config.flashlightOnHeadRadius.help	Jak daleko wiązka oświetla na głowie, w jednostkach gry.
+$config.label.spread	Szerokość
+$config.flashlightOnHeadFov.help	Jak szeroka jest wiązka na głowie, w stopniach.
+$config.label.color	Kolor
+$config.flashlightOnHeadColor.help	Kolor światła na głowie.
+$config.label.gobo	Gobo
+$config.flashlightOnHeadGoboPath.help	Tekstura, która kształtuje wiązkę na głowie: jej pierścienie, krawędź i to, jak zanika.
+$config.label.position	Pozycja
+$config.flashlightOnHeadTransform.help	Gdzie światło siedzi na głowie i dokąd świeci, względem twojej głowy.
+$config.section.headInPowerArmor	Głowa w pancerzu wspomaganym
+$config.flashlightOnPAHeadFade.help	Jak jasna jest wiązka na hełmie pancerza wspomaganego.
+$config.flashlightOnPAHeadRadius.help	Jak daleko wiązka oświetla na hełmie pancerza wspomaganego, w jednostkach gry.
+$config.flashlightOnPAHeadFov.help	Jak szeroka jest wiązka na hełmie pancerza wspomaganego, w stopniach.
+$config.flashlightOnPAHeadColor.help	Kolor światła na hełmie pancerza wspomaganego.
+$config.flashlightOnPAHeadGoboPath.help	Tekstura, która kształtuje wiązkę na hełmie pancerza wspomaganego: jej pierścienie, krawędź i to, jak zanika.
+$config.flashlightOnPAHeadTransform.help	Gdzie światło siedzi na hełmie pancerza wspomaganego i dokąd świeci, względem hełmu.
+$config.section.inHand	W ręce
+$config.flashlightInHandFade.help	Jak jasna jest wiązka w dowolnej ręce.
+$config.flashlightInHandRadius.help	Jak daleko wiązka oświetla w dowolnej ręce, w jednostkach gry.
+$config.flashlightInHandFov.help	Jak szeroka jest wiązka w dowolnej ręce, w stopniach.
+$config.flashlightInHandColor.help	Kolor światła w dowolnej ręce.
+$config.flashlightInHandGoboPath.help	Tekstura, która kształtuje wiązkę w dowolnej ręce: jej pierścienie, krawędź i to, jak zanika.
+$config.section.onWeapon	Na broni
+$config.flashlightOnWeaponFade.help	Jak jasna jest wiązka na broni.
+$config.flashlightOnWeaponRadius.help	Jak daleko wiązka oświetla na broni, w jednostkach gry.
+$config.flashlightOnWeaponFov.help	Jak szeroka jest wiązka na broni, w stopniach.
+$config.flashlightOnWeaponColor.help	Kolor światła na broni.
+$config.flashlightOnWeaponGoboPath.help	Tekstura, która kształtuje wiązkę na broni: jej pierścienie, krawędź i to, jak zanika.
+$config.section.allBeams	Wszystkie wiązki
+$config.section.allBeams.help	Co łączy wszystkie wiązki: gdzie zaczynają oświetlać i widoczny promień latarki w ręce lub na broni.
+$config.flashlightNearDistance	Bliska odległość
+$config.flashlightNearDistance.help	Jak blisko światło zaczyna oświetlać i rzucać cienie. Dzięki temu twoje ręce, głowa i ekwipunek nie rzucają cieni.
+$config.beamGlowBaseIntensity	Bazowa poświata
+$config.beamGlowBaseIntensity.help	Jak jasny jest widoczny promień z soczewki latarki przy każdej jasności. Gdy Poświata wg jasności też jest na 0, nie ma widocznego promienia.
+$config.beamGlowIntensity	Poświata wg jasności
+$config.beamGlowIntensity.help	O ile jaśniejszy staje się widoczny promień wraz z jasnością wiązki.
+$config.beamGlowFovOffset	Poświata węższa o
+$config.beamGlowFovOffset.help	O ile stopni widoczny promień jest węższy niż szerokość wiązki, bo gobo przyciemnia krawędź wiązki.
+$config.page.gestures	Gesty
+$config.page.gestures.help	Gdzie sięgasz, aby wziąć, przenieść, włączyć i wyłączyć światło, oraz przyciski, które to robią.
+$config.showAllActivationSpheres	Pokaż wszystkie sfery aktywacji
+$config.showAllActivationSpheres.help	Pokazuje strefę każdego gestu w jej prawdziwym rozmiarze, abyś widział, gdzie sięgać, gdy je ustawiasz.
+$config.bodyActivationSphere	Chwyt z ciała
+$config.bodyActivationSphere.help	Sięgnij ręką do latarki przy pasie, aby wziąć światło do tej ręki albo je odłożyć.
+$config.bodyActivationSphere.primaryBinding	Chwyć ręką pomocniczą
+$config.bodyActivationSphere.secondaryBinding	Chwyć ręką główną
+$config.headActivationSphere.help	Zbliż rękę pomocniczą do głowy, aby umieścić tam światło albo je wyłączyć. Jej strefa jest tuż przed twoimi oczami, więc nie pokazuje ikon ani sfery.
+$config.headActivationSphere.primaryBinding	Załóż na głowę albo wyłącz
+$config.headActivationSphere.secondaryBinding	Przenieś do ręki pomocniczej
+$config.primaryHandActivationSphere	Ręka główna lub latarka broni
+$config.primaryHandActivationSphere.help	Zbliż rękę pomocniczą do ręki głównej lub do latarki broni, aby przenosić światło między nimi.
+$config.primaryHandActivationSphere.primaryBinding	Przenieś między rękami albo na broń
+$config.primaryHandActivationSphere.secondaryBinding	Przenieś z broni do ręki pomocniczej
+$config.section.twoHandedWeaponToggle	Przełącznik przy broni dwuręcznej
+$config.toggleWeaponFlashlightTwoHandedBinding	Przełącz światło broni
+$config.toggleWeaponFlashlightTwoHandedBinding.help	Włącza lub wyłącza światło, gdy jest na broni, a ty trzymasz broń oburącz.
+$config.page.advanced	Zaawansowane
+$config.page.advanced.help	Jak latarka jest trzymana i umieszczana oraz jak wrogowie zauważają jej wiązkę.
+$config.label.grip	Chwyt
+$config.flashlightGripMode.help	Jak ręka trzyma latarkę: przodem jak pochodnię albo odwrotnie jak czekan.
+$config.flashlightGripMode.auto	Auto
+$config.flashlightGripMode.auto.help	Według tego, jak obrócony jest kontroler.
+$config.flashlightGripMode.forwardOnly	Tylko przodem
+$config.flashlightGripMode.overhandOnly	Tylko odwrotny
+$config.flashlightGripOverhandTiltDegrees	Odwrotny od
+$config.flashlightGripOverhandTiltDegrees.help	Jak bardzo kontroler jest obrócony od pionu, w stopniach, aby chwyt przeszedł na odwrotny.
+$config.flashlightGripHysteresisDegrees	Powrót do przodu
+$config.flashlightGripHysteresisDegrees.help	O ile stopni mniej musi być obrócony, aby chwyt wrócił do przodu. Więcej jest stabilniej, mniej szybciej.
+$config.flipReversedWandMovement	Popraw odwrócony ruch
+$config.flipReversedWandMovement.help	Przy ruchu zgodnym z kierunkiem kontrolera trzymanie światła w ręce pomocniczej z kontrolerem skierowanym do tyłu odwraca twój ruch. To go odwraca, abyś szedł tam, gdzie świeci wiązka. Tylko z ruchem zgodnym z kierunkiem kontrolera włączonym w ustawieniach gry.
+$config.section.flashlightModel	Model latarki
+$config.showFlashlightMesh	Pokaż model
+$config.showFlashlightMesh.help	Pokazuje latarkę w twojej ręce, gdy trzymasz światło.
+$config.flashlightMeshTransform	Przodem
+$config.flashlightMeshTransform.help	Gdzie latarka siedzi w ręce, trzymana przodem. Ustawione dla prawej ręki i odbite dla lewej.
+$config.flashlightMeshTransformOverhand	Odwrotny
+$config.flashlightMeshTransformOverhand.help	Gdzie latarka siedzi w ręce, trzymana odwrotnie. Ustawione dla prawej ręki i odbite dla lewej.
+$config.flashlightMeshTransformPA	Przodem w pancerzu wspomaganym
+$config.flashlightMeshTransformPA.help	Gdzie latarka siedzi w ręce, trzymana przodem w pancerzu wspomaganym. Ustawione dla prawej ręki i odbite dla lewej.
+$config.flashlightMeshTransformOverhandPA	Odwrotny w pancerzu wspomaganym
+$config.flashlightMeshTransformOverhandPA.help	Gdzie latarka siedzi w ręce, trzymana odwrotnie w pancerzu wspomaganym. Ustawione dla prawej ręki i odbite dla lewej.
+$config.section.lightInTheHand	Światło w ręce
+$config.section.lightInTheHand.help	Używane, gdy model latarki nie jest pokazany: z modelem światło wychodzi z jego soczewki.
+$config.flashlightInOffhandTransform	Ręka pomocnicza przodem
+$config.flashlightInOffhandTransform.help	Gdzie światło siedzi w ręce pomocniczej, trzymane przodem, względem kontrolera.
+$config.flashlightInPrimaryHandTransform	Ręka główna przodem
+$config.flashlightInPrimaryHandTransform.help	Gdzie światło siedzi w ręce głównej, trzymane przodem, względem kontrolera.
+$config.flashlightInOffhandTransformOverhand	Ręka pomocnicza odwrotnie
+$config.flashlightInOffhandTransformOverhand.help	Gdzie światło siedzi w ręce pomocniczej, trzymane odwrotnie, względem kontrolera.
+$config.flashlightInPrimaryHandTransformOverhand	Ręka główna odwrotnie
+$config.flashlightInPrimaryHandTransformOverhand.help	Gdzie światło siedzi w ręce głównej, trzymane odwrotnie, względem kontrolera.
+$config.section.bodyStow	Schowek na ciele
+$config.flashlightBodyTransform	Przy pasie
+$config.flashlightBodyTransform.help	Gdzie latarka siedzi przy twoim pasie. Ustawione dla praworęcznych i odbite dla leworęcznych.
+$config.flashlightBodyTransformPA	Przy pasie w pancerzu wspomaganym
+$config.flashlightBodyTransformPA.help	Gdzie latarka siedzi przy pasie pancerza wspomaganego. Ustawione dla praworęcznych i odbite dla leworęcznych.
+$config.section.weaponMount	Mocowanie na broni
+$config.section.weaponMount.help	Gdzie wiązka zaczyna się na modelu latarki broni, jeśli go ma, i dokąd świeci. Tylko gdy latarka na broni jest wymagana.
+$config.weaponFlashlightMountBeamToMesh	Wiązka z latarki broni
+$config.weaponFlashlightMountBeamToMesh.help	Wiązka broni zaczyna się na jej modelu latarki, nie na lufie. Wymaga, aby broń miała model latarki z jednego z obsługiwanych modów.
+$config.weaponFlashlightAnchorPrimaryHandSphereToMesh	Gest przy latarce broni
+$config.weaponFlashlightAnchorPrimaryHandSphereToMesh.help	Umieszcza strefę gestu ręki głównej na modelu latarki broni, abyś sięgał lampy broni ręką pomocniczą. Wymaga, aby broń miała model latarki z jednego z obsługiwanych modów.
+$config.weaponFlashlightMountTransform	Wiązka na latarce
+$config.weaponFlashlightMountTransform.help	Gdzie wiązka zaczyna się na modelu latarki broni i dokąd świeci.
+$config.section.enemyLightDetection	Wykrywanie światła przez wrogów
+$config.section.enemyLightDetection.help	Jak wrogowie zauważają twoją wiązkę i jak na nią reagują.
+$config.npcDetectionOnlyWhenSneaking	Tylko podczas skradania
+$config.npcDetectionOnlyWhenSneaking.help	Wrogowie zauważają wiązkę tylko, gdy się skradasz.
+$config.npcDetectionOnlyHostileNpcs	Tylko wrodzy
+$config.npcDetectionOnlyHostileNpcs.help	Tylko wrogo do ciebie nastawieni zauważają wiązkę, aby osadnicy na drodze nie zasłaniali wroga za nimi. Towarzysze nigdy.
+$config.npcDetectionIntervalMs	Sprawdzaj co
+$config.npcDetectionIntervalMs.help	Jak często wiązka jest sprawdzana względem osób w pobliżu, w milisekundach.
+$config.npcDetectionMaxRange	Zasięg alarmu
+$config.npcDetectionMaxRange.help	Jak daleko wiązka może kogoś zaalarmować, w jednostkach gry, niezależnie od tego, jak daleko świeci.
+$config.npcDetectionFovMult	Oświetlona część wiązki
+$config.npcDetectionFovMult.help	Jaka część wiązki liczy się jako oświetlona: 1 to do jej słabej krawędzi, mniej tylko jasny rdzeń.
+$config.npcDetectionDirectEnabled	W wiązce
+$config.npcDetectionDirectEnabled.help	Ktoś stojący w twojej wiązce ją zauważa.
+$config.npcDetectionDirectSoundLevel	W wiązce: jak alarmujące
+$config.npcDetectionDirectSoundLevel.help	Jak alarmująca jest twoja wiązka na kimś, tak głośna jak dźwięk tego poziomu. 0 to brak.
+$config.npcDetectionLitSpotEnabled	Gdzie pada
+$config.npcDetectionLitSpotEnabled.help	Ktoś w pobliżu plamy, którą twoja wiązka oświetla na ścianie lub podłodze, ją zauważa.
+$config.npcDetectionLitSpotSoundLevel	Gdzie pada: jak alarmujące
+$config.npcDetectionLitSpotSoundLevel.help	Jak alarmująca jest oświetlona plama, tak głośna jak dźwięk tego poziomu. 0 to brak.
+$config.npcDetectionSpottedEventLevel	Natychmiastowe wykrycie od
+$config.npcDetectionSpottedEventLevel.help	Jak silne musi być trafienie we wroga zwróconego do ciebie, w skali W wiązce: jak alarmujące, aby od razu cię wykrył i ruszył prosto na ciebie.
+$config.npcDetectionLightLevelEnabled	Światło cię zdradza
+$config.npcDetectionLightLevelEnabled.help	Twoja wiązka na kimś czyni cię widocznym dla wszystkich, nie tylko słyszalnym.
+$config.npcDetectionLightLevelBaseline	Oświetlenie przy włączonym
+$config.npcDetectionLightLevelBaseline.help	Jak oświetlony wyglądasz tylko przez to, że światło jest włączone. Trzymaj to poniżej Oświetlenie przy słabym trafieniu.
+$config.npcDetectionLightLevelMin	Oświetlenie przy słabym trafieniu
+$config.npcDetectionLightLevelMin.help	Jak oświetlonym czyni cię słabe lub dalekie trafienie: 20 do 40 to ciemny pokój, 150 latarnia uliczna, 400 jasny pokój.
+$config.npcDetectionLightLevelMax	Oświetlenie przy bliskim trafieniu
+$config.npcDetectionLightLevelMax.help	Jak oświetlonym czyni cię trafienie z bliska.
+$config.npcDetectionLightLevelCurve	Krzywa rozjaśniania
+$config.npcDetectionLightLevelCurve.help	Jak szybko się rozjaśniasz, gdy wiązka się zbliża: 1 to równo, więcej pozostaje ciemne, aż będzie blisko.
+$config.npcDetectionLightLevelDecayMs	Wygaszanie
+$config.npcDetectionLightLevelDecayMs.help	Jak długo pozostajesz oświetlony po odejściu wiązki, w milisekundach, aby omiatanie nie migotało.
+
+; The framework's own texts
+$f4cf.switcher.off	Wył.
+$f4cf.switcher.on	Wł.
+$f4cf.keyboard.space	Spacja
+$f4cf.keyboard.clear	Wyczyść
+$f4cf.keyboard.done	Gotowe
+$f4cf.wrist.restore	PRZYWRÓĆ
+$f4cf.wrist.exit	WYJDŹ

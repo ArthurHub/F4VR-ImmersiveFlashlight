@@ -1,0 +1,314 @@
+; Immersive Flashlight VR's Russian texts (Русский), translated by machine from its English: a better wording is
+; welcome, on GitHub (https://github.com/ArthurHub/F4VR-ImmersiveFlashlight/issues) or Nexus.
+; Each line is a $ token, a tab and the text. Keep each {} and tag, and \n, a line break; {1} {0} puts the values in
+; another order.
+
+; The beam tuning screen's title and its footer
+$beam.title	IMMERSIVE FLASHLIGHT: НАСТРОЙКИ
+$beam.footer.perLocation	НАСТРАИВАЙТЕ ЗНАЧЕНИЯ ОТДЕЛЬНО ДЛЯ КАЖДОГО МЕСТА
+$beam.footer.reset	СБРОС ВОЗВРАЩАЕТ ЗНАЧЕНИЯ МОДА ПО УМОЛЧАНИЮ
+$beam.footer.save	СОХРАНИТЕ ИЛИ ОТМЕНИТЕ ИЗМЕНЕНИЯ В МЕНЮ НАСТРОЕК
+
+; The location buttons: the line over each, and the location under it
+$beam.location	ФОНАРЬ
+$beam.location.onHead	НА ГОЛОВЕ
+$beam.location.onPAHead	ШЛЕМ БРОНИ
+$beam.location.inHand	В РУКЕ
+$beam.location.onWeapon	НА ОРУЖИИ
+
+; The beam tuning toggle, and the values the thumbsticks tune while it is on
+$beam.tuning	ЛУЧ
+$beam.tuning.bottom	НАСТРОЙКА
+$beam.value.intensity	ЯРКОСТЬ
+$beam.value.distance	ДАЛЬНОСТЬ
+$beam.value.spread	ШИРИНА
+
+; The preset buttons: the line over both, the gobo's place in the list (the gobo, of the count), and the color's name
+$beam.switch	СМЕНИТЬ
+$beam.gobo	ГОБО
+$beam.gobo.index	ГОБО {}/{}
+$beam.color.custom	СВОЙ
+$beam.color.fullWhite	ЧИСТЫЙ БЕЛЫЙ
+$beam.color.coolWhite	ХОЛОДНЫЙ БЕЛЫЙ
+$beam.color.mostlyWhite	ПОЧТИ БЕЛЫЙ
+$beam.color.warmWhite	ТЁПЛЫЙ БЕЛЫЙ
+$beam.color.warmDim	ТЁПЛЫЙ ТУСКЛЫЙ
+$beam.color.amber	ЯНТАРНЫЙ
+$beam.color.red	КРАСНЫЙ
+$beam.color.green	ЗЕЛЁНЫЙ
+$beam.color.blue	СИНИЙ
+$beam.color.purple	ФИОЛЕТОВЫЙ
+
+; The buttons under the presets
+$beam.reset	СБРОС
+$beam.exit	ВЫЙТИ
+
+; The HUD messages of the beam tuning: the location whose values a reset set back, named by a notify.location.* text
+$notify.reset	Значения луча фонаря ({}) сброшены по умолчанию
+$notify.location.onHead	на голове
+$notify.location.onPAHead	на шлеме силовой брони
+$notify.location.inHand	в руке
+$notify.location.onWeapon	на оружии
+$notify.editsNotKept	Изменения луча нельзя сохранить:\nоткройте настройку луча из Mods Config
+$notify.noWeapon	В руке нет оружия,\nлуч на оружии идёт из основной руки
+
+; The HUD messages of a light turned off with no place for it: by both rules, or by the one of the place asked for
+$notify.lightOff.both	Фонарь выключен: ваш головной убор не может его держать, а у оружия в ваших руках нет фонаря.
+$notify.lightOff.headgear	Фонарь выключен: ваш головной убор не может его держать.
+$notify.lightOff.weapon	Фонарь выключен: у этого оружия нет фонаря.
+
+; The HUD warning of a mod that conflicts with the flashlight's shadows
+$notify.fpsStabilizer	Внимание: обнаружен VR FPS Stabilizer.\nОн мешает теням фонаря.\nОтключите мод или выключите тени в настройках Immersive Flashlight VR.
+
+; The answer in Mods Config's help line to Open beam tuning with no game loaded
+$config.openBeam.noGame	Настройка луча откроется, когда игра будет загружена.
+
+; The mod's page in Mods Config: the config spec's texts (data/mod/ModsConfigFO4/Config/ImmersiveFlashlightVR/spec.json).
+; A label.* text is a short label more than one row shows, and an html text keeps its <font> tags.
+$config.help	Свет Pip-Boy на вашей голове, в ваших руках или на вашем оружии: его лучи и жесты, которые его перемещают.
+$config.beams.coolWhite	Холодный белый
+$config.beams.mostlyWhite	Почти белый
+$config.beams.warmWhite	Тёплый белый
+$config.beams.warmDim	Тёплый тусклый
+$config.beams.amber	Янтарный
+$config.beams.red	Красный
+$config.beams.green	Зелёный
+$config.beams.blue	Синий
+$config.beams.purple	Фиолетовый
+$config.beams.uv	УФ
+$config.version	<font color='#AAAAAA' size=13>Версия: {clientState:modVersion}</font>
+$config.section.about	О моде
+$config.about	Замена фонаря Pip-Boy для VR, которой вы пользуетесь как настоящим фонарём: снимите его с пояса, держите в любой руке, поднесите к голове или закрепите на оружии. Верните его на пояс, чтобы выключить. У каждого места свой луч, и изменения применяются сразу.
+$config.section.help	Справка
+$config.wiki	Вики Immersive Flashlight
+$config.wiki.help	Открывает вики Immersive Flashlight в браузере. Снимите шлем VR, чтобы прочитать её на мониторе.
+$config.button.open	Открыть
+$config.guide.positions	<font color='#10FA78'>Места фонаря:</font> ваш фонарь может быть в любой руке, на оружии или на голове (в силовой броне или без неё). Его место запоминается отдельно в силовой броне и без неё.
+$config.guide.interact	<font color='#10FA78'>Как взаимодействовать:</font> поднесите руку к точке взаимодействия фонаря. Когда вы в зоне досягаемости, вы почувствуете короткий тактильный отклик. Нажмите на спуск, чтобы взаимодействовать.
+$config.guide.belt	<font color='#10FA78'>Фонарь на поясе:</font> потянитесь к фонарю на поясе и нажмите на спуск, чтобы взять его в руку. Верните его на пояс, чтобы выключить.
+$config.guide.head	<font color='#10FA78'>Фонарь на голове:</font> поднесите вторую руку к голове и нажмите на спуск, чтобы сразу включить свет на голове, не беря его сначала в руку.
+$config.guide.transfer	<font color='#10FA78'>Передача света:</font> поднесите вторую руку к основной и нажмите на спуск, чтобы переместить свет между руками или на оружие. Куда он попадёт, зависит от его текущего места и от того, держите ли вы оружие.
+$config.guide.autoSwitch	<font color='#10FA78'>Автоматическое переключение:</font> свет в основной руке переходит на огнестрельное оружие, когда вы его достаёте, и гаснет с оружием ближнего боя. Свет во второй руке переходит на огнестрельное оружие, когда вы берёте его двумя руками.
+$config.guide.beam	<font color='#10FA78'>Настройки луча:</font> у каждого места фонаря свои настройки луча. Настройте их по отдельности на странице Луч.
+$config.guide.requirements	<font color='#10FA78'>Требования:</font> по умолчанию для света на голове нужен шлем или каска. Некоторые моды оружия требуют видимую насадку-фонарь, чтобы закрепить свет на оружии. Оба ограничения меняются на странице Общие.
+$config.guide.enemies	<font color='#10FA78'>Внимание врагов:</font> враждебные NPC могут прийти проверить, когда ваш луч попадает на них или освещает место рядом с ними. Настройте это поведение на странице Дополнительно.
+$config.section.developer	Разработчик
+$config.logLevel	Уровень журнала
+$config.logLevel.help	Сколько мод пишет в свой журнал.
+$config.logLevel.info	Info
+$config.logLevel.info.help	Основной журнал.
+$config.logLevel.debug	Debug
+$config.logLevel.debug.help	Больше журнала, чтобы найти проблему.
+$config.logLevel.trace	Trace
+$config.logLevel.trace.help	Очень много журнала, каждый кадр. Замедляет игру.
+$config.debugDrawEnabled	Отладочная отрисовка
+$config.debugDrawEnabled.help	Рисует в мире отладочный слой мода: что NPC вокруг вас видят от луча.
+$config.vruiDevLayout	Макет разработки VR UI
+$config.vruiDevLayout.help	Настраивает размещение UI в мире через файл макета разработки, пока игра запущена.
+$config.devLayoutFile	Файл макета разработки
+$config.devLayoutFile.help	Открывает файл макета разработки на рабочем столе. Снимите шлем VR, чтобы его отредактировать; сохранённое изменение сразу видно в игре.
+$config.page.general	Общие
+$config.page.general.help	Где свет, его тени и что нужно фонарю.
+$config.section.currentLocation	Текущее место
+$config.flashlightLocation	Место на теле
+$config.flashlightLocation.help	Где свет вне силовой брони. Перемещение его руками тоже меняет это значение.
+$config.label.head	Голова
+$config.label.offhand	Вторая рука
+$config.label.primaryHand	Основная рука
+$config.flashlightLocationInPA	Место в силовой броне
+$config.flashlightLocationInPA.help	Где свет в силовой броне, отдельно от места вне её. На голове это лампа шлема.
+$config.label.light	Свет
+$config.shadows	Тени
+$config.shadows.help	Отбрасывает ли луч тени. Тени немного снижают производительность.
+$config.shadows.on	Вкл.
+$config.shadows.on.help	Луч отбрасывает тени.
+$config.shadows.off	Выкл.
+$config.shadows.off.help	Без теней, для большей производительности.
+$config.warning.shadowQuality	<font color='#FFBF33'>ВНИМАНИЕ: качество теней в игре ниже Высокого</font>, из-за чего тени луча могут ломаться. Установите ВЫСОКОЕ в Настройках > Производительность игры или выключите тени фонаря.
+$config.warnAboutFPSStabilizerMod	Предупреждать о VR FPS Stabilizer
+$config.warnAboutFPSStabilizerMod.help	Показывает предупреждение, если установлен VR FPS Stabilizer: он снижает качество теней в игре во время игры, из-за чего тени луча ломаются.
+$config.warning.fpsStabilizer	<font color='#FFBF33'>ВНИМАНИЕ: установлен VR FPS Stabilizer</font> - он снижает качество теней в игре во время игры, из-за чего тени луча могут ломаться. Выключите тени фонаря или удалите его.
+$config.keepFlashlightOnInPipboy	Не гасить свет при открытии Pip-Boy
+$config.keepFlashlightOnInPipboy.help	Свет остаётся включённым, пока Pip-Boy открыт. Если выключено, свет гаснет, пока Pip-Boy открыт, как в основной игре.
+$config.disableVanillaFlashlightToggle	Отключить переключатель фонаря игры
+$config.disableVanillaFlashlightToggle.help	Отключает собственный переключатель фонаря игры (долгое нажатие спуска второй руки), чтобы свет включали и выключали только жесты этого мода.
+$config.section.features	Функции
+$config.showFlashlightOnBody	Брать фонарь с тела
+$config.showFlashlightOnBody.help	Фонарь висит на поясе, пока он не в руке: потянитесь к нему, чтобы взять свет, или верните его, чтобы выключить. Если выключено, нет ни модели, ни захвата.
+$config.flashlightHeadgearRequirement	Нужен головной убор для света на голове
+$config.flashlightHeadgearRequirement.help	Что должно быть у вас на голове, чтобы свет мог туда попасть, вне силовой брони. Без этого свет на голове не разрешён.
+$config.label.notRequired	Не требуется
+$config.flashlightHeadgearRequirement.notRequired.help	Свет всегда может быть на голове.
+$config.flashlightHeadgearRequirement.anyHeadgear	Любой головной убор
+$config.flashlightHeadgearRequirement.anyHeadgear.help	Всё, что в слоте головы.
+$config.flashlightHeadgearRequirement.helmetsOnly	Только шлемы
+$config.flashlightHeadgearRequirement.helmetsOnly.help	Шлемы и каски, не мягкие шапки.
+$config.weaponFlashlightMeshRequired	Нужен фонарь на оружии
+$config.weaponFlashlightMeshRequired.help	Ставится ли свет на оружие, только если у оружия есть модель фонаря. Без неё свет на оружии не разрешён.
+$config.weaponFlashlightMeshRequired.notRequired.help	Свет всегда может быть на оружии.
+$config.weaponFlashlightMeshRequired.required	Требуется
+$config.weaponFlashlightMeshRequired.required.help	Только оружие с моделью фонаря.
+$config.weaponFlashlightMeshRequired.requiredWithAWeaponMod	Требуется с модом оружия
+$config.weaponFlashlightMeshRequired.requiredWithAWeaponMod.help	Только оружие с моделью фонаря, пока установлен VRCP DOOM Merged или Tactical Weapon Mods.
+$config.weaponMod.doom	Обнаружен поддерживаемый мод фонаря на оружие: VRCP DOOM Merged.
+$config.weaponMod.tactical	Обнаружен поддерживаемый мод фонаря на оружие: Tactical Weapon Mods.
+$config.weaponMod.none	Поддерживаемый мод фонаря на оружие не обнаружен. «Не требуется» и «Требуется с модом оружия» позволяют ставить свет на любое оружие, а «Требуется» не пускает его на оружие без модели фонаря.
+$config.restrictionFallback	Перемещать свет, если его место не разрешено
+$config.restrictionFallback.help	Когда требование исключает место света, он переходит на следующее свободное место: голова, свободная рука, затем оружие, и возвращается, как только его место снова разрешено. Если выключено, свет вместо этого гаснет.
+$config.npcDetectionEnabled	Враги замечают свет игрока
+$config.npcDetectionEnabled.help	Враги, до которых доходит ваш луч или которые видят, куда он падает, замечают свет и идут искать его источник. Точнее это настраивается на странице Дополнительно.
+$config.page.beam	Луч
+$config.page.beam.help	Как выглядит луч в каждом месте, где может быть свет.
+$config.openBeam	Настроить лучи в мире
+$config.openBeam.help	Открывает настройку лучей Immersive Flashlight на вашей руке: переключайте свет между его местами и настраивайте каждый луч, видя его.
+$config.button.tune	Настроить
+$config.label.intensity	Яркость
+$config.flashlightOnHeadFade.help	Насколько ярок луч на голове.
+$config.label.distance	Дальность
+$config.flashlightOnHeadRadius.help	Как далеко луч освещает на голове, в игровых единицах.
+$config.label.spread	Ширина
+$config.flashlightOnHeadFov.help	Насколько широк луч на голове, в градусах.
+$config.label.color	Цвет
+$config.flashlightOnHeadColor.help	Цвет света на голове.
+$config.label.gobo	Гобо
+$config.flashlightOnHeadGoboPath.help	Текстура, которая формирует луч на голове: его кольца, край и то, как он угасает.
+$config.label.position	Положение
+$config.flashlightOnHeadTransform.help	Где свет находится на голове и куда направлен, относительно вашей головы.
+$config.section.headInPowerArmor	Голова в силовой броне
+$config.flashlightOnPAHeadFade.help	Насколько ярок луч на шлеме силовой брони.
+$config.flashlightOnPAHeadRadius.help	Как далеко луч освещает на шлеме силовой брони, в игровых единицах.
+$config.flashlightOnPAHeadFov.help	Насколько широк луч на шлеме силовой брони, в градусах.
+$config.flashlightOnPAHeadColor.help	Цвет света на шлеме силовой брони.
+$config.flashlightOnPAHeadGoboPath.help	Текстура, которая формирует луч на шлеме силовой брони: его кольца, край и то, как он угасает.
+$config.flashlightOnPAHeadTransform.help	Где свет находится на шлеме силовой брони и куда направлен, относительно шлема.
+$config.section.inHand	В руке
+$config.flashlightInHandFade.help	Насколько ярок луч в любой руке.
+$config.flashlightInHandRadius.help	Как далеко луч освещает в любой руке, в игровых единицах.
+$config.flashlightInHandFov.help	Насколько широк луч в любой руке, в градусах.
+$config.flashlightInHandColor.help	Цвет света в любой руке.
+$config.flashlightInHandGoboPath.help	Текстура, которая формирует луч в любой руке: его кольца, край и то, как он угасает.
+$config.section.onWeapon	На оружии
+$config.flashlightOnWeaponFade.help	Насколько ярок луч на оружии.
+$config.flashlightOnWeaponRadius.help	Как далеко луч освещает на оружии, в игровых единицах.
+$config.flashlightOnWeaponFov.help	Насколько широк луч на оружии, в градусах.
+$config.flashlightOnWeaponColor.help	Цвет света на оружии.
+$config.flashlightOnWeaponGoboPath.help	Текстура, которая формирует луч на оружии: его кольца, край и то, как он угасает.
+$config.section.allBeams	Все лучи
+$config.section.allBeams.help	Что общее у всех лучей: откуда они начинают освещать и видимый луч фонаря в руке или на оружии.
+$config.flashlightNearDistance	Ближняя граница
+$config.flashlightNearDistance.help	С какого расстояния свет начинает освещать и отбрасывать тени. Так ваши руки, голова и снаряжение не отбрасывают теней.
+$config.beamGlowBaseIntensity	Базовое свечение
+$config.beamGlowBaseIntensity.help	Насколько ярок видимый луч из линзы фонаря при любой яркости. Если Свечение от яркости тоже 0, видимого луча нет.
+$config.beamGlowIntensity	Свечение от яркости
+$config.beamGlowIntensity.help	Насколько ярче становится видимый луч с яркостью луча.
+$config.beamGlowFovOffset	Свечение уже на
+$config.beamGlowFovOffset.help	На сколько градусов видимый луч уже ширины луча, ведь гобо затемняет край луча.
+$config.page.gestures	Жесты
+$config.page.gestures.help	Куда тянуться, чтобы взять, переместить, включить и выключить свет, и кнопки для этого.
+$config.showAllActivationSpheres	Показать все сферы активации
+$config.showAllActivationSpheres.help	Показывает зону каждого жеста в её настоящем размере, чтобы видеть, куда тянуться, пока вы их настраиваете.
+$config.bodyActivationSphere	Захват с тела
+$config.bodyActivationSphere.help	Потянитесь рукой к фонарю на поясе, чтобы взять свет в эту руку или вернуть его.
+$config.bodyActivationSphere.primaryBinding	Взять второй рукой
+$config.bodyActivationSphere.secondaryBinding	Взять основной рукой
+$config.headActivationSphere.help	Поднесите вторую руку к голове, чтобы поместить туда свет или выключить его. Её зона прямо перед вашими глазами, поэтому значков и сферы нет.
+$config.headActivationSphere.primaryBinding	Надеть на голову или выключить
+$config.headActivationSphere.secondaryBinding	Снять во вторую руку
+$config.primaryHandActivationSphere	Основная рука или фонарь оружия
+$config.primaryHandActivationSphere.help	Поднесите вторую руку к основной или к фонарю оружия, чтобы перемещать свет между ними.
+$config.primaryHandActivationSphere.primaryBinding	Переместить между руками или на оружие
+$config.primaryHandActivationSphere.secondaryBinding	Снять с оружия во вторую руку
+$config.section.twoHandedWeaponToggle	Переключатель при двуручном хвате
+$config.toggleWeaponFlashlightTwoHandedBinding	Переключить свет оружия
+$config.toggleWeaponFlashlightTwoHandedBinding.help	Включает или выключает свет, когда он на оружии и вы держите оружие двумя руками.
+$config.page.advanced	Дополнительно
+$config.page.advanced.help	Как фонарь держится и располагается и как враги замечают его луч.
+$config.label.grip	Хват
+$config.flashlightGripMode.help	Как рука держит фонарь: вперёд, как факел, или обратным хватом, как ледоруб.
+$config.flashlightGripMode.auto	Авто
+$config.flashlightGripMode.auto.help	По тому, как повёрнут контроллер.
+$config.flashlightGripMode.forwardOnly	Только вперёд
+$config.flashlightGripMode.overhandOnly	Только обратный
+$config.flashlightGripOverhandTiltDegrees	Обратный хват от
+$config.flashlightGripOverhandTiltDegrees.help	Насколько контроллер повёрнут от вертикали, в градусах, чтобы хват стал обратным.
+$config.flashlightGripHysteresisDegrees	Возврат вперёд
+$config.flashlightGripHysteresisDegrees.help	На сколько градусов меньше нужно повернуть, чтобы хват снова стал прямым. Больше — стабильнее, меньше — быстрее.
+$config.flipReversedWandMovement	Исправить обратное движение
+$config.flipReversedWandMovement.help	При движении по направлению контроллера свет во второй руке с контроллером, направленным назад, обращает ваше движение. Это исправляет его, чтобы вы шли туда, куда светит луч. Только при включённом в настройках игры движении по направлению контроллера.
+$config.section.flashlightModel	Модель фонаря
+$config.showFlashlightMesh	Показывать модель
+$config.showFlashlightMesh.help	Показывает фонарь в вашей руке, пока вы держите свет.
+$config.flashlightMeshTransform	Вперёд
+$config.flashlightMeshTransform.help	Где фонарь находится в руке при хвате вперёд. Задано для правой руки и отражается для левой.
+$config.flashlightMeshTransformOverhand	Обратный
+$config.flashlightMeshTransformOverhand.help	Где фонарь находится в руке при обратном хвате. Задано для правой руки и отражается для левой.
+$config.flashlightMeshTransformPA	Вперёд в силовой броне
+$config.flashlightMeshTransformPA.help	Где фонарь находится в руке при хвате вперёд в силовой броне. Задано для правой руки и отражается для левой.
+$config.flashlightMeshTransformOverhandPA	Обратный в силовой броне
+$config.flashlightMeshTransformOverhandPA.help	Где фонарь находится в руке при обратном хвате в силовой броне. Задано для правой руки и отражается для левой.
+$config.section.lightInTheHand	Свет в руке
+$config.section.lightInTheHand.help	Используется, пока модель фонаря не показана: с моделью свет выходит из её линзы.
+$config.flashlightInOffhandTransform	Вторая рука вперёд
+$config.flashlightInOffhandTransform.help	Где свет находится во второй руке при хвате вперёд, от контроллера.
+$config.flashlightInPrimaryHandTransform	Основная рука вперёд
+$config.flashlightInPrimaryHandTransform.help	Где свет находится в основной руке при хвате вперёд, от контроллера.
+$config.flashlightInOffhandTransformOverhand	Вторая рука обратный
+$config.flashlightInOffhandTransformOverhand.help	Где свет находится во второй руке при обратном хвате, от контроллера.
+$config.flashlightInPrimaryHandTransformOverhand	Основная рука обратный
+$config.flashlightInPrimaryHandTransformOverhand.help	Где свет находится в основной руке при обратном хвате, от контроллера.
+$config.section.bodyStow	На теле
+$config.flashlightBodyTransform	На поясе
+$config.flashlightBodyTransform.help	Где фонарь находится на вашем поясе. Задано для правшей и отражается для левшей.
+$config.flashlightBodyTransformPA	На поясе в силовой броне
+$config.flashlightBodyTransformPA.help	Где фонарь находится на поясе силовой брони. Задано для правшей и отражается для левшей.
+$config.section.weaponMount	Крепление на оружии
+$config.section.weaponMount.help	Где луч начинается на модели фонаря оружия, если она есть, и куда направлен. Только пока фонарь на оружии требуется.
+$config.weaponFlashlightMountBeamToMesh	Луч из фонаря оружия
+$config.weaponFlashlightMountBeamToMesh.help	Луч оружия начинается у его модели фонаря, а не у ствола. Нужна модель фонаря у оружия из одного из поддерживаемых модов.
+$config.weaponFlashlightAnchorPrimaryHandSphereToMesh	Жест у фонаря оружия
+$config.weaponFlashlightAnchorPrimaryHandSphereToMesh.help	Помещает зону жеста основной руки на модель фонаря оружия, чтобы вы дотягивались до лампы оружия второй рукой. Нужна модель фонаря у оружия из одного из поддерживаемых модов.
+$config.weaponFlashlightMountTransform	Луч на фонаре
+$config.weaponFlashlightMountTransform.help	Где луч начинается на модели фонаря оружия и куда направлен.
+$config.section.enemyLightDetection	Обнаружение света врагами
+$config.section.enemyLightDetection.help	Как враги замечают ваш луч и как на него реагируют.
+$config.npcDetectionOnlyWhenSneaking	Только в скрытности
+$config.npcDetectionOnlyWhenSneaking.help	Враги замечают луч, только пока вы крадётесь.
+$config.npcDetectionOnlyHostileNpcs	Только враждебные
+$config.npcDetectionOnlyHostileNpcs.help	Луч замечают только враждебные вам, чтобы поселенцы на пути не заслоняли врага за ними. Спутники — никогда.
+$config.npcDetectionIntervalMs	Проверять каждые
+$config.npcDetectionIntervalMs.help	Как часто луч проверяется на тех, кто рядом с вами, в миллисекундах.
+$config.npcDetectionMaxRange	Дальность тревоги
+$config.npcDetectionMaxRange.help	Как далеко луч может кого-то встревожить, в игровых единицах, как бы далеко он ни светил.
+$config.npcDetectionFovMult	Освещённая часть луча
+$config.npcDetectionFovMult.help	Какая часть луча считается освещённой: 1 — до его тусклого края, меньше — только яркое ядро.
+$config.npcDetectionDirectEnabled	В луче
+$config.npcDetectionDirectEnabled.help	Тот, кто стоит в вашем луче, замечает его.
+$config.npcDetectionDirectSoundLevel	В луче: насколько тревожно
+$config.npcDetectionDirectSoundLevel.help	Насколько тревожен ваш луч на ком-то, громкий как звук этого уровня. 0 — никак.
+$config.npcDetectionLitSpotEnabled	Куда падает
+$config.npcDetectionLitSpotEnabled.help	Тот, кто рядом с пятном, которое ваш луч освещает на стене или полу, замечает его.
+$config.npcDetectionLitSpotSoundLevel	Куда падает: насколько тревожно
+$config.npcDetectionLitSpotSoundLevel.help	Насколько тревожно освещённое пятно, громкое как звук этого уровня. 0 — никак.
+$config.npcDetectionSpottedEventLevel	Мгновенное обнаружение от
+$config.npcDetectionSpottedEventLevel.help	Насколько сильным должно быть попадание на смотрящего на вас врага, по шкале В луче: насколько тревожно, чтобы он сразу вас заметил и пошёл прямо на вас.
+$config.npcDetectionLightLevelEnabled	Свет выдаёт вас
+$config.npcDetectionLightLevelEnabled.help	Ваш луч на ком-то делает вас видимым для всех, а не только слышимым.
+$config.npcDetectionLightLevelBaseline	Освещённость при включённом
+$config.npcDetectionLightLevelBaseline.help	Насколько освещённым вы выглядите просто от включённого света. Держите ниже, чем Освещённость при слабом попадании.
+$config.npcDetectionLightLevelMin	Освещённость при слабом попадании
+$config.npcDetectionLightLevelMin.help	Насколько освещённым вас делает слабое или дальнее попадание: 20–40 — тёмная комната, 150 — уличный фонарь, 400 — светлая комната.
+$config.npcDetectionLightLevelMax	Освещённость при близком попадании
+$config.npcDetectionLightLevelMax.help	Насколько освещённым вас делает попадание в упор.
+$config.npcDetectionLightLevelCurve	Кривая осветления
+$config.npcDetectionLightLevelCurve.help	Как быстро вы светлеете, когда луч приближается: 1 — равномерно, больше — остаётся темно, пока он не близко.
+$config.npcDetectionLightLevelDecayMs	Затухание
+$config.npcDetectionLightLevelDecayMs.help	Как долго вы остаётесь освещённым после ухода луча, в миллисекундах, чтобы проводка лучом не мерцала.
+
+; The framework's own texts
+$f4cf.switcher.off	Выкл.
+$f4cf.switcher.on	Вкл.
+$f4cf.keyboard.space	Пробел
+$f4cf.keyboard.clear	Очистить
+$f4cf.keyboard.done	Готово
+$f4cf.wrist.restore	ПОКАЗАТЬ
+$f4cf.wrist.exit	ВЫЙТИ

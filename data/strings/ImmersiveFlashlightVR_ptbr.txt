@@ -1,0 +1,314 @@
+; Immersive Flashlight VR's Brazilian Portuguese texts (Português do Brasil), translated by machine from its English: a better wording is
+; welcome, on GitHub (https://github.com/ArthurHub/F4VR-ImmersiveFlashlight/issues) or Nexus.
+; Each line is a $ token, a tab and the text. Keep each {} and tag, and \n, a line break; {1} {0} puts the values in
+; another order.
+
+; The beam tuning screen's title and its footer
+$beam.title	IMMERSIVE FLASHLIGHT: AJUSTES
+$beam.footer.perLocation	AJUSTE OS VALORES SEPARADAMENTE PARA CADA LOCAL
+$beam.footer.reset	RESTAURAR VOLTA AOS PADRÕES DO MOD
+$beam.footer.save	SALVE OU DESCARTE AS ALTERAÇÕES NO MENU DE CONFIGURAÇÃO
+
+; The location buttons: the line over each, and the location under it
+$beam.location	LANTERNA
+$beam.location.onHead	NA CABEÇA
+$beam.location.onPAHead	CAPACETE DA ARMADURA
+$beam.location.inHand	NA MÃO
+$beam.location.onWeapon	NA ARMA
+
+; The beam tuning toggle, and the values the thumbsticks tune while it is on
+$beam.tuning	FEIXE
+$beam.tuning.bottom	AJUSTE
+$beam.value.intensity	INTENSIDADE
+$beam.value.distance	ALCANCE
+$beam.value.spread	ABERTURA
+
+; The preset buttons: the line over both, the gobo's place in the list (the gobo, of the count), and the color's name
+$beam.switch	TROCAR
+$beam.gobo	GOBO
+$beam.gobo.index	GOBO {}/{}
+$beam.color.custom	PRÓPRIA
+$beam.color.fullWhite	BRANCO PURO
+$beam.color.coolWhite	BRANCO FRIO
+$beam.color.mostlyWhite	QUASE BRANCO
+$beam.color.warmWhite	BRANCO QUENTE
+$beam.color.warmDim	QUENTE SUAVE
+$beam.color.amber	ÂMBAR
+$beam.color.red	VERMELHO
+$beam.color.green	VERDE
+$beam.color.blue	AZUL
+$beam.color.purple	ROXO
+
+; The buttons under the presets
+$beam.reset	RESTAURAR
+$beam.exit	SAIR
+
+; The HUD messages of the beam tuning: the location whose values a reset set back, named by a notify.location.* text
+$notify.reset	Valores do feixe da lanterna ({}) restaurados ao padrão
+$notify.location.onHead	na cabeça
+$notify.location.onPAHead	no capacete da armadura potente
+$notify.location.inHand	na mão
+$notify.location.onWeapon	na arma
+$notify.editsNotKept	As alterações do feixe não podem ser mantidas:\nabra o ajuste do feixe pelo Mods Config
+$notify.noWeapon	Nenhuma arma na mão,\no feixe da arma sai da mão principal
+
+; The HUD messages of a light turned off with no place for it: by both rules, or by the one of the place asked for
+$notify.lightOff.both	Lanterna desligada: seu chapéu ou capacete não consegue segurá-la, e a arma em suas mãos não tem lanterna.
+$notify.lightOff.headgear	Lanterna desligada: seu chapéu ou capacete não consegue segurá-la.
+$notify.lightOff.weapon	Lanterna desligada: esta arma não tem lanterna.
+
+; The HUD warning of a mod that conflicts with the flashlight's shadows
+$notify.fpsStabilizer	Aviso: VR FPS Stabilizer detectado.\nEle conflita com as sombras da lanterna.\nDesative o mod ou desligue as sombras na configuração do Immersive Flashlight VR.
+
+; The answer in Mods Config's help line to Open beam tuning with no game loaded
+$config.openBeam.noGame	O ajuste do feixe abre quando um jogo estiver carregado.
+
+; The mod's page in Mods Config: the config spec's texts (data/mod/ModsConfigFO4/Config/ImmersiveFlashlightVR/spec.json).
+; A label.* text is a short label more than one row shows, and an html text keeps its <font> tags.
+$config.help	A luz do Pip-Boy na sua cabeça, nas suas mãos ou na sua arma: seus feixes, e os gestos que a movem.
+$config.beams.coolWhite	Branco frio
+$config.beams.mostlyWhite	Quase branco
+$config.beams.warmWhite	Branco quente
+$config.beams.warmDim	Quente suave
+$config.beams.amber	Âmbar
+$config.beams.red	Vermelho
+$config.beams.green	Verde
+$config.beams.blue	Azul
+$config.beams.purple	Roxo
+$config.beams.uv	UV
+$config.version	<font color='#AAAAAA' size=13>Versão: {clientState:modVersion}</font>
+$config.section.about	Sobre
+$config.about	Um substituto em VR para a lanterna do Pip-Boy que você usa como uma de verdade: pegue-a do cinto, segure-a em qualquer mão, leve-a à cabeça ou monte-a na sua arma. Devolva-a ao cinto para desligá-la. Cada local tem seu próprio feixe, e as alterações valem na hora.
+$config.section.help	Ajuda
+$config.wiki	Wiki do Immersive Flashlight
+$config.wiki.help	Abre a wiki do Immersive Flashlight no seu navegador. Tire o headset para lê-la no seu monitor.
+$config.button.open	Abrir
+$config.guide.positions	<font color='#10FA78'>Locais da lanterna:</font> sua lanterna pode ficar em qualquer mão, na sua arma ou na sua cabeça (com ou sem armadura potente). O local é lembrado separadamente dentro e fora da armadura potente.
+$config.guide.interact	<font color='#10FA78'>Como interagir:</font> aproxime a mão de um ponto de interação da lanterna. Você sente um breve toque háptico quando está ao alcance. Toque o gatilho para interagir.
+$config.guide.belt	<font color='#10FA78'>Lanterna no cinto:</font> estique a mão até a lanterna no seu cinto e toque o gatilho para pegá-la. Devolva-a ao cinto para desligá-la.
+$config.guide.head	<font color='#10FA78'>Lanterna na cabeça:</font> aproxime a mão secundária da cabeça e toque o gatilho para ligar a luz da cabeça diretamente, sem pegá-la antes na mão.
+$config.guide.transfer	<font color='#10FA78'>Passar a luz:</font> aproxime a mão secundária da mão principal e toque o gatilho para mover a luz entre as mãos ou para a sua arma. Para onde ela vai depende do local atual e de você estar segurando uma arma.
+$config.guide.autoSwitch	<font color='#10FA78'>Troca automática:</font> uma luz na mão principal passa para a sua arma de fogo quando você a saca, e desliga com armas corpo a corpo. Uma luz na mão secundária passa para a arma de fogo quando você a segura com as duas mãos.
+$config.guide.beam	<font color='#10FA78'>Ajustes do feixe:</font> cada local da lanterna tem seus próprios ajustes de feixe. Personalize-os separadamente na página Feixe.
+$config.guide.requirements	<font color='#10FA78'>Requisitos:</font> por padrão, a luz na cabeça exige um capacete ou capacete de obra. Alguns mods de armas exigem um acessório de lanterna visível para montar a luz na arma. As duas restrições podem ser mudadas na página Geral.
+$config.guide.enemies	<font color='#10FA78'>Atenção dos inimigos:</font> NPCs hostis podem vir investigar quando o seu feixe os atinge ou ilumina uma área perto deles. Configure esse comportamento na página Avançado.
+$config.section.developer	Desenvolvedor
+$config.logLevel	Nível do log
+$config.logLevel.help	Quanto o mod escreve no log.
+$config.logLevel.info	Info
+$config.logLevel.info.help	O log básico.
+$config.logLevel.debug	Depuração
+$config.logLevel.debug.help	Mais log, para achar um problema.
+$config.logLevel.trace	Trace
+$config.logLevel.trace.help	Muito log, a cada quadro. Deixa o jogo mais lento.
+$config.debugDrawEnabled	Desenho de depuração
+$config.debugDrawEnabled.help	Desenha a sobreposição de depuração do mod no mundo: o que os NPCs ao seu redor veem do feixe.
+$config.vruiDevLayout	Layout de desenvolvimento da UI VR
+$config.vruiDevLayout.help	Ajusta o posicionamento da UI no mundo por um arquivo de layout de desenvolvimento enquanto o jogo roda.
+$config.devLayoutFile	Arquivo de layout de desenvolvimento
+$config.devLayoutFile.help	Abre o arquivo de layout de desenvolvimento na sua área de trabalho. Tire o headset para editá-lo; uma alteração salva aparece no jogo na hora.
+$config.page.general	Geral
+$config.page.general.help	Onde a luz está, suas sombras, e o que a lanterna precisa.
+$config.section.currentLocation	Local atual
+$config.flashlightLocation	Local no corpo
+$config.flashlightLocation.help	Onde a luz fica fora da armadura potente. Movê-la com as mãos também muda isso.
+$config.label.head	Cabeça
+$config.label.offhand	Mão secundária
+$config.label.primaryHand	Mão principal
+$config.flashlightLocationInPA	Local na armadura potente
+$config.flashlightLocationInPA.help	Onde a luz fica na armadura potente, separado do local fora dela. Na cabeça é a lâmpada do capacete.
+$config.label.light	Luz
+$config.shadows	Sombras
+$config.shadows.help	Se o feixe projeta sombras. Sombras custam um pouco de desempenho.
+$config.shadows.on	Sim
+$config.shadows.on.help	O feixe projeta sombras.
+$config.shadows.off	Não
+$config.shadows.off.help	Sem sombras, para mais desempenho.
+$config.warning.shadowQuality	<font color='#FFBF33'>AVISO: a qualidade de sombras do jogo está abaixo de Alta</font>, o que pode estragar as sombras do feixe. Coloque-a em ALTA em Configurações > Desempenho do jogo, ou desligue as sombras da lanterna.
+$config.warnAboutFPSStabilizerMod	Avisar sobre o VR FPS Stabilizer
+$config.warnAboutFPSStabilizerMod.help	Mostra um aviso quando o VR FPS Stabilizer está instalado, pois ele baixa a qualidade de sombras do jogo enquanto você joga, o que estraga as sombras do feixe.
+$config.warning.fpsStabilizer	<font color='#FFBF33'>AVISO: o VR FPS Stabilizer está instalado</font> - ele baixa a qualidade de sombras do jogo enquanto você joga, o que pode estragar as sombras do feixe. Desligue as sombras da lanterna, ou remova-o.
+$config.keepFlashlightOnInPipboy	Manter a luz ao abrir o Pip-Boy
+$config.keepFlashlightOnInPipboy.help	Mantém a luz ligada enquanto o Pip-Boy está aberto. Desativado, a luz apaga enquanto o Pip-Boy está aberto, como no jogo base.
+$config.disableVanillaFlashlightToggle	Desativar o interruptor de lanterna do jogo
+$config.disableVanillaFlashlightToggle.help	Desliga o interruptor de lanterna próprio do jogo (pressionar longo no gatilho da mão secundária), para que só os gestos deste mod liguem e desliguem a luz.
+$config.section.features	Recursos
+$config.showFlashlightOnBody	Pegar a lanterna do corpo
+$config.showFlashlightOnBody.help	Uma lanterna fica pendurada no seu cinto enquanto não está na sua mão: estique a mão para pegar a luz, ou devolva-a para desligá-la. Desativado, não há modelo nem pegada.
+$config.flashlightHeadgearRequirement	Exigir algo na cabeça para a luz na cabeça
+$config.flashlightHeadgearRequirement.help	O que você precisa na cabeça para a luz ir para lá, fora da armadura potente. Sem isso, a luz na cabeça não é permitida.
+$config.label.notRequired	Não exigido
+$config.flashlightHeadgearRequirement.notRequired.help	A luz sempre pode ir na cabeça.
+$config.flashlightHeadgearRequirement.anyHeadgear	Qualquer item de cabeça
+$config.flashlightHeadgearRequirement.anyHeadgear.help	Qualquer coisa no espaço da cabeça.
+$config.flashlightHeadgearRequirement.helmetsOnly	Só capacetes
+$config.flashlightHeadgearRequirement.helmetsOnly.help	Capacetes e capacetes de obra, não chapéus macios.
+$config.weaponFlashlightMeshRequired	Exigir lanterna na arma
+$config.weaponFlashlightMeshRequired.help	Se a luz vai numa arma só quando a arma tem um modelo de lanterna. Sem ele, a luz na arma não é permitida.
+$config.weaponFlashlightMeshRequired.notRequired.help	A luz sempre pode ir na arma.
+$config.weaponFlashlightMeshRequired.required	Exigido
+$config.weaponFlashlightMeshRequired.required.help	Só uma arma com modelo de lanterna.
+$config.weaponFlashlightMeshRequired.requiredWithAWeaponMod	Exigido com um mod de armas
+$config.weaponFlashlightMeshRequired.requiredWithAWeaponMod.help	Só uma arma com modelo de lanterna, enquanto o VRCP DOOM Merged ou o Tactical Weapon Mods estiver instalado.
+$config.weaponMod.doom	Mod de lanterna de arma suportado detectado: VRCP DOOM Merged.
+$config.weaponMod.tactical	Mod de lanterna de arma suportado detectado: Tactical Weapon Mods.
+$config.weaponMod.none	Nenhum mod de lanterna de arma suportado detectado. "Não exigido" e "Exigido com um mod de armas" deixam a luz ir em qualquer arma, e "Exigido" a mantém fora de toda arma sem modelo de lanterna.
+$config.restrictionFallback	Mover a luz quando o local dela não é permitido
+$config.restrictionFallback.help	Quando um requisito exclui o local da luz, ela passa para o próximo local livre: sua cabeça, uma mão livre, depois a arma, e volta assim que o local dela for permitido de novo. Desativado, a luz apaga em vez disso.
+$config.npcDetectionEnabled	Inimigos detectam a luz do jogador
+$config.npcDetectionEnabled.help	Inimigos que o seu feixe alcança, ou que veem onde ele cai, notam a luz e vêm procurar a origem dela. Ajuste isso na página Avançado.
+$config.page.beam	Feixe
+$config.page.beam.help	Como o feixe fica em cada local onde a luz pode estar.
+$config.openBeam	Ajustar os feixes no mundo
+$config.openBeam.help	Abre o ajuste de feixes do Immersive Flashlight na sua mão: troque a luz entre os locais e ajuste cada feixe enquanto o vê.
+$config.button.tune	Ajustar
+$config.label.intensity	Intensidade
+$config.flashlightOnHeadFade.help	O quanto o feixe é brilhante na cabeça.
+$config.label.distance	Alcance
+$config.flashlightOnHeadRadius.help	Até onde o feixe ilumina na cabeça, em unidades do jogo.
+$config.label.spread	Abertura
+$config.flashlightOnHeadFov.help	O quanto o feixe é largo na cabeça, em graus.
+$config.label.color	Cor
+$config.flashlightOnHeadColor.help	A cor da luz na cabeça.
+$config.label.gobo	Gobo
+$config.flashlightOnHeadGoboPath.help	A textura que molda o feixe na cabeça: seus anéis, sua borda e como ele se esvai.
+$config.label.position	Posição
+$config.flashlightOnHeadTransform.help	Onde a luz fica na cabeça, e para onde aponta, em relação à sua cabeça.
+$config.section.headInPowerArmor	Cabeça na armadura potente
+$config.flashlightOnPAHeadFade.help	O quanto o feixe é brilhante no capacete da armadura potente.
+$config.flashlightOnPAHeadRadius.help	Até onde o feixe ilumina no capacete da armadura potente, em unidades do jogo.
+$config.flashlightOnPAHeadFov.help	O quanto o feixe é largo no capacete da armadura potente, em graus.
+$config.flashlightOnPAHeadColor.help	A cor da luz no capacete da armadura potente.
+$config.flashlightOnPAHeadGoboPath.help	A textura que molda o feixe no capacete da armadura potente: seus anéis, sua borda e como ele se esvai.
+$config.flashlightOnPAHeadTransform.help	Onde a luz fica no capacete da armadura potente, e para onde aponta, em relação ao capacete.
+$config.section.inHand	Na mão
+$config.flashlightInHandFade.help	O quanto o feixe é brilhante em qualquer mão.
+$config.flashlightInHandRadius.help	Até onde o feixe ilumina em qualquer mão, em unidades do jogo.
+$config.flashlightInHandFov.help	O quanto o feixe é largo em qualquer mão, em graus.
+$config.flashlightInHandColor.help	A cor da luz em qualquer mão.
+$config.flashlightInHandGoboPath.help	A textura que molda o feixe em qualquer mão: seus anéis, sua borda e como ele se esvai.
+$config.section.onWeapon	Na arma
+$config.flashlightOnWeaponFade.help	O quanto o feixe é brilhante na arma.
+$config.flashlightOnWeaponRadius.help	Até onde o feixe ilumina na arma, em unidades do jogo.
+$config.flashlightOnWeaponFov.help	O quanto o feixe é largo na arma, em graus.
+$config.flashlightOnWeaponColor.help	A cor da luz na arma.
+$config.flashlightOnWeaponGoboPath.help	A textura que molda o feixe na arma: seus anéis, sua borda e como ele se esvai.
+$config.section.allBeams	Todos os feixes
+$config.section.allBeams.help	O que todos os feixes compartilham: onde começam a iluminar, e o raio visível de uma lanterna na mão ou na arma.
+$config.flashlightNearDistance	Distância próxima
+$config.flashlightNearDistance.help	A que distância a luz começa a iluminar e projetar sombras. Assim suas próprias mãos, cabeça e equipamento não projetam sombras.
+$config.beamGlowBaseIntensity	Brilho base
+$config.beamGlowBaseIntensity.help	O quanto o raio visível da lente da lanterna é brilhante em qualquer intensidade. Com Brilho por intensidade também em 0, não há raio visível.
+$config.beamGlowIntensity	Brilho por intensidade
+$config.beamGlowIntensity.help	O quanto o raio visível fica mais brilhante com a intensidade do feixe.
+$config.beamGlowFovOffset	Brilho mais estreito em
+$config.beamGlowFovOffset.help	Quantos graus o raio visível é mais estreito que a abertura do feixe, já que o gobo escurece a borda do feixe.
+$config.page.gestures	Gestos
+$config.page.gestures.help	Onde você estica a mão para pegar, mover, ligar e desligar a luz, e os botões que fazem isso.
+$config.showAllActivationSpheres	Mostrar todas as esferas de ativação
+$config.showAllActivationSpheres.help	Mostra a zona de cada gesto no tamanho real, para ver onde esticar a mão enquanto você as ajusta.
+$config.bodyActivationSphere	Pegada no corpo
+$config.bodyActivationSphere.help	Leve uma mão até a lanterna no seu cinto para pegar a luz nessa mão, ou para devolvê-la.
+$config.bodyActivationSphere.primaryBinding	Pegar com a mão secundária
+$config.bodyActivationSphere.secondaryBinding	Pegar com a mão principal
+$config.headActivationSphere.help	Leve a mão secundária à cabeça para colocar a luz lá, ou para desligá-la. A zona fica bem na frente dos seus olhos, então não mostra ícones nem esfera.
+$config.headActivationSphere.primaryBinding	Pôr na cabeça, ou desligar
+$config.headActivationSphere.secondaryBinding	Puxar para a mão secundária
+$config.primaryHandActivationSphere	Mão principal ou lanterna da arma
+$config.primaryHandActivationSphere.help	Leve a mão secundária à mão principal, ou à lanterna de uma arma, para mover a luz entre elas.
+$config.primaryHandActivationSphere.primaryBinding	Mover entre as mãos, ou para a arma
+$config.primaryHandActivationSphere.secondaryBinding	Puxar da arma para a mão secundária
+$config.section.twoHandedWeaponToggle	Interruptor com arma de duas mãos
+$config.toggleWeaponFlashlightTwoHandedBinding	Ligar/desligar a luz da arma
+$config.toggleWeaponFlashlightTwoHandedBinding.help	Liga ou desliga a luz quando ela está na arma e você segura a arma com as duas mãos.
+$config.page.advanced	Avançado
+$config.page.advanced.help	Como a lanterna é segurada e posicionada, e como os inimigos notam o feixe dela.
+$config.label.grip	Pegada
+$config.flashlightGripMode.help	Como a mão segura a lanterna: para a frente como uma tocha, ou invertida como uma picareta de gelo.
+$config.flashlightGripMode.auto	Auto
+$config.flashlightGripMode.auto.help	Pelo modo como o controle está girado.
+$config.flashlightGripMode.forwardOnly	Só para a frente
+$config.flashlightGripMode.overhandOnly	Só invertida
+$config.flashlightGripOverhandTiltDegrees	Invertida a partir de
+$config.flashlightGripOverhandTiltDegrees.help	O quanto o controle está girado a partir da vertical, em graus, para a pegada passar a invertida.
+$config.flashlightGripHysteresisDegrees	De volta para a frente
+$config.flashlightGripHysteresisDegrees.help	Quantos graus a menos ele precisa estar girado para a pegada voltar para a frente. Mais é mais estável, menos é mais rápido.
+$config.flipReversedWandMovement	Corrigir movimento invertido
+$config.flipReversedWandMovement.help	Com o movimento pela direção do controle, segurar a luz na mão secundária com o controle apontado para trás inverte o seu movimento. Isto o desvira para você andar para onde o feixe aponta. Só com o movimento pela direção do controle ativado nas configurações do jogo.
+$config.section.flashlightModel	Modelo da lanterna
+$config.showFlashlightMesh	Mostrar o modelo
+$config.showFlashlightMesh.help	Mostra uma lanterna na sua mão enquanto você segura a luz.
+$config.flashlightMeshTransform	Para a frente
+$config.flashlightMeshTransform.help	Onde a lanterna fica na mão, segurada para a frente. Ajustado para a mão direita, e espelhado na esquerda.
+$config.flashlightMeshTransformOverhand	Invertida
+$config.flashlightMeshTransformOverhand.help	Onde a lanterna fica na mão, segurada invertida. Ajustado para a mão direita, e espelhado na esquerda.
+$config.flashlightMeshTransformPA	Para a frente na armadura potente
+$config.flashlightMeshTransformPA.help	Onde a lanterna fica na mão, segurada para a frente na armadura potente. Ajustado para a mão direita, e espelhado na esquerda.
+$config.flashlightMeshTransformOverhandPA	Invertida na armadura potente
+$config.flashlightMeshTransformOverhandPA.help	Onde a lanterna fica na mão, segurada invertida na armadura potente. Ajustado para a mão direita, e espelhado na esquerda.
+$config.section.lightInTheHand	Luz na mão
+$config.section.lightInTheHand.help	Usado enquanto o modelo da lanterna não é mostrado: com o modelo, a luz sai da lente dele.
+$config.flashlightInOffhandTransform	Mão secundária para a frente
+$config.flashlightInOffhandTransform.help	Onde a luz fica na mão secundária, segurada para a frente, a partir do controle.
+$config.flashlightInPrimaryHandTransform	Mão principal para a frente
+$config.flashlightInPrimaryHandTransform.help	Onde a luz fica na mão principal, segurada para a frente, a partir do controle.
+$config.flashlightInOffhandTransformOverhand	Mão secundária invertida
+$config.flashlightInOffhandTransformOverhand.help	Onde a luz fica na mão secundária, segurada invertida, a partir do controle.
+$config.flashlightInPrimaryHandTransformOverhand	Mão principal invertida
+$config.flashlightInPrimaryHandTransformOverhand.help	Onde a luz fica na mão principal, segurada invertida, a partir do controle.
+$config.section.bodyStow	Guardada no corpo
+$config.flashlightBodyTransform	No cinto
+$config.flashlightBodyTransform.help	Onde a lanterna fica no seu cinto. Ajustado para destros, e espelhado para canhotos.
+$config.flashlightBodyTransformPA	No cinto na armadura potente
+$config.flashlightBodyTransformPA.help	Onde a lanterna fica no cinto da armadura potente. Ajustado para destros, e espelhado para canhotos.
+$config.section.weaponMount	Montagem na arma
+$config.section.weaponMount.help	Onde o feixe começa no modelo de lanterna da arma, se ela tiver um, e para onde aponta. Só enquanto uma lanterna na arma for exigida.
+$config.weaponFlashlightMountBeamToMesh	Feixe a partir da lanterna da arma
+$config.weaponFlashlightMountBeamToMesh.help	Faz o feixe da arma começar no modelo de lanterna dela, não no cano. Exige que a arma tenha um modelo de lanterna de um dos mods suportados.
+$config.weaponFlashlightAnchorPrimaryHandSphereToMesh	Gesto na lanterna da arma
+$config.weaponFlashlightAnchorPrimaryHandSphereToMesh.help	Coloca a zona de gesto da mão principal no modelo de lanterna da arma, para você alcançar a lâmpada da arma com a mão secundária. Exige que a arma tenha um modelo de lanterna de um dos mods suportados.
+$config.weaponFlashlightMountTransform	Feixe na lanterna
+$config.weaponFlashlightMountTransform.help	Onde o feixe começa no modelo de lanterna da arma, e para onde aponta.
+$config.section.enemyLightDetection	Detecção da luz pelos inimigos
+$config.section.enemyLightDetection.help	Como os inimigos notam o seu feixe, e como reagem a ele.
+$config.npcDetectionOnlyWhenSneaking	Só agachado
+$config.npcDetectionOnlyWhenSneaking.help	Os inimigos só notam o feixe enquanto você está agachado.
+$config.npcDetectionOnlyHostileNpcs	Só hostis
+$config.npcDetectionOnlyHostileNpcs.help	Só quem é hostil a você nota o feixe, para que colonos no caminho não escondam o inimigo atrás deles. Companheiros nunca notam.
+$config.npcDetectionIntervalMs	Verificar a cada
+$config.npcDetectionIntervalMs.help	Com que frequência o feixe é verificado contra quem está perto de você, em milissegundos.
+$config.npcDetectionMaxRange	Alcance de alerta
+$config.npcDetectionMaxRange.help	Até onde o feixe pode alertar alguém, em unidades do jogo, não importa até onde ilumine.
+$config.npcDetectionFovMult	Parte iluminada do feixe
+$config.npcDetectionFovMult.help	Quanto do feixe conta como iluminado: 1 vai até a borda fraca, menos só o núcleo brilhante.
+$config.npcDetectionDirectEnabled	No feixe
+$config.npcDetectionDirectEnabled.help	Quem está dentro do seu feixe o nota.
+$config.npcDetectionDirectSoundLevel	No feixe: quão alarmante
+$config.npcDetectionDirectSoundLevel.help	O quanto o seu feixe em alguém é alarmante, tão alto quanto um som desse nível. 0 é nenhum.
+$config.npcDetectionLitSpotEnabled	Onde ele cai
+$config.npcDetectionLitSpotEnabled.help	Quem está perto da mancha que o seu feixe ilumina numa parede ou no chão a nota.
+$config.npcDetectionLitSpotSoundLevel	Onde ele cai: quão alarmante
+$config.npcDetectionLitSpotSoundLevel.help	O quanto a mancha iluminada é alarmante, tão alta quanto um som desse nível. 0 é nenhum.
+$config.npcDetectionSpottedEventLevel	Detecção imediata a partir de
+$config.npcDetectionSpottedEventLevel.help	O quanto um acerto num hostil virado para você precisa ser forte, na escala de No feixe: quão alarmante, para ele te detectar na hora e vir direto até você.
+$config.npcDetectionLightLevelEnabled	A luz te revela
+$config.npcDetectionLightLevelEnabled.help	O seu feixe em alguém te deixa visível para todos, não só audível.
+$config.npcDetectionLightLevelBaseline	Iluminado enquanto ligada
+$config.npcDetectionLightLevelBaseline.help	O quanto você parece iluminado só por ter a luz ligada. Mantenha abaixo de Iluminado por um acerto fraco.
+$config.npcDetectionLightLevelMin	Iluminado por um acerto fraco
+$config.npcDetectionLightLevelMin.help	O quanto um acerto fraco ou distante te faz parecer iluminado: 20 a 40 é um cômodo escuro, 150 um poste de rua, 400 um cômodo claro.
+$config.npcDetectionLightLevelMax	Iluminado por um acerto próximo
+$config.npcDetectionLightLevelMax.help	O quanto um acerto à queima-roupa te faz parecer iluminado.
+$config.npcDetectionLightLevelCurve	Curva de clareamento
+$config.npcDetectionLightLevelCurve.help	A rapidez com que você clareia conforme o feixe se aproxima: 1 é uniforme, mais fica escuro até ele estar perto.
+$config.npcDetectionLightLevelDecayMs	Esmaecer
+$config.npcDetectionLightLevelDecayMs.help	Quanto tempo você continua iluminado depois que o feixe sai, em milissegundos, para que uma varredura não pisque.
+
+; The framework's own texts
+$f4cf.switcher.off	Não
+$f4cf.switcher.on	Sim
+$f4cf.keyboard.space	Espaço
+$f4cf.keyboard.clear	Limpar
+$f4cf.keyboard.done	Concluído
+$f4cf.wrist.restore	RESTAURAR
+$f4cf.wrist.exit	SAIR

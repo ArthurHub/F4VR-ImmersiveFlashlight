@@ -1,0 +1,314 @@
+; Immersive Flashlight VR's Japanese texts (日本語), translated by machine from its English: a better wording is
+; welcome, on GitHub (https://github.com/ArthurHub/F4VR-ImmersiveFlashlight/issues) or Nexus.
+; Each line is a $ token, a tab and the text. Keep each {} and tag, and \n, a line break; {1} {0} puts the values in
+; another order.
+
+; The beam tuning screen's title and its footer
+$beam.title	IMMERSIVE FLASHLIGHT：設定
+$beam.footer.perLocation	値は場所ごとに個別に調整します
+$beam.footer.reset	リセットでMODの既定値に戻します
+$beam.footer.save	変更は設定メニューで保存または破棄します
+
+; The location buttons: the line over each, and the location under it
+$beam.location	ライト
+$beam.location.onHead	頭
+$beam.location.onPAHead	PAヘルメット
+$beam.location.inHand	手
+$beam.location.onWeapon	武器
+
+; The beam tuning toggle, and the values the thumbsticks tune while it is on
+$beam.tuning	ビーム
+$beam.tuning.bottom	調整
+$beam.value.intensity	明るさ
+$beam.value.distance	距離
+$beam.value.spread	広がり
+
+; The preset buttons: the line over both, the gobo's place in the list (the gobo, of the count), and the color's name
+$beam.switch	切り替え
+$beam.gobo	ゴボ
+$beam.gobo.index	ゴボ {}/{}
+$beam.color.custom	カスタム
+$beam.color.fullWhite	純白
+$beam.color.coolWhite	寒色の白
+$beam.color.mostlyWhite	ほぼ白
+$beam.color.warmWhite	暖色の白
+$beam.color.warmDim	暖色・弱
+$beam.color.amber	アンバー
+$beam.color.red	赤
+$beam.color.green	緑
+$beam.color.blue	青
+$beam.color.purple	紫
+
+; The buttons under the presets
+$beam.reset	リセット
+$beam.exit	終了
+
+; The HUD messages of the beam tuning: the location whose values a reset set back, named by a notify.location.* text
+$notify.reset	ライトのビームの値（{}）を既定値に戻しました
+$notify.location.onHead	頭
+$notify.location.onPAHead	パワーアーマーのヘルメット
+$notify.location.inHand	手
+$notify.location.onWeapon	武器
+$notify.editsNotKept	ビームの変更を保持できません：\nMods Configからビーム調整を開いてください
+$notify.noWeapon	手に武器がありません。\n武器のビームを利き手から表示します
+
+; The HUD messages of a light turned off with no place for it: by both rules, or by the one of the place asked for
+$notify.lightOff.both	ライトを消しました：頭の装備はライトを付けられず、手の武器にもライトがありません。
+$notify.lightOff.headgear	ライトを消しました：頭の装備はライトを付けられません。
+$notify.lightOff.weapon	ライトを消しました：この武器にはライトがありません。
+
+; The HUD warning of a mod that conflicts with the flashlight's shadows
+$notify.fpsStabilizer	警告：VR FPS Stabilizerを検出しました。\nライトの影と競合します。\nMODを無効にするか、Immersive Flashlight VRの設定で影をオフにしてください。
+
+; The answer in Mods Config's help line to Open beam tuning with no game loaded
+$config.openBeam.noGame	ビーム調整はゲームをロードすると開けます。
+
+; The mod's page in Mods Config: the config spec's texts (data/mod/ModsConfigFO4/Config/ImmersiveFlashlightVR/spec.json).
+; A label.* text is a short label more than one row shows, and an html text keeps its <font> tags.
+$config.help	頭、手、武器に付けるPip-Boyのライト：そのビームと、ライトを動かすジェスチャー。
+$config.beams.coolWhite	寒色の白
+$config.beams.mostlyWhite	ほぼ白
+$config.beams.warmWhite	暖色の白
+$config.beams.warmDim	暖色・弱
+$config.beams.amber	アンバー
+$config.beams.red	赤
+$config.beams.green	緑
+$config.beams.blue	青
+$config.beams.purple	紫
+$config.beams.uv	UV
+$config.version	<font color='#AAAAAA' size=13>バージョン：{clientState:modVersion}</font>
+$config.section.about	概要
+$config.about	本物のように扱えるVR向けのPip-Boyライトの代わり：ベルトから取り、どちらの手にも持ち、頭に付け、武器に取り付けられます。ベルトに戻すと消えます。場所ごとに独自のビームがあり、変更はすぐに反映されます。
+$config.section.help	ヘルプ
+$config.wiki	Immersive Flashlight wiki
+$config.wiki.help	Immersive Flashlightのwikiをブラウザで開きます。ヘッドセットを外してモニターで読んでください。
+$config.button.open	開く
+$config.guide.positions	<font color='#10FA78'>ライトの場所：</font>ライトはどちらの手にも、武器にも、頭にも付けられます（パワーアーマーの有無を問わず）。場所はパワーアーマーの内と外で別々に記憶されます。
+$config.guide.interact	<font color='#10FA78'>操作方法：</font>手をライトの操作ポイントに近づけます。届く範囲に入ると短い振動を感じます。トリガーを押して操作します。
+$config.guide.belt	<font color='#10FA78'>ベルトのライト：</font>ベルトのライトに手を伸ばし、トリガーを押して手に取ります。ベルトに戻すと消えます。
+$config.guide.head	<font color='#10FA78'>頭のライト：</font>反対の手を頭に近づけてトリガーを押すと、手に取らずに頭のライトを直接点けられます。
+$config.guide.transfer	<font color='#10FA78'>ライトの受け渡し：</font>反対の手を利き手に近づけてトリガーを押すと、ライトを両手の間や武器へ移します。移る先は今の場所と武器を持っているかで決まります。
+$config.guide.autoSwitch	<font color='#10FA78'>自動切り替え：</font>利き手のライトは銃を構えると銃に移り、近接武器では消えます。反対の手のライトは銃を両手で握ると銃に移ります。
+$config.guide.beam	<font color='#10FA78'>ビームの設定：</font>ライトの場所ごとに独自のビーム設定があります。「ビーム」ページで個別に調整してください。
+$config.guide.requirements	<font color='#10FA78'>条件：</font>既定では、頭のライトにはヘルメットか作業用ヘルメットが必要です。武器MODによっては、銃にライトを付けるのに見えるライトのアタッチメントが必要です。どちらの制限も「全般」ページで変えられます。
+$config.guide.enemies	<font color='#10FA78'>敵の警戒：</font>ビームが当たったり、近くの場所を照らしたりすると、敵対NPCが調べに来ることがあります。この挙動は「詳細」ページで設定します。
+$config.section.developer	開発者
+$config.logLevel	ログレベル
+$config.logLevel.help	MODがログに書く量。
+$config.logLevel.info	Info
+$config.logLevel.info.help	基本のログ。
+$config.logLevel.debug	Debug
+$config.logLevel.debug.help	問題を探すための、より多いログ。
+$config.logLevel.trace	Trace
+$config.logLevel.trace.help	毎フレームの大量のログ。ゲームが遅くなります。
+$config.debugDrawEnabled	デバッグ描画
+$config.debugDrawEnabled.help	MODのデバッグ表示をワールドに描きます：周りのNPCにビームがどう見えているか。
+$config.vruiDevLayout	VR UI開発レイアウト
+$config.vruiDevLayout.help	ゲーム実行中に、開発レイアウトファイルでワールド内UIの配置を調整します。
+$config.devLayoutFile	開発レイアウトファイル
+$config.devLayoutFile.help	開発レイアウトファイルをデスクトップで開きます。編集するにはヘッドセットを外してください。保存した変更はすぐにゲームに表示されます。
+$config.page.general	全般
+$config.page.general.help	ライトの場所、影、ライトに必要なもの。
+$config.section.currentLocation	現在の場所
+$config.flashlightLocation	体での場所
+$config.flashlightLocation.help	パワーアーマー外でのライトの場所。手でライトを動かしてもここが変わります。
+$config.label.head	頭
+$config.label.offhand	反対の手
+$config.label.primaryHand	利き手
+$config.flashlightLocationInPA	パワーアーマーでの場所
+$config.flashlightLocationInPA.help	パワーアーマー着用時のライトの場所で、外での場所とは別です。頭ではヘルメットのランプです。
+$config.label.light	ライト
+$config.shadows	影
+$config.shadows.help	ビームが影を落とすかどうか。影は少し負荷がかかります。
+$config.shadows.on	オン
+$config.shadows.on.help	ビームが影を落とします。
+$config.shadows.off	オフ
+$config.shadows.off.help	影なしで、負荷を軽くします。
+$config.warning.shadowQuality	<font color='#FFBF33'>警告：ゲームの影の品質が「高」未満です</font>。ビームの影が崩れることがあります。ゲームの「設定 > パフォーマンス」で「高」にするか、ライトの影をオフにしてください。
+$config.warnAboutFPSStabilizerMod	VR FPS Stabilizerを警告
+$config.warnAboutFPSStabilizerMod.help	VR FPS Stabilizerが入っていると警告を表示します。プレイ中にゲームの影の品質を下げ、ビームの影を崩すためです。
+$config.warning.fpsStabilizer	<font color='#FFBF33'>警告：VR FPS Stabilizerが入っています</font> - プレイ中にゲームの影の品質を下げるため、ビームの影が崩れることがあります。ライトの影をオフにするか、それを外してください。
+$config.keepFlashlightOnInPipboy	Pip-Boyを開いてもライトを点けたまま
+$config.keepFlashlightOnInPipboy.help	Pip-Boyを開いている間もライトを点けたままにします。オフでは、本編と同じくPip-Boyを開いている間はライトが消えます。
+$config.disableVanillaFlashlightToggle	ゲームのライト切り替えを無効化
+$config.disableVanillaFlashlightToggle.help	ゲーム本来のライト切り替え（反対の手のトリガー長押し）を止め、このMODのジェスチャーだけでライトを点け消しします。
+$config.section.features	機能
+$config.showFlashlightOnBody	体からライトを取る
+$config.showFlashlightOnBody.help	手に持っていない間、ライトはベルトに下がっています：手を伸ばしてライトを取り、戻すと消えます。オフでは、モデルも取る操作もありません。
+$config.flashlightHeadgearRequirement	頭のライトに頭の装備が必要
+$config.flashlightHeadgearRequirement.help	パワーアーマー外で、ライトを頭に付けるのに必要なもの。ないと頭のライトは使えません。
+$config.label.notRequired	不要
+$config.flashlightHeadgearRequirement.notRequired.help	ライトはいつでも頭に付けられます。
+$config.flashlightHeadgearRequirement.anyHeadgear	頭の装備なら何でも
+$config.flashlightHeadgearRequirement.anyHeadgear.help	頭スロットのものなら何でも。
+$config.flashlightHeadgearRequirement.helmetsOnly	ヘルメットのみ
+$config.flashlightHeadgearRequirement.helmetsOnly.help	ヘルメットと作業用ヘルメット。柔らかい帽子は不可。
+$config.weaponFlashlightMeshRequired	武器にライトが必要
+$config.weaponFlashlightMeshRequired.help	武器にライトのモデルがある場合だけライトを付けるかどうか。ないと武器のライトは使えません。
+$config.weaponFlashlightMeshRequired.notRequired.help	ライトはいつでも武器に付けられます。
+$config.weaponFlashlightMeshRequired.required	必要
+$config.weaponFlashlightMeshRequired.required.help	ライトのモデルがある武器だけ。
+$config.weaponFlashlightMeshRequired.requiredWithAWeaponMod	武器MODがあれば必要
+$config.weaponFlashlightMeshRequired.requiredWithAWeaponMod.help	VRCP DOOM MergedかTactical Weapon Modsが入っている間は、ライトのモデルがある武器だけ。
+$config.weaponMod.doom	対応する武器ライトMODを検出：VRCP DOOM Merged。
+$config.weaponMod.tactical	対応する武器ライトMODを検出：Tactical Weapon Mods。
+$config.weaponMod.none	対応する武器ライトMODは見つかりません。「不要」と「武器MODがあれば必要」ではどの武器にもライトを付けられ、「必要」ではライトのモデルがない武器には付けられません。
+$config.restrictionFallback	場所が許されないときはライトを移す
+$config.restrictionFallback.help	条件でライトの場所が使えないとき、次の空いた場所へ移ります：頭、空いた手、武器の順で、場所がまた使えるようになると戻ります。オフでは、代わりにライトが消えます。
+$config.npcDetectionEnabled	敵がプレイヤーのライトに気づく
+$config.npcDetectionEnabled.help	ビームが届いた敵や、ビームの当たる場所を見た敵がライトに気づき、光源を探しに来ます。細かい調整は「詳細」ページで。
+$config.page.beam	ビーム
+$config.page.beam.help	ライトがある各場所でのビームの見え方。
+$config.openBeam	ワールドでビームを調整
+$config.openBeam.help	Immersive Flashlightのビーム調整を手元に開きます：ライトを場所の間で切り替え、見ながら各ビームを調整します。
+$config.button.tune	調整
+$config.label.intensity	明るさ
+$config.flashlightOnHeadFade.help	頭でのビームの明るさ。
+$config.label.distance	距離
+$config.flashlightOnHeadRadius.help	頭でビームが照らす距離（ゲーム単位）。
+$config.label.spread	広がり
+$config.flashlightOnHeadFov.help	頭でのビームの幅（度）。
+$config.label.color	色
+$config.flashlightOnHeadColor.help	頭でのライトの色。
+$config.label.gobo	ゴボ
+$config.flashlightOnHeadGoboPath.help	頭でのビームの形を作るテクスチャ：リング、縁、減衰の仕方。
+$config.label.position	位置
+$config.flashlightOnHeadTransform.help	頭でのライトの位置と向き（頭基準）。
+$config.section.headInPowerArmor	パワーアーマーの頭
+$config.flashlightOnPAHeadFade.help	パワーアーマーのヘルメットでのビームの明るさ。
+$config.flashlightOnPAHeadRadius.help	パワーアーマーのヘルメットでビームが照らす距離（ゲーム単位）。
+$config.flashlightOnPAHeadFov.help	パワーアーマーのヘルメットでのビームの幅（度）。
+$config.flashlightOnPAHeadColor.help	パワーアーマーのヘルメットでのライトの色。
+$config.flashlightOnPAHeadGoboPath.help	パワーアーマーのヘルメットでのビームの形を作るテクスチャ：リング、縁、減衰の仕方。
+$config.flashlightOnPAHeadTransform.help	パワーアーマーのヘルメットでのライトの位置と向き（ヘルメット基準）。
+$config.section.inHand	手
+$config.flashlightInHandFade.help	手に持ったときのビームの明るさ。
+$config.flashlightInHandRadius.help	手に持ったときにビームが照らす距離（ゲーム単位）。
+$config.flashlightInHandFov.help	手に持ったときのビームの幅（度）。
+$config.flashlightInHandColor.help	手に持ったときのライトの色。
+$config.flashlightInHandGoboPath.help	手に持ったときのビームの形を作るテクスチャ：リング、縁、減衰の仕方。
+$config.section.onWeapon	武器
+$config.flashlightOnWeaponFade.help	武器でのビームの明るさ。
+$config.flashlightOnWeaponRadius.help	武器でビームが照らす距離（ゲーム単位）。
+$config.flashlightOnWeaponFov.help	武器でのビームの幅（度）。
+$config.flashlightOnWeaponColor.help	武器でのライトの色。
+$config.flashlightOnWeaponGoboPath.help	武器でのビームの形を作るテクスチャ：リング、縁、減衰の仕方。
+$config.section.allBeams	すべてのビーム
+$config.section.allBeams.help	すべてのビームに共通のもの：照らし始める位置と、手や武器のライトの見える光線。
+$config.flashlightNearDistance	近距離
+$config.flashlightNearDistance.help	ライトが照らし始め、影を落とし始める距離。自分の手、頭、装備が影を落とさないようにします。
+$config.beamGlowBaseIntensity	光の基本値
+$config.beamGlowBaseIntensity.help	ライトのレンズから出る見える光線の、どの明るさでも変わらない明るさ。「明るさによる光」も0なら、見える光線はありません。
+$config.beamGlowIntensity	明るさによる光
+$config.beamGlowIntensity.help	ビームの明るさに応じて見える光線がどれだけ明るくなるか。
+$config.beamGlowFovOffset	光を狭める角度
+$config.beamGlowFovOffset.help	ゴボがビームの縁を暗くするため、見える光線をビームの広がりより何度狭くするか。
+$config.page.gestures	ジェスチャー
+$config.page.gestures.help	ライトを取る、動かす、点け消しするために手を伸ばす場所と、そのボタン。
+$config.showAllActivationSpheres	すべての起動スフィアを表示
+$config.showAllActivationSpheres.help	各ジェスチャーのゾーンを実際の大きさで表示し、調整しながらどこへ手を伸ばすか分かるようにします。
+$config.bodyActivationSphere	体から取る
+$config.bodyActivationSphere.help	ベルトのライトに手を伸ばして、その手にライトを取るか、戻します。
+$config.bodyActivationSphere.primaryBinding	反対の手で取る
+$config.bodyActivationSphere.secondaryBinding	利き手で取る
+$config.headActivationSphere.help	反対の手を頭に近づけて、ライトを頭に付けるか消します。ゾーンは目のすぐ前にあるため、アイコンもスフィアも表示しません。
+$config.headActivationSphere.primaryBinding	頭に付ける、または消す
+$config.headActivationSphere.secondaryBinding	反対の手に取る
+$config.primaryHandActivationSphere	利き手または武器のライト
+$config.primaryHandActivationSphere.help	反対の手を利き手か武器のライトに近づけて、その間でライトを移します。
+$config.primaryHandActivationSphere.primaryBinding	両手の間か武器へ移す
+$config.primaryHandActivationSphere.secondaryBinding	武器から反対の手に取る
+$config.section.twoHandedWeaponToggle	両手持ち武器での切り替え
+$config.toggleWeaponFlashlightTwoHandedBinding	武器のライトを切り替え
+$config.toggleWeaponFlashlightTwoHandedBinding.help	ライトが武器にあり、武器を両手で持っているときにライトを点け消しします。
+$config.page.advanced	詳細
+$config.page.advanced.help	ライトの持ち方と置き方、敵がビームに気づく仕組み。
+$config.label.grip	持ち方
+$config.flashlightGripMode.help	手のライトの持ち方：たいまつのように前向き、またはアイスピックのように逆手。
+$config.flashlightGripMode.auto	自動
+$config.flashlightGripMode.auto.help	コントローラーの向きで決めます。
+$config.flashlightGripMode.forwardOnly	前向きのみ
+$config.flashlightGripMode.overhandOnly	逆手のみ
+$config.flashlightGripOverhandTiltDegrees	逆手になる角度
+$config.flashlightGripOverhandTiltDegrees.help	持ち方が逆手になる、直立からのコントローラーの回転角（度）。
+$config.flashlightGripHysteresisDegrees	前向きに戻る差
+$config.flashlightGripHysteresisDegrees.help	持ち方が前向きに戻るのに必要な、回転の減り（度）。大きいほど安定し、小さいほど素早く切り替わります。
+$config.flipReversedWandMovement	逆向きの移動を補正
+$config.flipReversedWandMovement.help	コントローラーの向きで移動する設定のとき、反対の手でコントローラーを後ろへ向けてライトを持つと移動が逆になります。これを反転し、ビームの向く方へ進むようにします。ゲーム設定でコントローラーの向きによる移動がオンのときだけ。
+$config.section.flashlightModel	ライトのモデル
+$config.showFlashlightMesh	モデルを表示
+$config.showFlashlightMesh.help	ライトを持っている間、手にライトを表示します。
+$config.flashlightMeshTransform	前向き
+$config.flashlightMeshTransform.help	前向きに持ったときの手の中のライトの位置。右手用に設定し、左では反転します。
+$config.flashlightMeshTransformOverhand	逆手
+$config.flashlightMeshTransformOverhand.help	逆手に持ったときの手の中のライトの位置。右手用に設定し、左では反転します。
+$config.flashlightMeshTransformPA	パワーアーマーで前向き
+$config.flashlightMeshTransformPA.help	パワーアーマーで前向きに持ったときの手の中のライトの位置。右手用に設定し、左では反転します。
+$config.flashlightMeshTransformOverhandPA	パワーアーマーで逆手
+$config.flashlightMeshTransformOverhandPA.help	パワーアーマーで逆手に持ったときの手の中のライトの位置。右手用に設定し、左では反転します。
+$config.section.lightInTheHand	手の中の光
+$config.section.lightInTheHand.help	ライトのモデルを表示しないときに使います：モデルがあると、光はそのレンズから出ます。
+$config.flashlightInOffhandTransform	反対の手・前向き
+$config.flashlightInOffhandTransform.help	前向きに持ったときの反対の手の中の光の位置（コントローラー基準）。
+$config.flashlightInPrimaryHandTransform	利き手・前向き
+$config.flashlightInPrimaryHandTransform.help	前向きに持ったときの利き手の中の光の位置（コントローラー基準）。
+$config.flashlightInOffhandTransformOverhand	反対の手・逆手
+$config.flashlightInOffhandTransformOverhand.help	逆手に持ったときの反対の手の中の光の位置（コントローラー基準）。
+$config.flashlightInPrimaryHandTransformOverhand	利き手・逆手
+$config.flashlightInPrimaryHandTransformOverhand.help	逆手に持ったときの利き手の中の光の位置（コントローラー基準）。
+$config.section.bodyStow	体への収納
+$config.flashlightBodyTransform	ベルト
+$config.flashlightBodyTransform.help	ベルトでのライトの位置。右利き用に設定し、左利きでは反転します。
+$config.flashlightBodyTransformPA	パワーアーマーのベルト
+$config.flashlightBodyTransformPA.help	パワーアーマーのベルトでのライトの位置。右利き用に設定し、左利きでは反転します。
+$config.section.weaponMount	武器への取り付け
+$config.section.weaponMount.help	武器のライトのモデルがあればビームがそこから出る位置と、その向き。武器にライトが必要な間だけ。
+$config.weaponFlashlightMountBeamToMesh	武器のライトからビーム
+$config.weaponFlashlightMountBeamToMesh.help	武器のビームを銃身ではなくライトのモデルから出します。対応MODのいずれかによるライトのモデルが武器に必要です。
+$config.weaponFlashlightAnchorPrimaryHandSphereToMesh	武器のライトでジェスチャー
+$config.weaponFlashlightAnchorPrimaryHandSphereToMesh.help	利き手のジェスチャーのゾーンを武器のライトのモデルに置き、反対の手で銃のランプに届くようにします。対応MODのいずれかによるライトのモデルが武器に必要です。
+$config.weaponFlashlightMountTransform	ライト上のビーム
+$config.weaponFlashlightMountTransform.help	武器のライトのモデルでビームが出る位置と、その向き。
+$config.section.enemyLightDetection	敵による光の検知
+$config.section.enemyLightDetection.help	敵がビームに気づく仕組みと、その反応。
+$config.npcDetectionOnlyWhenSneaking	スニーク中のみ
+$config.npcDetectionOnlyWhenSneaking.help	スニーク中だけ、敵がビームに気づきます。
+$config.npcDetectionOnlyHostileNpcs	敵対者のみ
+$config.npcDetectionOnlyHostileNpcs.help	敵対する者だけがビームに気づき、間にいる入植者が後ろの敵を隠さないようにします。仲間は決して気づきません。
+$config.npcDetectionIntervalMs	確認間隔
+$config.npcDetectionIntervalMs.help	近くの者に対してビームを確認する頻度（ミリ秒）。
+$config.npcDetectionMaxRange	警戒範囲
+$config.npcDetectionMaxRange.help	どれだけ遠くまで照らしても、ビームが誰かを警戒させられる距離（ゲーム単位）。
+$config.npcDetectionFovMult	ビームの照らす部分
+$config.npcDetectionFovMult.help	ビームのどこまでを照らされた部分とみなすか：1で暗い縁まで、小さいほど明るい中心だけ。
+$config.npcDetectionDirectEnabled	ビームの中
+$config.npcDetectionDirectEnabled.help	ビームの中に立つ者がそれに気づきます。
+$config.npcDetectionDirectSoundLevel	ビームの中：警戒度
+$config.npcDetectionDirectSoundLevel.help	誰かに当てたビームの警戒度で、そのレベルの音と同じ大きさです。0でなし。
+$config.npcDetectionLitSpotEnabled	当たる場所
+$config.npcDetectionLitSpotEnabled.help	ビームが壁や床を照らす場所の近くにいる者がそれに気づきます。
+$config.npcDetectionLitSpotSoundLevel	当たる場所：警戒度
+$config.npcDetectionLitSpotSoundLevel.help	照らされた場所の警戒度で、そのレベルの音と同じ大きさです。0でなし。
+$config.npcDetectionSpottedEventLevel	即発見の強さ
+$config.npcDetectionSpottedEventLevel.help	こちらを向いた敵に当たったときに、すぐに発見してまっすぐ向かってくるのに必要な強さ（「ビームの中：警戒度」と同じ尺度）。
+$config.npcDetectionLightLevelEnabled	光で姿が見える
+$config.npcDetectionLightLevelEnabled.help	誰かに当てたビームで、音だけでなく姿も全員に見えるようになります。
+$config.npcDetectionLightLevelBaseline	点灯中の明るさ
+$config.npcDetectionLightLevelBaseline.help	ライトを点けているだけで見える明るさ。「弱く当たったときの明るさ」より低くしてください。
+$config.npcDetectionLightLevelMin	弱く当たったときの明るさ
+$config.npcDetectionLightLevelMin.help	弱いか遠い当たりで見える明るさ：20〜40は暗い部屋、150は街灯、400は明るい部屋。
+$config.npcDetectionLightLevelMax	近くで当たったときの明るさ
+$config.npcDetectionLightLevelMax.help	至近距離で当たったときに見える明るさ。
+$config.npcDetectionLightLevelCurve	明るくなる曲線
+$config.npcDetectionLightLevelCurve.help	ビームが近づくにつれて明るくなる速さ：1で一定、大きいほど近くなるまで暗いままです。
+$config.npcDetectionLightLevelDecayMs	フェードアウト
+$config.npcDetectionLightLevelDecayMs.help	ビームが離れた後に明るいままでいる時間（ミリ秒）。ビームを振ってもちらつかないようにします。
+
+; The framework's own texts
+$f4cf.switcher.off	オフ
+$f4cf.switcher.on	オン
+$f4cf.keyboard.space	スペース
+$f4cf.keyboard.clear	クリア
+$f4cf.keyboard.done	完了
+$f4cf.wrist.restore	表示
+$f4cf.wrist.exit	終了

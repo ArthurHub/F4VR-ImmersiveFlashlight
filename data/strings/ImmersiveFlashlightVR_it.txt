@@ -1,0 +1,314 @@
+; Immersive Flashlight VR's Italian texts (Italiano), translated by machine from its English: a better wording is
+; welcome, on GitHub (https://github.com/ArthurHub/F4VR-ImmersiveFlashlight/issues) or Nexus.
+; Each line is a $ token, a tab and the text. Keep each {} and tag, and \n, a line break; {1} {0} puts the values in
+; another order.
+
+; The beam tuning screen's title and its footer
+$beam.title	IMMERSIVE FLASHLIGHT: IMPOSTAZIONI
+$beam.footer.perLocation	REGOLA I VALORI SEPARATAMENTE PER OGNI POSIZIONE
+$beam.footer.reset	RIPRISTINA RIPORTA AI VALORI PREDEFINITI DELLA MOD
+$beam.footer.save	SALVA O SCARTA LE MODIFICHE NEL MENU DI CONFIGURAZIONE
+
+; The location buttons: the line over each, and the location under it
+$beam.location	TORCIA
+$beam.location.onHead	SULLA TESTA
+$beam.location.onPAHead	ELMO ARMATURA
+$beam.location.inHand	IN MANO
+$beam.location.onWeapon	SULL'ARMA
+
+; The beam tuning toggle, and the values the thumbsticks tune while it is on
+$beam.tuning	FASCIO
+$beam.tuning.bottom	REGOLAZIONE
+$beam.value.intensity	INTENSITÀ
+$beam.value.distance	PORTATA
+$beam.value.spread	AMPIEZZA
+
+; The preset buttons: the line over both, the gobo's place in the list (the gobo, of the count), and the color's name
+$beam.switch	CAMBIA
+$beam.gobo	GOBO
+$beam.gobo.index	GOBO {}/{}
+$beam.color.custom	PERSONAL.
+$beam.color.fullWhite	BIANCO PURO
+$beam.color.coolWhite	BIANCO FREDDO
+$beam.color.mostlyWhite	QUASI BIANCO
+$beam.color.warmWhite	BIANCO CALDO
+$beam.color.warmDim	CALDO TENUE
+$beam.color.amber	AMBRA
+$beam.color.red	ROSSO
+$beam.color.green	VERDE
+$beam.color.blue	BLU
+$beam.color.purple	VIOLA
+
+; The buttons under the presets
+$beam.reset	RIPRISTINA
+$beam.exit	ESCI
+
+; The HUD messages of the beam tuning: the location whose values a reset set back, named by a notify.location.* text
+$notify.reset	Valori del fascio della torcia ({}) ripristinati ai predefiniti
+$notify.location.onHead	sulla testa
+$notify.location.onPAHead	sull'elmo dell'armatura atomica
+$notify.location.inHand	in mano
+$notify.location.onWeapon	sull'arma
+$notify.editsNotKept	Le modifiche al fascio non possono essere mantenute:\napri la regolazione del fascio da Mods Config
+$notify.noWeapon	Nessuna arma in mano,\nil fascio sull'arma parte dalla mano principale
+
+; The HUD messages of a light turned off with no place for it: by both rules, or by the one of the place asked for
+$notify.lightOff.both	Torcia spenta: il tuo copricapo non può reggerla, e l'arma nelle tue mani non ha una torcia.
+$notify.lightOff.headgear	Torcia spenta: il tuo copricapo non può reggerla.
+$notify.lightOff.weapon	Torcia spenta: quest'arma non ha una torcia.
+
+; The HUD warning of a mod that conflicts with the flashlight's shadows
+$notify.fpsStabilizer	Attenzione: rilevato VR FPS Stabilizer.\nInterferisce con le ombre della torcia.\nDisattiva la mod o spegni le ombre nella configurazione di Immersive Flashlight VR.
+
+; The answer in Mods Config's help line to Open beam tuning with no game loaded
+$config.openBeam.noGame	La regolazione del fascio si apre una volta caricata una partita.
+
+; The mod's page in Mods Config: the config spec's texts (data/mod/ModsConfigFO4/Config/ImmersiveFlashlightVR/spec.json).
+; A label.* text is a short label more than one row shows, and an html text keeps its <font> tags.
+$config.help	La luce del Pip-Boy sulla tua testa, nelle tue mani o sulla tua arma: i suoi fasci, e i gesti che la spostano.
+$config.beams.coolWhite	Bianco freddo
+$config.beams.mostlyWhite	Quasi bianco
+$config.beams.warmWhite	Bianco caldo
+$config.beams.warmDim	Caldo tenue
+$config.beams.amber	Ambra
+$config.beams.red	Rosso
+$config.beams.green	Verde
+$config.beams.blue	Blu
+$config.beams.purple	Viola
+$config.beams.uv	UV
+$config.version	<font color='#AAAAAA' size=13>Versione: {clientState:modVersion}</font>
+$config.section.about	Informazioni
+$config.about	Un sostituto in VR della torcia del Pip-Boy che usi come una vera: prendila dalla cintura, tienila in una delle due mani, portala alla testa o montala sulla tua arma. Rimettila alla cintura per spegnerla. Ogni posizione ha il suo fascio, e le modifiche si applicano subito.
+$config.section.help	Aiuto
+$config.wiki	Wiki di Immersive Flashlight
+$config.wiki.help	Apre la wiki di Immersive Flashlight nel browser. Togli il visore per leggerla sul monitor.
+$config.button.open	Apri
+$config.guide.positions	<font color='#10FA78'>Posizioni della torcia:</font> la torcia può stare in una delle due mani, sulla tua arma o sulla tua testa (con o senza armatura atomica). La sua posizione è ricordata separatamente dentro e fuori l'armatura atomica.
+$config.guide.interact	<font color='#10FA78'>Come interagire:</font> avvicina la mano a un punto di interazione della torcia. Senti un breve tocco aptico quando sei a portata. Premi il grilletto per interagire.
+$config.guide.belt	<font color='#10FA78'>Torcia alla cintura:</font> allunga la mano verso la torcia alla cintura e premi il grilletto per prenderla in mano. Rimettila alla cintura per spegnerla.
+$config.guide.head	<font color='#10FA78'>Torcia sulla testa:</font> avvicina la mano secondaria alla testa e premi il grilletto per accendere direttamente la luce sulla testa, senza prenderla prima in mano.
+$config.guide.transfer	<font color='#10FA78'>Spostare la luce:</font> avvicina la mano secondaria alla mano principale e premi il grilletto per spostare la luce tra le mani o sulla tua arma. Dove va dipende dalla posizione attuale e dal fatto che tu tenga un'arma.
+$config.guide.autoSwitch	<font color='#10FA78'>Cambio automatico:</font> una luce nella mano principale passa sulla tua arma da fuoco quando la estrai, e si spegne con le armi da mischia. Una luce nella mano secondaria passa sull'arma da fuoco quando la impugni a due mani.
+$config.guide.beam	<font color='#10FA78'>Impostazioni del fascio:</font> ogni posizione della torcia ha le sue impostazioni del fascio. Personalizzale separatamente nella pagina Fascio.
+$config.guide.requirements	<font color='#10FA78'>Requisiti:</font> di base, la luce sulla testa richiede un elmetto o un casco da cantiere. Alcune mod di armi richiedono un accessorio torcia visibile per montare la luce su un'arma. Entrambe le restrizioni si cambiano nella pagina Generale.
+$config.guide.enemies	<font color='#10FA78'>Attenzione dei nemici:</font> i PNG ostili possono venire a indagare quando il tuo fascio li colpisce o illumina una zona vicina. Configura questo comportamento nella pagina Avanzate.
+$config.section.developer	Sviluppatore
+$config.logLevel	Livello del log
+$config.logLevel.help	Quanto scrive la mod nel suo log.
+$config.logLevel.info	Info
+$config.logLevel.info.help	Il log di base.
+$config.logLevel.debug	Debug
+$config.logLevel.debug.help	Più log, per trovare un problema.
+$config.logLevel.trace	Trace
+$config.logLevel.trace.help	Moltissimo log, a ogni fotogramma. Rallenta il gioco.
+$config.debugDrawEnabled	Disegno di debug
+$config.debugDrawEnabled.help	Disegna nel mondo la sovrimpressione di debug della mod: cosa vedono del fascio i PNG intorno a te.
+$config.vruiDevLayout	Layout di sviluppo della UI VR
+$config.vruiDevLayout.help	Regola il posizionamento della UI nel mondo tramite un file di layout di sviluppo mentre il gioco è in esecuzione.
+$config.devLayoutFile	File di layout di sviluppo
+$config.devLayoutFile.help	Apre il file di layout di sviluppo sul desktop. Togli il visore per modificarlo; una modifica salvata appare subito nel gioco.
+$config.page.general	Generale
+$config.page.general.help	Dov'è la luce, le sue ombre, e cosa serve alla torcia.
+$config.section.currentLocation	Posizione attuale
+$config.flashlightLocation	Posizione sul corpo
+$config.flashlightLocation.help	Dov'è la luce fuori dall'armatura atomica. Spostarla con le mani la imposta anche qui.
+$config.label.head	Testa
+$config.label.offhand	Mano secondaria
+$config.label.primaryHand	Mano principale
+$config.flashlightLocationInPA	Posizione con l'armatura atomica
+$config.flashlightLocationInPA.help	Dov'è la luce con l'armatura atomica, tenuta separata da quella fuori. Sulla testa è la lampada dell'elmo.
+$config.label.light	Luce
+$config.shadows	Ombre
+$config.shadows.help	Se il fascio proietta ombre. Le ombre costano un po' di prestazioni.
+$config.shadows.on	Sì
+$config.shadows.on.help	Il fascio proietta ombre.
+$config.shadows.off	No
+$config.shadows.off.help	Nessuna ombra, per più prestazioni.
+$config.warning.shadowQuality	<font color='#FFBF33'>ATTENZIONE: la qualità delle ombre del gioco è sotto Alta</font>, il che può rovinare le ombre del fascio. Impostala su ALTA in Impostazioni > Prestazioni del gioco, o spegni le ombre della torcia.
+$config.warnAboutFPSStabilizerMod	Avvisa di VR FPS Stabilizer
+$config.warnAboutFPSStabilizerMod.help	Mostra un avviso quando VR FPS Stabilizer è installato, perché abbassa la qualità delle ombre del gioco mentre giochi, il che rovina le ombre del fascio.
+$config.warning.fpsStabilizer	<font color='#FFBF33'>ATTENZIONE: VR FPS Stabilizer è installato</font> - abbassa la qualità delle ombre del gioco mentre giochi, il che può rovinare le ombre del fascio. Spegni le ombre della torcia, o rimuovilo.
+$config.keepFlashlightOnInPipboy	Tieni la luce accesa aprendo il Pip-Boy
+$config.keepFlashlightOnInPipboy.help	Tiene la luce accesa mentre il Pip-Boy è aperto. Se disattivato, la luce si spegne mentre il Pip-Boy è aperto, come nel gioco base.
+$config.disableVanillaFlashlightToggle	Disattiva l'interruttore della torcia del gioco
+$config.disableVanillaFlashlightToggle.help	Disattiva l'interruttore della torcia proprio del gioco (pressione lunga del grilletto della mano secondaria), così solo i gesti di questa mod accendono e spengono la luce.
+$config.section.features	Funzioni
+$config.showFlashlightOnBody	Prendi la torcia dal corpo
+$config.showFlashlightOnBody.help	Una torcia pende dalla tua cintura finché non è nella tua mano: allunga la mano per prendere la luce, o rimettila per spegnerla. Se disattivato, non c'è modello né presa.
+$config.flashlightHeadgearRequirement	Copricapo richiesto per la luce sulla testa
+$config.flashlightHeadgearRequirement.help	Cosa ti serve in testa perché la luce possa andarci, fuori dall'armatura atomica. Senza, la luce sulla testa non è consentita.
+$config.label.notRequired	Non richiesto
+$config.flashlightHeadgearRequirement.notRequired.help	La luce può sempre andare sulla testa.
+$config.flashlightHeadgearRequirement.anyHeadgear	Qualsiasi copricapo
+$config.flashlightHeadgearRequirement.anyHeadgear.help	Qualsiasi cosa nello slot della testa.
+$config.flashlightHeadgearRequirement.helmetsOnly	Solo elmetti
+$config.flashlightHeadgearRequirement.helmetsOnly.help	Elmetti e caschi da cantiere, non cappelli morbidi.
+$config.weaponFlashlightMeshRequired	Torcia richiesta sull'arma
+$config.weaponFlashlightMeshRequired.help	Se la luce va su un'arma solo quando l'arma ha un modello di torcia. Senza, la luce sull'arma non è consentita.
+$config.weaponFlashlightMeshRequired.notRequired.help	La luce può sempre andare sull'arma.
+$config.weaponFlashlightMeshRequired.required	Richiesta
+$config.weaponFlashlightMeshRequired.required.help	Solo un'arma con un modello di torcia.
+$config.weaponFlashlightMeshRequired.requiredWithAWeaponMod	Richiesta con una mod di armi
+$config.weaponFlashlightMeshRequired.requiredWithAWeaponMod.help	Solo un'arma con un modello di torcia, finché VRCP DOOM Merged o Tactical Weapon Mods è installata.
+$config.weaponMod.doom	Rilevata mod di torcia per armi supportata: VRCP DOOM Merged.
+$config.weaponMod.tactical	Rilevata mod di torcia per armi supportata: Tactical Weapon Mods.
+$config.weaponMod.none	Nessuna mod di torcia per armi supportata rilevata. "Non richiesto" e "Richiesta con una mod di armi" lasciano andare la luce su qualsiasi arma, e "Richiesta" la tiene lontana da ogni arma senza modello di torcia.
+$config.restrictionFallback	Sposta la luce quando il suo posto non è consentito
+$config.restrictionFallback.help	Quando un requisito esclude il posto della luce, questa passa al successivo posto libero: la tua testa, una mano libera, poi l'arma, e torna appena il suo posto è di nuovo consentito. Se disattivato, la luce invece si spegne.
+$config.npcDetectionEnabled	I nemici rilevano la luce del giocatore
+$config.npcDetectionEnabled.help	I nemici raggiunti dal tuo fascio, o che vedono dove cade, notano la luce e vengono a cercarne l'origine. Regolalo nella pagina Avanzate.
+$config.page.beam	Fascio
+$config.page.beam.help	Come appare il fascio in ogni posizione in cui può stare la luce.
+$config.openBeam	Regola i fasci nel mondo
+$config.openBeam.help	Apre la regolazione dei fasci di Immersive Flashlight sulla tua mano: sposta la luce tra le sue posizioni e regola ogni fascio mentre lo vedi.
+$config.button.tune	Regola
+$config.label.intensity	Intensità
+$config.flashlightOnHeadFade.help	Quanto è luminoso il fascio sulla testa.
+$config.label.distance	Portata
+$config.flashlightOnHeadRadius.help	Fin dove il fascio illumina sulla testa, in unità di gioco.
+$config.label.spread	Ampiezza
+$config.flashlightOnHeadFov.help	Quanto è largo il fascio sulla testa, in gradi.
+$config.label.color	Colore
+$config.flashlightOnHeadColor.help	Il colore della luce sulla testa.
+$config.label.gobo	Gobo
+$config.flashlightOnHeadGoboPath.help	La texture che dà forma al fascio sulla testa: i suoi anelli, il suo bordo e come sfuma.
+$config.label.position	Posizione
+$config.flashlightOnHeadTransform.help	Dove sta la luce sulla testa, e dove punta, rispetto alla tua testa.
+$config.section.headInPowerArmor	Testa con l'armatura atomica
+$config.flashlightOnPAHeadFade.help	Quanto è luminoso il fascio sull'elmo dell'armatura atomica.
+$config.flashlightOnPAHeadRadius.help	Fin dove il fascio illumina sull'elmo dell'armatura atomica, in unità di gioco.
+$config.flashlightOnPAHeadFov.help	Quanto è largo il fascio sull'elmo dell'armatura atomica, in gradi.
+$config.flashlightOnPAHeadColor.help	Il colore della luce sull'elmo dell'armatura atomica.
+$config.flashlightOnPAHeadGoboPath.help	La texture che dà forma al fascio sull'elmo dell'armatura atomica: i suoi anelli, il suo bordo e come sfuma.
+$config.flashlightOnPAHeadTransform.help	Dove sta la luce sull'elmo dell'armatura atomica, e dove punta, rispetto all'elmo.
+$config.section.inHand	In mano
+$config.flashlightInHandFade.help	Quanto è luminoso il fascio in una delle due mani.
+$config.flashlightInHandRadius.help	Fin dove il fascio illumina in una delle due mani, in unità di gioco.
+$config.flashlightInHandFov.help	Quanto è largo il fascio in una delle due mani, in gradi.
+$config.flashlightInHandColor.help	Il colore della luce in una delle due mani.
+$config.flashlightInHandGoboPath.help	La texture che dà forma al fascio in una delle due mani: i suoi anelli, il suo bordo e come sfuma.
+$config.section.onWeapon	Sull'arma
+$config.flashlightOnWeaponFade.help	Quanto è luminoso il fascio sull'arma.
+$config.flashlightOnWeaponRadius.help	Fin dove il fascio illumina sull'arma, in unità di gioco.
+$config.flashlightOnWeaponFov.help	Quanto è largo il fascio sull'arma, in gradi.
+$config.flashlightOnWeaponColor.help	Il colore della luce sull'arma.
+$config.flashlightOnWeaponGoboPath.help	La texture che dà forma al fascio sull'arma: i suoi anelli, il suo bordo e come sfuma.
+$config.section.allBeams	Tutti i fasci
+$config.section.allBeams.help	Ciò che tutti i fasci condividono: dove iniziano a illuminare, e il raggio visibile di una torcia in mano o sull'arma.
+$config.flashlightNearDistance	Distanza vicina
+$config.flashlightNearDistance.help	A che distanza la luce inizia a illuminare e a proiettare ombre. Così le tue mani, la tua testa e il tuo equipaggiamento non proiettano ombre.
+$config.beamGlowBaseIntensity	Bagliore di base
+$config.beamGlowBaseIntensity.help	Quanto è luminoso il raggio visibile dalla lente della torcia a qualsiasi intensità. Con anche Bagliore per intensità a 0, non c'è raggio visibile.
+$config.beamGlowIntensity	Bagliore per intensità
+$config.beamGlowIntensity.help	Quanto più luminoso diventa il raggio visibile con l'intensità del fascio.
+$config.beamGlowFovOffset	Bagliore più stretto di
+$config.beamGlowFovOffset.help	Di quanti gradi il raggio visibile è più stretto dell'ampiezza del fascio, dato che il gobo scurisce il bordo del fascio.
+$config.page.gestures	Gesti
+$config.page.gestures.help	Dove allunghi la mano per prendere, spostare, accendere e spegnere la luce, e i tasti che lo fanno.
+$config.showAllActivationSpheres	Mostra tutte le sfere di attivazione
+$config.showAllActivationSpheres.help	Mostra la zona di ogni gesto alla sua dimensione reale, per vedere dove allungare la mano mentre le regoli.
+$config.bodyActivationSphere	Presa dal corpo
+$config.bodyActivationSphere.help	Allunga una mano verso la torcia alla cintura per prendere la luce in quella mano, o per rimetterla.
+$config.bodyActivationSphere.primaryBinding	Prendi con la mano secondaria
+$config.bodyActivationSphere.secondaryBinding	Prendi con la mano principale
+$config.headActivationSphere.help	Avvicina la mano secondaria alla testa per metterci la luce, o per spegnerla. La sua zona è proprio davanti ai tuoi occhi, quindi non mostra icone né sfera.
+$config.headActivationSphere.primaryBinding	Metti sulla testa, o spegni
+$config.headActivationSphere.secondaryBinding	Porta nella mano secondaria
+$config.primaryHandActivationSphere	Mano principale o torcia dell'arma
+$config.primaryHandActivationSphere.help	Avvicina la mano secondaria alla mano principale, o alla torcia di un'arma, per spostare la luce tra loro.
+$config.primaryHandActivationSphere.primaryBinding	Sposta tra le mani, o sull'arma
+$config.primaryHandActivationSphere.secondaryBinding	Porta dall'arma alla mano secondaria
+$config.section.twoHandedWeaponToggle	Interruttore con arma a due mani
+$config.toggleWeaponFlashlightTwoHandedBinding	Accendi/spegni la luce dell'arma
+$config.toggleWeaponFlashlightTwoHandedBinding.help	Accende o spegne la luce quando è sull'arma e tieni l'arma con entrambe le mani.
+$config.page.advanced	Avanzate
+$config.page.advanced.help	Come la torcia è tenuta e posizionata, e come i nemici notano il suo fascio.
+$config.label.grip	Presa
+$config.flashlightGripMode.help	Come la mano tiene la torcia: in avanti come una fiaccola, o rovesciata come una piccozza.
+$config.flashlightGripMode.auto	Auto
+$config.flashlightGripMode.auto.help	In base a come è girato il controller.
+$config.flashlightGripMode.forwardOnly	Solo in avanti
+$config.flashlightGripMode.overhandOnly	Solo rovesciata
+$config.flashlightGripOverhandTiltDegrees	Rovesciata da
+$config.flashlightGripOverhandTiltDegrees.help	Quanto è girato il controller dalla verticale, in gradi, perché la presa passi a rovesciata.
+$config.flashlightGripHysteresisDegrees	Ritorno in avanti
+$config.flashlightGripHysteresisDegrees.help	Di quanti gradi in meno deve essere girato perché la presa torni in avanti. Di più è più stabile, di meno è più rapido.
+$config.flipReversedWandMovement	Correggi il movimento invertito
+$config.flipReversedWandMovement.help	Con il movimento secondo la direzione del controller, tenere la luce nella mano secondaria con il controller rivolto indietro inverte il tuo movimento. Questo lo ribalta così ti muovi dove punta il fascio. Solo con il movimento secondo la direzione del controller attivo nelle impostazioni del gioco.
+$config.section.flashlightModel	Modello della torcia
+$config.showFlashlightMesh	Mostra il modello
+$config.showFlashlightMesh.help	Mostra una torcia nella tua mano mentre tieni la luce.
+$config.flashlightMeshTransform	In avanti
+$config.flashlightMeshTransform.help	Dove sta la torcia nella mano, tenuta in avanti. Impostata per la mano destra, e specchiata a sinistra.
+$config.flashlightMeshTransformOverhand	Rovesciata
+$config.flashlightMeshTransformOverhand.help	Dove sta la torcia nella mano, tenuta rovesciata. Impostata per la mano destra, e specchiata a sinistra.
+$config.flashlightMeshTransformPA	In avanti con l'armatura atomica
+$config.flashlightMeshTransformPA.help	Dove sta la torcia nella mano, tenuta in avanti con l'armatura atomica. Impostata per la mano destra, e specchiata a sinistra.
+$config.flashlightMeshTransformOverhandPA	Rovesciata con l'armatura atomica
+$config.flashlightMeshTransformOverhandPA.help	Dove sta la torcia nella mano, tenuta rovesciata con l'armatura atomica. Impostata per la mano destra, e specchiata a sinistra.
+$config.section.lightInTheHand	Luce nella mano
+$config.section.lightInTheHand.help	Usata mentre il modello della torcia non è mostrato: con il modello, la luce esce dalla sua lente.
+$config.flashlightInOffhandTransform	Mano secondaria in avanti
+$config.flashlightInOffhandTransform.help	Dove sta la luce nella mano secondaria, tenuta in avanti, dal controller.
+$config.flashlightInPrimaryHandTransform	Mano principale in avanti
+$config.flashlightInPrimaryHandTransform.help	Dove sta la luce nella mano principale, tenuta in avanti, dal controller.
+$config.flashlightInOffhandTransformOverhand	Mano secondaria rovesciata
+$config.flashlightInOffhandTransformOverhand.help	Dove sta la luce nella mano secondaria, tenuta rovesciata, dal controller.
+$config.flashlightInPrimaryHandTransformOverhand	Mano principale rovesciata
+$config.flashlightInPrimaryHandTransformOverhand.help	Dove sta la luce nella mano principale, tenuta rovesciata, dal controller.
+$config.section.bodyStow	Riposta sul corpo
+$config.flashlightBodyTransform	Alla cintura
+$config.flashlightBodyTransform.help	Dove sta la torcia alla tua cintura. Impostata per i destrimani, e specchiata per i mancini.
+$config.flashlightBodyTransformPA	Alla cintura con l'armatura atomica
+$config.flashlightBodyTransformPA.help	Dove sta la torcia alla cintura dell'armatura atomica. Impostata per i destrimani, e specchiata per i mancini.
+$config.section.weaponMount	Montaggio sull'arma
+$config.section.weaponMount.help	Dove inizia il fascio sul modello di torcia dell'arma se ne ha uno, e dove punta. Solo finché è richiesta una torcia sull'arma.
+$config.weaponFlashlightMountBeamToMesh	Fascio dalla torcia dell'arma
+$config.weaponFlashlightMountBeamToMesh.help	Fa partire il fascio dell'arma dal suo modello di torcia, non dalla canna. Richiede che l'arma abbia un modello di torcia da una delle mod supportate.
+$config.weaponFlashlightAnchorPrimaryHandSphereToMesh	Gesto sulla torcia dell'arma
+$config.weaponFlashlightAnchorPrimaryHandSphereToMesh.help	Mette la zona del gesto della mano principale sul modello di torcia dell'arma, così raggiungi la lampada dell'arma con la mano secondaria. Richiede che l'arma abbia un modello di torcia da una delle mod supportate.
+$config.weaponFlashlightMountTransform	Fascio sulla torcia
+$config.weaponFlashlightMountTransform.help	Dove inizia il fascio sul modello di torcia dell'arma, e dove punta.
+$config.section.enemyLightDetection	Rilevamento della luce da parte dei nemici
+$config.section.enemyLightDetection.help	Come i nemici notano il tuo fascio, e come reagiscono.
+$config.npcDetectionOnlyWhenSneaking	Solo furtivo
+$config.npcDetectionOnlyWhenSneaking.help	I nemici notano il fascio solo mentre sei in modalità furtiva.
+$config.npcDetectionOnlyHostileNpcs	Solo ostili
+$config.npcDetectionOnlyHostileNpcs.help	Solo chi ti è ostile nota il fascio, così i coloni in mezzo non nascondono il nemico dietro di loro. I compagni mai.
+$config.npcDetectionIntervalMs	Controlla ogni
+$config.npcDetectionIntervalMs.help	Ogni quanto il fascio viene controllato rispetto a chi ti è vicino, in millisecondi.
+$config.npcDetectionMaxRange	Portata d'allarme
+$config.npcDetectionMaxRange.help	Fin dove il fascio può allertare qualcuno, in unità di gioco, per quanto lontano illumini.
+$config.npcDetectionFovMult	Parte illuminata del fascio
+$config.npcDetectionFovMult.help	Quanta parte del fascio conta come illuminata: 1 arriva al suo bordo tenue, meno solo al suo nucleo luminoso.
+$config.npcDetectionDirectEnabled	Nel fascio
+$config.npcDetectionDirectEnabled.help	Chi sta nel tuo fascio lo nota.
+$config.npcDetectionDirectSoundLevel	Nel fascio: quanto allarmante
+$config.npcDetectionDirectSoundLevel.help	Quanto è allarmante il tuo fascio su qualcuno, forte come un suono di quel livello. 0 è nessuno.
+$config.npcDetectionLitSpotEnabled	Dove cade
+$config.npcDetectionLitSpotEnabled.help	Chi è vicino alla macchia che il tuo fascio illumina su un muro o sul pavimento la nota.
+$config.npcDetectionLitSpotSoundLevel	Dove cade: quanto allarmante
+$config.npcDetectionLitSpotSoundLevel.help	Quanto è allarmante la macchia illuminata, forte come un suono di quel livello. 0 è nessuno.
+$config.npcDetectionSpottedEventLevel	Individuazione immediata da
+$config.npcDetectionSpottedEventLevel.help	Quanto forte deve essere un colpo su un ostile rivolto verso di te, sulla scala di Nel fascio: quanto allarmante, perché ti individui subito e venga dritto verso di te.
+$config.npcDetectionLightLevelEnabled	La luce ti mostra
+$config.npcDetectionLightLevelEnabled.help	Il tuo fascio su qualcuno ti rende visibile a tutti, non solo udibile.
+$config.npcDetectionLightLevelBaseline	Illuminato quando accesa
+$config.npcDetectionLightLevelBaseline.help	Quanto sembri illuminato solo per avere la luce accesa. Tienilo sotto Illuminato da un colpo debole.
+$config.npcDetectionLightLevelMin	Illuminato da un colpo debole
+$config.npcDetectionLightLevelMin.help	Quanto un colpo debole o lontano ti fa sembrare illuminato: da 20 a 40 è una stanza buia, 150 un lampione, 400 una stanza luminosa.
+$config.npcDetectionLightLevelMax	Illuminato da un colpo vicino
+$config.npcDetectionLightLevelMax.help	Quanto un colpo a bruciapelo ti fa sembrare illuminato.
+$config.npcDetectionLightLevelCurve	Curva di schiarimento
+$config.npcDetectionLightLevelCurve.help	Quanto in fretta diventi più illuminato man mano che il fascio si avvicina: 1 è uniforme, di più resta scuro finché non è vicino.
+$config.npcDetectionLightLevelDecayMs	Dissolvenza
+$config.npcDetectionLightLevelDecayMs.help	Quanto resti illuminato dopo che il fascio se ne va, in millisecondi, così una passata non sfarfalla.
+
+; The framework's own texts
+$f4cf.switcher.off	No
+$f4cf.switcher.on	Sì
+$f4cf.keyboard.space	Spazio
+$f4cf.keyboard.clear	Cancella
+$f4cf.keyboard.done	Fatto
+$f4cf.wrist.restore	RIPRISTINA
+$f4cf.wrist.exit	ESCI

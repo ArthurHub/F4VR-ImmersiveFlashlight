@@ -73,6 +73,8 @@ The copy also writes the mod's texts into `Interface\Translations`, as the relea
 
 The texts the player reads are keys of [data/strings/ImmersiveFlashlightVR_en.txt](../data/strings/ImmersiveFlashlightVR_en.txt), one `$key`, a tab and the text per line, `\n` a line break. The build writes the file into the game (see above), and the code shows a key with `common::text(key)` or `notify(key, args...)` ([src/ModTexts.h](../src/ModTexts.h)). The config spec's texts are `$config.*` tokens of the same file. A new or changed text goes in that file, never as a literal in the code or the spec; `cmake -P cmake/check-config-spec.cmake`, which pre-commit runs, reports a token the file lacks. Translators start from the file the release ships: [translating.md](translating.md).
 
+The mod ships a translation per language beside the English, `data/strings/ImmersiveFlashlightVR_<language>.txt`, translated by machine, which the copy and the packaging write into `Interface\Translations` with it. A new or changed English text is changed in each of them too. The unit tests (below) report a key a translation lacks or a text that lost a `{}` value or a tag, and a key the code or the config spec shows that the English lacks, or one of the English that nothing shows.
+
 ## Code style
 
 clang-format enforces C++ style via `.clang-format`, and Prettier enforces JSON style via `.prettierrc.json` (180 columns, two-space indentation, CRLF). After cloning, run `pre-commit install` once so the checks run automatically on every commit.
@@ -81,7 +83,19 @@ JSON specs under `data/mod/` are formatted; exported JSON configs under `data/co
 
 ## Testing
 
-There is no unit test suite. Testing is in game.
+### Unit tests
+
+The unit tests run on the build machine, with no game ([tests/CMakeLists.txt](../tests/CMakeLists.txt), [Catch2](https://github.com/catchorg/Catch2) through vcpkg). The build builds them, and CI runs them after it:
+
+```
+ctest --test-dir build -C Release --output-on-failure
+```
+
+They are built of the framework's test pieces: see its [mod-tests.md](../external/F4VR-CommonFramework/docs/mod-tests.md). The tests of `tests/linked/` are linked with the framework and CommonLibF4, and a test that calls the game fails. They check the mod's texts: each translation against the English, and the keys the code and the config spec show against the English. In VS Code, the CMake Tools extension's Testing panel lists them. `-DMOD_BUILD_TESTS=OFF` leaves them out.
+
+### In game
+
+The rest of the testing is in game.
 
 Before a release, run the end-to-end tests in [tests/e2e/](../tests/e2e/README.md) against the running game (needs [devbench](https://github.com/ArthurHub/devbench) and `pip install -r tests/e2e/requirements.txt`):
 

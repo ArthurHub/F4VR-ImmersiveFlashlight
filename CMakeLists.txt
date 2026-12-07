@@ -199,3 +199,10 @@ add_custom_target(package_mod
   VERBATIM
 )
 add_dependencies(package_mod ${PROJECT_NAME})
+
+# >>> Unit tests, run with `ctest --test-dir build -C Release`, see tests/CMakeLists.txt
+option(MOD_BUILD_TESTS "Build the mod's unit tests" ON)
+if(MOD_BUILD_TESTS)
+  enable_testing()
+  add_subdirectory(tests)
+endif()

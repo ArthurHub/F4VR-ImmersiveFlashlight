@@ -23,7 +23,8 @@ cmake --build --preset package  # versioned .7z of the DLL + data/mod in build/p
 
 - Needs `VCPKG_ROOT`, MSVC x64, and `git submodule update --init --recursive`.
 - The vcpkg baseline follows the framework's, as CommonLibF4 is built against it. Change it only together with the framework.
-- There is no unit test suite: testing is in game. Before a release, run `pytest tests/e2e` with the game at the main menu or in QASmoke. It drives the mod through devbench. See [tests/e2e/README.md](tests/e2e/README.md).
+- Unit tests (Catch2, no game): `ctest --test-dir build -C Release --output-on-failure` after a build; CI runs them. [tests/CMakeLists.txt](tests/CMakeLists.txt) builds them of the framework's test pieces (`external/F4VR-CommonFramework/docs/mod-tests.md`). They check the mod's texts.
+- The rest of the testing is in game. Before a release, run `pytest tests/e2e` with the game at the main menu or in QASmoke. It drives the mod through devbench. See [tests/e2e/README.md](tests/e2e/README.md).
 
 ## Code style
 
@@ -67,6 +68,7 @@ The framework (`external/F4VR-CommonFramework`) provides `WandActivationSphere`,
 - **vrui handlers** fire mid-`UIManager` iteration: set a flag and attach or detach in the next frame update.
 - **Handedness:** zones and transforms are authored right-handed, and the caller mirrors them (Z) for a left-handed player.
 - **Texts:** a text the player reads is a key of [data/strings/ImmersiveFlashlightVR_en.txt](data/strings/ImmersiveFlashlightVR_en.txt), never a literal: `common::text(key)` / `common::formatText(key, args...)`, or `notify(key, args...)` for a HUD message. `\n` in a text is a line break. The DLL embeds no texts: the build writes the file into the game as `Interface\Translations\ImmersiveFlashlightVR_en.txt` (`f4cf_copy_to_game`'s `STRINGS`, and `f4cf_write_strings` in the packaging), and the mod and Mods Config read it there. Logs, devbench and debug draw stay in English. Translating: [docs/translating.md](docs/translating.md).
+- **Shipped translations:** [data/strings/](data/strings/) has a file per language beside the English (`ImmersiveFlashlightVR_<language>.txt`, UTF-8, translated by machine), which the build writes into the game with it, in the English file's order, with the framework's `f4cf.` keys at the end as Mods Config's own files word them. A key added to, changed in or removed from the English is changed in every one of them in the same change. The unit tests ([tests/linked/TextsTests.cpp](tests/linked/TextsTests.cpp), the framework's `F4CF::test_texts`) check each has every key, with the English text's `{}` values and tags, and that the keys the code and the config spec show are the English's, each shown.
 
 ## Config
 

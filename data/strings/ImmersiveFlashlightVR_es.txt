@@ -1,0 +1,314 @@
+; Immersive Flashlight VR's Spanish texts (Español), translated by machine from its English: a better wording is
+; welcome, on GitHub (https://github.com/ArthurHub/F4VR-ImmersiveFlashlight/issues) or Nexus.
+; Each line is a $ token, a tab and the text. Keep each {} and tag, and \n, a line break; {1} {0} puts the values in
+; another order.
+
+; The beam tuning screen's title and its footer
+$beam.title	IMMERSIVE FLASHLIGHT: AJUSTES
+$beam.footer.perLocation	AJUSTA LOS VALORES POR SEPARADO EN CADA LUGAR
+$beam.footer.reset	RESTABLECER VUELVE A LOS VALORES DEL MOD
+$beam.footer.save	GUARDA O DESCARTA LOS CAMBIOS EN EL MENÚ DE CONFIGURACIÓN
+
+; The location buttons: the line over each, and the location under it
+$beam.location	LINTERNA
+$beam.location.onHead	EN LA CABEZA
+$beam.location.onPAHead	CASCO DE SERVO
+$beam.location.inHand	EN LA MANO
+$beam.location.onWeapon	EN EL ARMA
+
+; The beam tuning toggle, and the values the thumbsticks tune while it is on
+$beam.tuning	HAZ
+$beam.tuning.bottom	AJUSTE
+$beam.value.intensity	INTENSIDAD
+$beam.value.distance	ALCANCE
+$beam.value.spread	APERTURA
+
+; The preset buttons: the line over both, the gobo's place in the list (the gobo, of the count), and the color's name
+$beam.switch	CAMBIAR
+$beam.gobo	GOBO
+$beam.gobo.index	GOBO {}/{}
+$beam.color.custom	PROPIO
+$beam.color.fullWhite	BLANCO PURO
+$beam.color.coolWhite	BLANCO FRÍO
+$beam.color.mostlyWhite	CASI BLANCO
+$beam.color.warmWhite	BLANCO CÁLIDO
+$beam.color.warmDim	CÁLIDO TENUE
+$beam.color.amber	ÁMBAR
+$beam.color.red	ROJO
+$beam.color.green	VERDE
+$beam.color.blue	AZUL
+$beam.color.purple	MORADO
+
+; The buttons under the presets
+$beam.reset	RESTABLECER
+$beam.exit	SALIR
+
+; The HUD messages of the beam tuning: the location whose values a reset set back, named by a notify.location.* text
+$notify.reset	Valores del haz de la linterna ({}) restablecidos por defecto
+$notify.location.onHead	en la cabeza
+$notify.location.onPAHead	en el casco de la servoarmadura
+$notify.location.inHand	en la mano
+$notify.location.onWeapon	en el arma
+$notify.editsNotKept	Los cambios del haz no se pueden conservar:\nabre el ajuste del haz desde Mods Config
+$notify.noWeapon	No hay arma en la mano,\nel haz del arma sale de la mano principal
+
+; The HUD messages of a light turned off with no place for it: by both rules, or by the one of the place asked for
+$notify.lightOff.both	Linterna apagada: tu casco no puede llevarla, y el arma en tus manos no tiene linterna.
+$notify.lightOff.headgear	Linterna apagada: tu casco no puede llevarla.
+$notify.lightOff.weapon	Linterna apagada: esta arma no tiene linterna.
+
+; The HUD warning of a mod that conflicts with the flashlight's shadows
+$notify.fpsStabilizer	Aviso: se ha detectado VR FPS Stabilizer.\nInterfiere con las sombras de la linterna.\nDesactiva el mod o apaga las sombras en la configuración de Immersive Flashlight VR.
+
+; The answer in Mods Config's help line to Open beam tuning with no game loaded
+$config.openBeam.noGame	El ajuste del haz se abre cuando hay una partida cargada.
+
+; The mod's page in Mods Config: the config spec's texts (data/mod/ModsConfigFO4/Config/ImmersiveFlashlightVR/spec.json).
+; A label.* text is a short label more than one row shows, and an html text keeps its <font> tags.
+$config.help	La luz del Pip-Boy en tu cabeza, en tus manos o en tu arma: sus haces, y los gestos que la mueven.
+$config.beams.coolWhite	Blanco frío
+$config.beams.mostlyWhite	Casi blanco
+$config.beams.warmWhite	Blanco cálido
+$config.beams.warmDim	Cálido tenue
+$config.beams.amber	Ámbar
+$config.beams.red	Rojo
+$config.beams.green	Verde
+$config.beams.blue	Azul
+$config.beams.purple	Morado
+$config.beams.uv	UV
+$config.version	<font color='#AAAAAA' size=13>Versión: {clientState:modVersion}</font>
+$config.section.about	Acerca de
+$config.about	Un sustituto en VR de la linterna del Pip-Boy que manejas como una de verdad: tómala del cinturón, sostenla en cualquier mano, llévala a la cabeza o móntala en tu arma. Devuélvela al cinturón para apagarla. Cada lugar tiene su propio haz, y los cambios se aplican al momento.
+$config.section.help	Ayuda
+$config.wiki	Wiki de Immersive Flashlight
+$config.wiki.help	Abre la wiki de Immersive Flashlight en tu navegador. Quítate el visor para leerla en tu monitor.
+$config.button.open	Abrir
+$config.guide.positions	<font color='#10FA78'>Lugares de la linterna:</font> tu linterna puede estar en cualquier mano, en tu arma o en tu cabeza (con o sin servoarmadura). Su lugar se recuerda por separado dentro y fuera de la servoarmadura.
+$config.guide.interact	<font color='#10FA78'>Cómo interactuar:</font> acerca la mano a un punto de interacción de la linterna. Notarás un breve toque háptico cuando estés al alcance. Pulsa el gatillo para interactuar.
+$config.guide.belt	<font color='#10FA78'>Linterna en el cinturón:</font> alcanza la linterna de tu cinturón y pulsa el gatillo para tomarla en la mano. Devuélvela al cinturón para apagarla.
+$config.guide.head	<font color='#10FA78'>Linterna en la cabeza:</font> acerca la mano secundaria a la cabeza y pulsa el gatillo para encender directamente la luz de la cabeza, sin tomarla antes en la mano.
+$config.guide.transfer	<font color='#10FA78'>Pasar la luz:</font> acerca la mano secundaria a la mano principal y pulsa el gatillo para mover la luz entre las manos o a tu arma. Adónde va depende de su lugar actual y de si sostienes un arma.
+$config.guide.autoSwitch	<font color='#10FA78'>Cambio automático:</font> una luz en tu mano principal pasa a tu arma de fuego al desenfundarla, y se apaga con armas cuerpo a cuerpo. Una luz en tu mano secundaria pasa al arma de fuego al empuñarla con las dos manos.
+$config.guide.beam	<font color='#10FA78'>Ajustes del haz:</font> cada lugar de la linterna tiene sus propios ajustes del haz. Personalízalos por separado en la página Haz.
+$config.guide.requirements	<font color='#10FA78'>Requisitos:</font> por defecto, la luz en la cabeza requiere un casco o casco de obra. Algunos mods de armas requieren un accesorio de linterna visible para montar la luz en un arma. Ambas restricciones se cambian en la página General.
+$config.guide.enemies	<font color='#10FA78'>Atención enemiga:</font> los PNJ hostiles pueden acudir a investigar cuando tu haz los alcanza o ilumina una zona cercana. Configura este comportamiento en la página Avanzado.
+$config.section.developer	Desarrollador
+$config.logLevel	Nivel de registro
+$config.logLevel.help	Cuánto escribe el mod en su registro.
+$config.logLevel.info	Info
+$config.logLevel.info.help	El registro básico.
+$config.logLevel.debug	Depuración
+$config.logLevel.debug.help	Más registro, para encontrar un problema.
+$config.logLevel.trace	Traza
+$config.logLevel.trace.help	Muchísimo registro, en cada fotograma. Ralentiza el juego.
+$config.debugDrawEnabled	Dibujo de depuración
+$config.debugDrawEnabled.help	Dibuja la capa de depuración del mod en el mundo: lo que los PNJ a tu alrededor ven del haz.
+$config.vruiDevLayout	Diseño de desarrollo de la IU VR
+$config.vruiDevLayout.help	Ajusta la colocación de la IU en el mundo mediante un archivo de diseño de desarrollo mientras el juego se ejecuta.
+$config.devLayoutFile	Archivo de diseño de desarrollo
+$config.devLayoutFile.help	Abre el archivo de diseño de desarrollo en tu escritorio. Quítate el visor para editarlo; un cambio guardado se ve en el juego al instante.
+$config.page.general	General
+$config.page.general.help	Dónde está la luz, sus sombras y lo que la linterna necesita.
+$config.section.currentLocation	Lugar actual
+$config.flashlightLocation	Lugar en el cuerpo
+$config.flashlightLocation.help	Dónde está la luz fuera de la servoarmadura. Moverla con las manos también lo cambia.
+$config.label.head	Cabeza
+$config.label.offhand	Mano secundaria
+$config.label.primaryHand	Mano principal
+$config.flashlightLocationInPA	Lugar con servoarmadura
+$config.flashlightLocationInPA.help	Dónde está la luz con la servoarmadura, aparte del lugar fuera de ella. En la cabeza es la lámpara del casco.
+$config.label.light	Luz
+$config.shadows	Sombras
+$config.shadows.help	Si el haz proyecta sombras. Las sombras cuestan algo de rendimiento.
+$config.shadows.on	Sí
+$config.shadows.on.help	El haz proyecta sombras.
+$config.shadows.off	No
+$config.shadows.off.help	Sin sombras, para más rendimiento.
+$config.warning.shadowQuality	<font color='#FFBF33'>AVISO: la calidad de sombras del juego está por debajo de Alta</font>, lo que puede estropear las sombras del haz. Ponla en ALTA en Ajustes > Rendimiento del juego, o apaga las sombras de la linterna.
+$config.warnAboutFPSStabilizerMod	Avisar de VR FPS Stabilizer
+$config.warnAboutFPSStabilizerMod.help	Muestra un aviso cuando VR FPS Stabilizer está instalado, ya que baja la calidad de sombras del juego mientras juegas, lo que estropea las sombras del haz.
+$config.warning.fpsStabilizer	<font color='#FFBF33'>AVISO: VR FPS Stabilizer está instalado</font> - baja la calidad de sombras del juego mientras juegas, lo que puede estropear las sombras del haz. Apaga las sombras de la linterna, o quítalo.
+$config.keepFlashlightOnInPipboy	Mantener la luz al abrir el Pip-Boy
+$config.keepFlashlightOnInPipboy.help	Mantiene la luz encendida mientras el Pip-Boy está abierto. Desactivado, la luz se apaga mientras el Pip-Boy está abierto, como en el juego base.
+$config.disableVanillaFlashlightToggle	Desactivar el interruptor de linterna del juego
+$config.disableVanillaFlashlightToggle.help	Desactiva el interruptor de linterna propio del juego (pulsación larga del gatillo de la mano secundaria), para que solo los gestos de este mod enciendan y apaguen la luz.
+$config.section.features	Funciones
+$config.showFlashlightOnBody	Tomar la linterna del cuerpo
+$config.showFlashlightOnBody.help	Una linterna cuelga de tu cinturón mientras no está en tu mano: alcánzala para tomar la luz, o devuélvela para apagarla. Desactivado, no hay modelo ni agarre.
+$config.flashlightHeadgearRequirement	Requerir casco para la luz en la cabeza
+$config.flashlightHeadgearRequirement.help	Lo que necesitas en la cabeza para que la luz vaya allí, fuera de la servoarmadura. Sin ello, la luz en la cabeza no está permitida.
+$config.label.notRequired	No requerido
+$config.flashlightHeadgearRequirement.notRequired.help	La luz siempre puede ir en la cabeza.
+$config.flashlightHeadgearRequirement.anyHeadgear	Cualquier prenda de cabeza
+$config.flashlightHeadgearRequirement.anyHeadgear.help	Cualquier cosa en la ranura de la cabeza.
+$config.flashlightHeadgearRequirement.helmetsOnly	Solo cascos
+$config.flashlightHeadgearRequirement.helmetsOnly.help	Cascos y cascos de obra, no sombreros blandos.
+$config.weaponFlashlightMeshRequired	Requerir linterna en el arma
+$config.weaponFlashlightMeshRequired.help	Si la luz va en un arma solo cuando el arma tiene un modelo de linterna. Sin él, la luz en el arma no está permitida.
+$config.weaponFlashlightMeshRequired.notRequired.help	La luz siempre puede ir en el arma.
+$config.weaponFlashlightMeshRequired.required	Requerido
+$config.weaponFlashlightMeshRequired.required.help	Solo un arma con modelo de linterna.
+$config.weaponFlashlightMeshRequired.requiredWithAWeaponMod	Requerido con un mod de armas
+$config.weaponFlashlightMeshRequired.requiredWithAWeaponMod.help	Solo un arma con modelo de linterna, mientras VRCP DOOM Merged o Tactical Weapon Mods esté instalado.
+$config.weaponMod.doom	Mod de linterna de arma compatible detectado: VRCP DOOM Merged.
+$config.weaponMod.tactical	Mod de linterna de arma compatible detectado: Tactical Weapon Mods.
+$config.weaponMod.none	No se ha detectado ningún mod de linterna de arma compatible. «No requerido» y «Requerido con un mod de armas» dejan que la luz vaya en cualquier arma, y «Requerido» la mantiene fuera de toda arma sin modelo de linterna.
+$config.restrictionFallback	Mover la luz cuando su lugar no está permitido
+$config.restrictionFallback.help	Cuando un requisito descarta el lugar de la luz, pasa al siguiente lugar libre: tu cabeza, una mano libre y luego el arma, y vuelve en cuanto su lugar vuelve a estar permitido. Desactivado, la luz se apaga en su lugar.
+$config.npcDetectionEnabled	Los enemigos detectan la luz del jugador
+$config.npcDetectionEnabled.help	Los enemigos a los que llega tu haz, o que ven dónde cae, notan la luz y vienen a buscar su origen. Afínalo en la página Avanzado.
+$config.page.beam	Haz
+$config.page.beam.help	Cómo se ve el haz en cada lugar donde puede estar la luz.
+$config.openBeam	Ajustar los haces en el mundo
+$config.openBeam.help	Abre el ajuste de haces de Immersive Flashlight en tu mano: cambia la luz entre sus lugares y ajusta cada haz mientras lo ves.
+$config.button.tune	Ajustar
+$config.label.intensity	Intensidad
+$config.flashlightOnHeadFade.help	Lo brillante que es el haz en la cabeza.
+$config.label.distance	Alcance
+$config.flashlightOnHeadRadius.help	Hasta dónde ilumina el haz en la cabeza, en unidades del juego.
+$config.label.spread	Apertura
+$config.flashlightOnHeadFov.help	Lo ancho que es el haz en la cabeza, en grados.
+$config.label.color	Color
+$config.flashlightOnHeadColor.help	El color de la luz en la cabeza.
+$config.label.gobo	Gobo
+$config.flashlightOnHeadGoboPath.help	La textura que da forma al haz en la cabeza: sus anillos, su borde y cómo se desvanece.
+$config.label.position	Posición
+$config.flashlightOnHeadTransform.help	Dónde se sitúa la luz en la cabeza, y adónde apunta, respecto a tu cabeza.
+$config.section.headInPowerArmor	Cabeza con servoarmadura
+$config.flashlightOnPAHeadFade.help	Lo brillante que es el haz en el casco de la servoarmadura.
+$config.flashlightOnPAHeadRadius.help	Hasta dónde ilumina el haz en el casco de la servoarmadura, en unidades del juego.
+$config.flashlightOnPAHeadFov.help	Lo ancho que es el haz en el casco de la servoarmadura, en grados.
+$config.flashlightOnPAHeadColor.help	El color de la luz en el casco de la servoarmadura.
+$config.flashlightOnPAHeadGoboPath.help	La textura que da forma al haz en el casco de la servoarmadura: sus anillos, su borde y cómo se desvanece.
+$config.flashlightOnPAHeadTransform.help	Dónde se sitúa la luz en el casco de la servoarmadura, y adónde apunta, respecto al casco.
+$config.section.inHand	En la mano
+$config.flashlightInHandFade.help	Lo brillante que es el haz en cualquier mano.
+$config.flashlightInHandRadius.help	Hasta dónde ilumina el haz en cualquier mano, en unidades del juego.
+$config.flashlightInHandFov.help	Lo ancho que es el haz en cualquier mano, en grados.
+$config.flashlightInHandColor.help	El color de la luz en cualquier mano.
+$config.flashlightInHandGoboPath.help	La textura que da forma al haz en cualquier mano: sus anillos, su borde y cómo se desvanece.
+$config.section.onWeapon	En el arma
+$config.flashlightOnWeaponFade.help	Lo brillante que es el haz en el arma.
+$config.flashlightOnWeaponRadius.help	Hasta dónde ilumina el haz en el arma, en unidades del juego.
+$config.flashlightOnWeaponFov.help	Lo ancho que es el haz en el arma, en grados.
+$config.flashlightOnWeaponColor.help	El color de la luz en el arma.
+$config.flashlightOnWeaponGoboPath.help	La textura que da forma al haz en el arma: sus anillos, su borde y cómo se desvanece.
+$config.section.allBeams	Todos los haces
+$config.section.allBeams.help	Lo que comparten todos los haces: dónde empiezan a iluminar, y el rayo visible de una linterna en la mano o en el arma.
+$config.flashlightNearDistance	Distancia cercana
+$config.flashlightNearDistance.help	A qué distancia empieza la luz a iluminar y proyectar sombras. Así tus propias manos, cabeza y equipo no proyectan sombras.
+$config.beamGlowBaseIntensity	Brillo base
+$config.beamGlowBaseIntensity.help	Lo brillante que es el rayo visible que sale de la lente de la linterna a cualquier intensidad. Con Brillo por intensidad también a 0, no hay rayo visible.
+$config.beamGlowIntensity	Brillo por intensidad
+$config.beamGlowIntensity.help	Cuánto más brillante se vuelve el rayo visible con la intensidad del haz.
+$config.beamGlowFovOffset	Brillo más estrecho en
+$config.beamGlowFovOffset.help	Cuántos grados más estrecho es el rayo visible que la apertura del haz, ya que el gobo oscurece el borde del haz.
+$config.page.gestures	Gestos
+$config.page.gestures.help	Adónde llevas la mano para tomar, mover, encender y apagar la luz, y los botones que lo hacen.
+$config.showAllActivationSpheres	Mostrar todas las esferas de activación
+$config.showAllActivationSpheres.help	Muestra la zona de cada gesto a su tamaño real, para ver adónde llevar la mano mientras las ajustas.
+$config.bodyActivationSphere	Agarre del cuerpo
+$config.bodyActivationSphere.help	Lleva una mano a la linterna de tu cinturón para tomar la luz en esa mano, o para devolverla.
+$config.bodyActivationSphere.primaryBinding	Tomar con la mano secundaria
+$config.bodyActivationSphere.secondaryBinding	Tomar con la mano principal
+$config.headActivationSphere.help	Acerca la mano secundaria a la cabeza para poner allí la luz, o para apagarla. Su zona está justo delante de tus ojos, así que no muestra iconos ni esfera.
+$config.headActivationSphere.primaryBinding	Poner en la cabeza, o apagar
+$config.headActivationSphere.secondaryBinding	Pasar a la mano secundaria
+$config.primaryHandActivationSphere	Mano principal o linterna del arma
+$config.primaryHandActivationSphere.help	Acerca la mano secundaria a la mano principal, o a la linterna de un arma, para mover la luz entre ellas.
+$config.primaryHandActivationSphere.primaryBinding	Mover entre manos, o al arma
+$config.primaryHandActivationSphere.secondaryBinding	Pasar del arma a la mano secundaria
+$config.section.twoHandedWeaponToggle	Interruptor con arma a dos manos
+$config.toggleWeaponFlashlightTwoHandedBinding	Encender/apagar la luz del arma
+$config.toggleWeaponFlashlightTwoHandedBinding.help	Enciende o apaga la luz cuando está en el arma y sostienes el arma con las dos manos.
+$config.page.advanced	Avanzado
+$config.page.advanced.help	Cómo se sostiene y coloca la linterna, y cómo notan los enemigos su haz.
+$config.label.grip	Agarre
+$config.flashlightGripMode.help	Cómo sostiene la mano la linterna: hacia delante como una antorcha, o invertida como un piolet.
+$config.flashlightGripMode.auto	Auto
+$config.flashlightGripMode.auto.help	Según cómo esté girado el mando.
+$config.flashlightGripMode.forwardOnly	Solo hacia delante
+$config.flashlightGripMode.overhandOnly	Solo invertido
+$config.flashlightGripOverhandTiltDegrees	Invertido desde
+$config.flashlightGripOverhandTiltDegrees.help	Cuánto se gira el mando desde la vertical, en grados, para que el agarre pase a invertido.
+$config.flashlightGripHysteresisDegrees	Vuelta hacia delante
+$config.flashlightGripHysteresisDegrees.help	Cuántos grados menos debe girarse para que el agarre vuelva hacia delante. Más es más estable, menos es más rápido.
+$config.flipReversedWandMovement	Corregir movimiento invertido
+$config.flipReversedWandMovement.help	Con el movimiento según la dirección del mando, sostener la luz en la mano secundaria con el mando apuntando hacia atrás invierte tu movimiento. Esto lo gira para que avances hacia donde apunta el haz. Solo con el movimiento según la dirección del mando activado en los ajustes del juego.
+$config.section.flashlightModel	Modelo de linterna
+$config.showFlashlightMesh	Mostrar el modelo
+$config.showFlashlightMesh.help	Muestra una linterna en tu mano mientras sostienes la luz.
+$config.flashlightMeshTransform	Hacia delante
+$config.flashlightMeshTransform.help	Dónde se sitúa la linterna en la mano, sostenida hacia delante. Ajustado para la mano derecha, y reflejado en la izquierda.
+$config.flashlightMeshTransformOverhand	Invertido
+$config.flashlightMeshTransformOverhand.help	Dónde se sitúa la linterna en la mano, con agarre invertido. Ajustado para la mano derecha, y reflejado en la izquierda.
+$config.flashlightMeshTransformPA	Hacia delante con servoarmadura
+$config.flashlightMeshTransformPA.help	Dónde se sitúa la linterna en la mano, sostenida hacia delante con servoarmadura. Ajustado para la mano derecha, y reflejado en la izquierda.
+$config.flashlightMeshTransformOverhandPA	Invertido con servoarmadura
+$config.flashlightMeshTransformOverhandPA.help	Dónde se sitúa la linterna en la mano, con agarre invertido con servoarmadura. Ajustado para la mano derecha, y reflejado en la izquierda.
+$config.section.lightInTheHand	Luz en la mano
+$config.section.lightInTheHand.help	Se usa mientras el modelo de linterna no se muestra: con el modelo, la luz sale de su lente.
+$config.flashlightInOffhandTransform	Mano secundaria hacia delante
+$config.flashlightInOffhandTransform.help	Dónde se sitúa la luz en la mano secundaria, sostenida hacia delante, desde el mando.
+$config.flashlightInPrimaryHandTransform	Mano principal hacia delante
+$config.flashlightInPrimaryHandTransform.help	Dónde se sitúa la luz en la mano principal, sostenida hacia delante, desde el mando.
+$config.flashlightInOffhandTransformOverhand	Mano secundaria invertida
+$config.flashlightInOffhandTransformOverhand.help	Dónde se sitúa la luz en la mano secundaria, con agarre invertido, desde el mando.
+$config.flashlightInPrimaryHandTransformOverhand	Mano principal invertida
+$config.flashlightInPrimaryHandTransformOverhand.help	Dónde se sitúa la luz en la mano principal, con agarre invertido, desde el mando.
+$config.section.bodyStow	Guardada en el cuerpo
+$config.flashlightBodyTransform	En el cinturón
+$config.flashlightBodyTransform.help	Dónde se sitúa la linterna en tu cinturón. Ajustado para diestros, y reflejado para zurdos.
+$config.flashlightBodyTransformPA	En el cinturón con servoarmadura
+$config.flashlightBodyTransformPA.help	Dónde se sitúa la linterna en el cinturón de la servoarmadura. Ajustado para diestros, y reflejado para zurdos.
+$config.section.weaponMount	Montaje en el arma
+$config.section.weaponMount.help	Dónde empieza el haz en el modelo de linterna del arma si lo tiene, y adónde apunta. Solo mientras se requiera una linterna en el arma.
+$config.weaponFlashlightMountBeamToMesh	Haz desde la linterna del arma
+$config.weaponFlashlightMountBeamToMesh.help	Hace que el haz del arma empiece en su modelo de linterna, no en el cañón. Requiere que el arma tenga un modelo de linterna de uno de los mods compatibles.
+$config.weaponFlashlightAnchorPrimaryHandSphereToMesh	Gesto en la linterna del arma
+$config.weaponFlashlightAnchorPrimaryHandSphereToMesh.help	Pone la zona de gesto de la mano principal en el modelo de linterna del arma, para alcanzar la lámpara del arma con la mano secundaria. Requiere que el arma tenga un modelo de linterna de uno de los mods compatibles.
+$config.weaponFlashlightMountTransform	Haz en la linterna
+$config.weaponFlashlightMountTransform.help	Dónde empieza el haz en el modelo de linterna del arma, y adónde apunta.
+$config.section.enemyLightDetection	Detección de la luz por enemigos
+$config.section.enemyLightDetection.help	Cómo notan los enemigos tu haz, y cómo reaccionan a él.
+$config.npcDetectionOnlyWhenSneaking	Solo en sigilo
+$config.npcDetectionOnlyWhenSneaking.help	Los enemigos solo notan el haz mientras vas en sigilo.
+$config.npcDetectionOnlyHostileNpcs	Solo hostiles
+$config.npcDetectionOnlyHostileNpcs.help	Solo quienes te son hostiles notan el haz, para que los colonos en medio no oculten al enemigo detrás de ellos. Los compañeros nunca lo hacen.
+$config.npcDetectionIntervalMs	Comprobar cada
+$config.npcDetectionIntervalMs.help	Con qué frecuencia se comprueba el haz contra quienes están cerca de ti, en milisegundos.
+$config.npcDetectionMaxRange	Alcance de alerta
+$config.npcDetectionMaxRange.help	Hasta dónde puede el haz alertar a alguien, en unidades del juego, sin importar hasta dónde ilumine.
+$config.npcDetectionFovMult	Parte iluminada del haz
+$config.npcDetectionFovMult.help	Cuánto del haz cuenta como iluminado: 1 llega a su borde tenue, menos solo a su núcleo brillante.
+$config.npcDetectionDirectEnabled	En el haz
+$config.npcDetectionDirectEnabled.help	Quien está dentro de tu haz lo nota.
+$config.npcDetectionDirectSoundLevel	En el haz: cuán alarmante
+$config.npcDetectionDirectSoundLevel.help	Lo alarmante que es tu haz sobre alguien, tan fuerte como un sonido de ese nivel. 0 es nada.
+$config.npcDetectionLitSpotEnabled	Donde cae
+$config.npcDetectionLitSpotEnabled.help	Quien está cerca de la mancha que tu haz ilumina en una pared o el suelo la nota.
+$config.npcDetectionLitSpotSoundLevel	Donde cae: cuán alarmante
+$config.npcDetectionLitSpotSoundLevel.help	Lo alarmante que es la mancha iluminada, tan fuerte como un sonido de ese nivel. 0 es nada.
+$config.npcDetectionSpottedEventLevel	Detección inmediata desde
+$config.npcDetectionSpottedEventLevel.help	Lo fuerte que debe ser un impacto sobre un hostil que te mira, en la escala de En el haz: cuán alarmante, para que te detecte al instante y vaya directo a por ti.
+$config.npcDetectionLightLevelEnabled	La luz te delata
+$config.npcDetectionLightLevelEnabled.help	Tu haz sobre alguien te hace visible para todos, no solo audible.
+$config.npcDetectionLightLevelBaseline	Iluminado al estar encendida
+$config.npcDetectionLightLevelBaseline.help	Lo iluminado que pareces solo por tener la luz encendida. Mantenlo por debajo de Iluminado por un impacto débil.
+$config.npcDetectionLightLevelMin	Iluminado por un impacto débil
+$config.npcDetectionLightLevelMin.help	Lo iluminado que te hace parecer un impacto débil o lejano: 20 a 40 es una habitación oscura, 150 una farola, 400 una habitación luminosa.
+$config.npcDetectionLightLevelMax	Iluminado por un impacto cercano
+$config.npcDetectionLightLevelMax.help	Lo iluminado que te hace parecer un impacto a quemarropa.
+$config.npcDetectionLightLevelCurve	Curva de aclarado
+$config.npcDetectionLightLevelCurve.help	Lo rápido que te iluminas a medida que el haz se acerca: 1 es uniforme, más sigue oscuro hasta que está cerca.
+$config.npcDetectionLightLevelDecayMs	Desvanecimiento
+$config.npcDetectionLightLevelDecayMs.help	Cuánto tiempo sigues iluminado después de que el haz se va, en milisegundos, para que un barrido no parpadee.
+
+; The framework's own texts
+$f4cf.switcher.off	No
+$f4cf.switcher.on	Sí
+$f4cf.keyboard.space	Espacio
+$f4cf.keyboard.clear	Borrar
+$f4cf.keyboard.done	Hecho
+$f4cf.wrist.restore	RESTAURAR
+$f4cf.wrist.exit	SALIR

@@ -1,6 +1,6 @@
 ## v1.4.3
 
-- Translations: The mod's page in Mods Config, the beam tuning panel and the HUD messages can be translated, with one file, `Interface\Translations\ImmersiveFlashlightVR_<language>.txt`. They show in the language of Mods Config's menu. The mod ships the English file to start from: see [Translating](translating.md).
+- Translations: The mod's page in Mods Config, the beam tuning panel and the HUD messages can be translated, with one file, `Interface\Translations\ImmersiveFlashlightVR_<language>.txt`. They show in the language of Mods Config's menu. The mod ships German, French, Spanish, Italian, Polish, Brazilian Portuguese, Russian, Japanese, Korean and Simplified and Traditional Chinese, translated by machine, and the English file to start a new one from: see [Translating](translating.md).
 
 ## v1.4.2
 

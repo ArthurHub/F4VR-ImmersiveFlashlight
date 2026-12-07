@@ -1,0 +1,314 @@
+; Immersive Flashlight VR's Traditional Chinese texts (繁體中文), translated by machine from its English: a better wording is
+; welcome, on GitHub (https://github.com/ArthurHub/F4VR-ImmersiveFlashlight/issues) or Nexus.
+; Each line is a $ token, a tab and the text. Keep each {} and tag, and \n, a line break; {1} {0} puts the values in
+; another order.
+
+; The beam tuning screen's title and its footer
+$beam.title	IMMERSIVE FLASHLIGHT：設定
+$beam.footer.perLocation	每個位置的數值分別調整
+$beam.footer.reset	重設會恢復模組的預設值
+$beam.footer.save	在設定選單中儲存或捨棄變更
+
+; The location buttons: the line over each, and the location under it
+$beam.location	手電筒
+$beam.location.onHead	頭部
+$beam.location.onPAHead	動力裝甲頭盔
+$beam.location.inHand	手中
+$beam.location.onWeapon	武器上
+
+; The beam tuning toggle, and the values the thumbsticks tune while it is on
+$beam.tuning	光束
+$beam.tuning.bottom	調整
+$beam.value.intensity	亮度
+$beam.value.distance	距離
+$beam.value.spread	寬度
+
+; The preset buttons: the line over both, the gobo's place in the list (the gobo, of the count), and the color's name
+$beam.switch	切換
+$beam.gobo	圖案片
+$beam.gobo.index	圖案片 {}/{}
+$beam.color.custom	自訂
+$beam.color.fullWhite	純白
+$beam.color.coolWhite	冷白
+$beam.color.mostlyWhite	近白
+$beam.color.warmWhite	暖白
+$beam.color.warmDim	暖色柔光
+$beam.color.amber	琥珀色
+$beam.color.red	紅色
+$beam.color.green	綠色
+$beam.color.blue	藍色
+$beam.color.purple	紫色
+
+; The buttons under the presets
+$beam.reset	重設
+$beam.exit	離開
+
+; The HUD messages of the beam tuning: the location whose values a reset set back, named by a notify.location.* text
+$notify.reset	手電筒光束數值（{}）已恢復預設
+$notify.location.onHead	頭部
+$notify.location.onPAHead	動力裝甲頭盔
+$notify.location.inHand	手中
+$notify.location.onWeapon	武器上
+$notify.editsNotKept	光束變更無法保留：\n請從 Mods Config 開啟光束調整
+$notify.noWeapon	手中沒有武器，\n武器光束將從主手發出
+
+; The HUD messages of a light turned off with no place for it: by both rules, or by the one of the place asked for
+$notify.lightOff.both	手電筒已關閉：你的頭部裝備無法安裝它，手中的武器也沒有手電筒。
+$notify.lightOff.headgear	手電筒已關閉：你的頭部裝備無法安裝它。
+$notify.lightOff.weapon	手電筒已關閉：這把武器沒有手電筒。
+
+; The HUD warning of a mod that conflicts with the flashlight's shadows
+$notify.fpsStabilizer	警告：偵測到 VR FPS Stabilizer。\n它與手電筒的陰影衝突。\n請停用該模組，或在 Immersive Flashlight VR 的設定中關閉陰影。
+
+; The answer in Mods Config's help line to Open beam tuning with no game loaded
+$config.openBeam.noGame	載入遊戲後才能開啟光束調整。
+
+; The mod's page in Mods Config: the config spec's texts (data/mod/ModsConfigFO4/Config/ImmersiveFlashlightVR/spec.json).
+; A label.* text is a short label more than one row shows, and an html text keeps its <font> tags.
+$config.help	你頭上、手中或武器上的 Pip-Boy 燈光：它的光束，以及移動它的手勢。
+$config.beams.coolWhite	冷白
+$config.beams.mostlyWhite	近白
+$config.beams.warmWhite	暖白
+$config.beams.warmDim	暖色柔光
+$config.beams.amber	琥珀色
+$config.beams.red	紅色
+$config.beams.green	綠色
+$config.beams.blue	藍色
+$config.beams.purple	紫色
+$config.beams.uv	紫外線
+$config.version	<font color='#AAAAAA' size=13>版本：{clientState:modVersion}</font>
+$config.section.about	關於
+$config.about	為 VR 打造的 Pip-Boy 手電筒替代品，用起來就像真的一樣：從腰帶上取下，拿在任一隻手中，舉到頭上，或安裝在武器上。放回腰帶即可關閉。每個位置都有自己的光束，變更即時生效。
+$config.section.help	說明
+$config.wiki	Immersive Flashlight 維基
+$config.wiki.help	在瀏覽器中開啟 Immersive Flashlight 維基。摘下頭戴裝置即可在螢幕上閱讀。
+$config.button.open	開啟
+$config.guide.positions	<font color='#10FA78'>手電筒位置：</font>手電筒可以在任一隻手中、武器上或頭上（穿不穿動力裝甲都可以）。穿著與不穿動力裝甲時的位置分別記憶。
+$config.guide.interact	<font color='#10FA78'>如何互動：</font>將手靠近手電筒的互動點。進入範圍時會感到短促的震動。輕按扳機即可互動。
+$config.guide.belt	<font color='#10FA78'>腰帶上的手電筒：</font>伸手到腰帶上的手電筒，輕按扳機將它拿到手中。放回腰帶即可關閉。
+$config.guide.head	<font color='#10FA78'>頭燈：</font>將副手靠近頭部並輕按扳機，即可直接開啟頭上的燈光，不必先拿到手中。
+$config.guide.transfer	<font color='#10FA78'>轉移燈光：</font>將副手靠近主手並輕按扳機，即可在兩手之間或向武器轉移燈光。它去往何處取決於目前位置以及你是否拿著武器。
+$config.guide.autoSwitch	<font color='#10FA78'>自動切換：</font>主手中的燈光會在你拔出槍械時移到槍上，持近戰武器時熄滅。副手中的燈光會在你雙手握槍時移到槍上。
+$config.guide.beam	<font color='#10FA78'>光束設定：</font>手電筒的每個位置都有自己的光束設定。可在「光束」頁面中分別調整。
+$config.guide.requirements	<font color='#10FA78'>條件：</font>預設情況下，頭上的燈光需要頭盔或安全帽。某些武器模組需要可見的手電筒配件才能把燈光裝到槍上。兩項限制都可在「一般」頁面中變更。
+$config.guide.enemies	<font color='#10FA78'>敵人警覺：</font>當你的光束照到敵對 NPC 或照亮他們附近的區域時，他們可能會前來查看。可在「進階」頁面中設定此行為。
+$config.section.developer	開發者
+$config.logLevel	日誌等級
+$config.logLevel.help	模組寫入日誌的多寡。
+$config.logLevel.info	資訊
+$config.logLevel.info.help	基本日誌。
+$config.logLevel.debug	除錯
+$config.logLevel.debug.help	更多日誌，用於找出問題。
+$config.logLevel.trace	追蹤
+$config.logLevel.trace.help	每格畫面大量日誌。會拖慢遊戲。
+$config.debugDrawEnabled	除錯繪製
+$config.debugDrawEnabled.help	在世界中繪製模組的除錯疊加層：你周圍的 NPC 看到了多少光束。
+$config.vruiDevLayout	VR UI 開發配置
+$config.vruiDevLayout.help	在遊戲執行時，透過開發配置檔調整世界中 UI 的擺放。
+$config.devLayoutFile	開發配置檔
+$config.devLayoutFile.help	在桌面上開啟開發配置檔。摘下頭戴裝置即可編輯；儲存的變更會立即在遊戲中顯示。
+$config.page.general	一般
+$config.page.general.help	燈光在哪裡、它的陰影，以及手電筒需要什麼。
+$config.section.currentLocation	目前位置
+$config.flashlightLocation	身上的位置
+$config.flashlightLocation.help	不穿動力裝甲時燈光的位置。用手移動燈光也會變更它。
+$config.label.head	頭部
+$config.label.offhand	副手
+$config.label.primaryHand	主手
+$config.flashlightLocationInPA	動力裝甲中的位置
+$config.flashlightLocationInPA.help	穿著動力裝甲時燈光的位置，與不穿時分開儲存。在頭部時，它就是頭盔的燈。
+$config.label.light	燈光
+$config.shadows	陰影
+$config.shadows.help	光束是否投射陰影。陰影會消耗一些效能。
+$config.shadows.on	開
+$config.shadows.on.help	光束投射陰影。
+$config.shadows.off	關
+$config.shadows.off.help	無陰影，效能更好。
+$config.warning.shadowQuality	<font color='#FFBF33'>警告：遊戲的陰影品質低於「高」</font>，可能導致光束的陰影異常。請在遊戲的「設定 > 效能」中設為「高」，或關閉手電筒陰影。
+$config.warnAboutFPSStabilizerMod	警告 VR FPS Stabilizer
+$config.warnAboutFPSStabilizerMod.help	安裝了 VR FPS Stabilizer 時顯示警告，因為它會在遊玩時降低陰影品質，導致光束的陰影異常。
+$config.warning.fpsStabilizer	<font color='#FFBF33'>警告：已安裝 VR FPS Stabilizer</font> - 它會在遊玩時降低陰影品質，可能導致光束的陰影異常。請關閉手電筒陰影，或移除它。
+$config.keepFlashlightOnInPipboy	開啟 Pip-Boy 時保持燈光
+$config.keepFlashlightOnInPipboy.help	開啟 Pip-Boy 時保持燈光開啟。關閉時，開啟 Pip-Boy 期間燈光會熄滅，與原版遊戲相同。
+$config.disableVanillaFlashlightToggle	停用遊戲的手電筒開關
+$config.disableVanillaFlashlightToggle.help	關閉遊戲內建的手電筒開關（長按副手扳機），只用本模組的手勢開關燈光。
+$config.section.features	功能
+$config.showFlashlightOnBody	從身上拿取手電筒
+$config.showFlashlightOnBody.help	手電筒不在手中時掛在你的腰帶上：伸手拿取燈光，或放回去關閉。關閉時，沒有模型也無法拿取。
+$config.flashlightHeadgearRequirement	頭燈需要頭部裝備
+$config.flashlightHeadgearRequirement.help	不穿動力裝甲時，頭上需要什麼才能裝燈。沒有的話，不允許把燈光裝在頭上。
+$config.label.notRequired	不需要
+$config.flashlightHeadgearRequirement.notRequired.help	燈光總能裝在頭上。
+$config.flashlightHeadgearRequirement.anyHeadgear	任何頭部裝備
+$config.flashlightHeadgearRequirement.anyHeadgear.help	頭部欄位中的任何物品。
+$config.flashlightHeadgearRequirement.helmetsOnly	僅頭盔
+$config.flashlightHeadgearRequirement.helmetsOnly.help	頭盔和安全帽，不含軟帽。
+$config.weaponFlashlightMeshRequired	武器上需要手電筒
+$config.weaponFlashlightMeshRequired.help	是否只有武器帶有手電筒模型時才能裝上燈光。沒有的話，不允許把燈光裝在武器上。
+$config.weaponFlashlightMeshRequired.notRequired.help	燈光總能裝在武器上。
+$config.weaponFlashlightMeshRequired.required	需要
+$config.weaponFlashlightMeshRequired.required.help	僅限帶手電筒模型的武器。
+$config.weaponFlashlightMeshRequired.requiredWithAWeaponMod	有武器模組時需要
+$config.weaponFlashlightMeshRequired.requiredWithAWeaponMod.help	安裝了 VRCP DOOM Merged 或 Tactical Weapon Mods 時，僅限帶手電筒模型的武器。
+$config.weaponMod.doom	偵測到支援的武器手電筒模組：VRCP DOOM Merged。
+$config.weaponMod.tactical	偵測到支援的武器手電筒模組：Tactical Weapon Mods。
+$config.weaponMod.none	未偵測到支援的武器手電筒模組。「不需要」和「有武器模組時需要」允許燈光裝在任何武器上，「需要」則讓燈光遠離所有沒有手電筒模型的武器。
+$config.restrictionFallback	位置不被允許時移動燈光
+$config.restrictionFallback.help	當某項條件排除了燈光的位置時，它會移到下一個空位：你的頭、空著的手，然後是武器，並在原位置再次允許時回來。關閉時，燈光改為熄滅。
+$config.npcDetectionEnabled	敵人會察覺玩家的燈光
+$config.npcDetectionEnabled.help	被光束照到或看到光束落點的敵人會察覺燈光，並前來尋找光源。可在「進階」頁面中細調。
+$config.page.beam	光束
+$config.page.beam.help	燈光所在的每個位置上光束的樣子。
+$config.openBeam	在世界中調整光束
+$config.openBeam.help	在你的手上開啟 Immersive Flashlight 的光束調整：在各位置之間切換燈光，邊看邊調整每道光束。
+$config.button.tune	調整
+$config.label.intensity	亮度
+$config.flashlightOnHeadFade.help	頭上光束的亮度。
+$config.label.distance	距離
+$config.flashlightOnHeadRadius.help	頭上光束照亮的距離，以遊戲單位計。
+$config.label.spread	寬度
+$config.flashlightOnHeadFov.help	頭上光束的寬度，以度計。
+$config.label.color	顏色
+$config.flashlightOnHeadColor.help	頭上燈光的顏色。
+$config.label.gobo	圖案片
+$config.flashlightOnHeadGoboPath.help	塑造頭上光束形狀的材質：它的光環、邊緣和衰減方式。
+$config.label.position	位置
+$config.flashlightOnHeadTransform.help	燈光在頭上的位置和朝向，相對於你的頭。
+$config.section.headInPowerArmor	動力裝甲中的頭部
+$config.flashlightOnPAHeadFade.help	動力裝甲頭盔上光束的亮度。
+$config.flashlightOnPAHeadRadius.help	動力裝甲頭盔上光束照亮的距離，以遊戲單位計。
+$config.flashlightOnPAHeadFov.help	動力裝甲頭盔上光束的寬度，以度計。
+$config.flashlightOnPAHeadColor.help	動力裝甲頭盔上燈光的顏色。
+$config.flashlightOnPAHeadGoboPath.help	塑造動力裝甲頭盔上光束形狀的材質：它的光環、邊緣和衰減方式。
+$config.flashlightOnPAHeadTransform.help	燈光在動力裝甲頭盔上的位置和朝向，相對於頭盔。
+$config.section.inHand	手中
+$config.flashlightInHandFade.help	任一隻手中光束的亮度。
+$config.flashlightInHandRadius.help	任一隻手中光束照亮的距離，以遊戲單位計。
+$config.flashlightInHandFov.help	任一隻手中光束的寬度，以度計。
+$config.flashlightInHandColor.help	任一隻手中燈光的顏色。
+$config.flashlightInHandGoboPath.help	塑造任一隻手中光束形狀的材質：它的光環、邊緣和衰減方式。
+$config.section.onWeapon	武器上
+$config.flashlightOnWeaponFade.help	武器上光束的亮度。
+$config.flashlightOnWeaponRadius.help	武器上光束照亮的距離，以遊戲單位計。
+$config.flashlightOnWeaponFov.help	武器上光束的寬度，以度計。
+$config.flashlightOnWeaponColor.help	武器上燈光的顏色。
+$config.flashlightOnWeaponGoboPath.help	塑造武器上光束形狀的材質：它的光環、邊緣和衰減方式。
+$config.section.allBeams	所有光束
+$config.section.allBeams.help	所有光束共用的設定：開始照亮的位置，以及手中或武器上手電筒的可見光線。
+$config.flashlightNearDistance	近距離
+$config.flashlightNearDistance.help	燈光從多近開始照亮物體並投射陰影。這樣你自己的手、頭和裝備不會投射陰影。
+$config.beamGlowBaseIntensity	基礎光暈
+$config.beamGlowBaseIntensity.help	手電筒鏡頭射出的可見光線在任何亮度下的亮度。若「隨亮度光暈」也為 0，就沒有可見光線。
+$config.beamGlowIntensity	隨亮度光暈
+$config.beamGlowIntensity.help	可見光線隨光束亮度增加而變亮多少。
+$config.beamGlowFovOffset	光暈收窄
+$config.beamGlowFovOffset.help	由於圖案片會讓光束邊緣變暗，可見光線比光束寬度窄多少度。
+$config.page.gestures	手勢
+$config.page.gestures.help	拿取、移動、開啟和關閉燈光時伸手的位置，以及執行這些操作的按鍵。
+$config.showAllActivationSpheres	顯示所有啟動球
+$config.showAllActivationSpheres.help	以實際大小顯示每個手勢的區域，方便你在調整時看清該往哪裡伸手。
+$config.bodyActivationSphere	從身上拿取
+$config.bodyActivationSphere.help	伸手到腰帶上的手電筒，把燈光拿到那隻手中，或放回去。
+$config.bodyActivationSphere.primaryBinding	用副手拿取
+$config.bodyActivationSphere.secondaryBinding	用主手拿取
+$config.headActivationSphere.help	將副手移到頭部，把燈光裝到頭上，或將它關閉。它的區域就在你眼前，因此不顯示圖示和球體。
+$config.headActivationSphere.primaryBinding	裝到頭上，或關閉
+$config.headActivationSphere.secondaryBinding	拿到副手
+$config.primaryHandActivationSphere	主手或武器手電筒
+$config.primaryHandActivationSphere.help	將副手移到主手或武器的手電筒處，在兩者之間移動燈光。
+$config.primaryHandActivationSphere.primaryBinding	在兩手之間或向武器移動
+$config.primaryHandActivationSphere.secondaryBinding	從武器拿到副手
+$config.section.twoHandedWeaponToggle	雙手武器開關
+$config.toggleWeaponFlashlightTwoHandedBinding	開關武器燈光
+$config.toggleWeaponFlashlightTwoHandedBinding.help	燈光在武器上且你雙手持握武器時，開啟或關閉燈光。
+$config.page.advanced	進階
+$config.page.advanced.help	手電筒的握持和擺放方式，以及敵人如何察覺它的光束。
+$config.label.grip	握法
+$config.flashlightGripMode.help	手如何握手電筒：像火把一樣朝前，或像冰錐一樣反握。
+$config.flashlightGripMode.auto	自動
+$config.flashlightGripMode.auto.help	依據控制器的轉動方式。
+$config.flashlightGripMode.forwardOnly	僅朝前
+$config.flashlightGripMode.overhandOnly	僅反握
+$config.flashlightGripOverhandTiltDegrees	反握起始角度
+$config.flashlightGripOverhandTiltDegrees.help	控制器從垂直方向轉動多少度時，握法變為反握。
+$config.flashlightGripHysteresisDegrees	回到朝前的差值
+$config.flashlightGripHysteresisDegrees.help	要轉回少多少度，握法才會重新變為朝前。越大越穩定，越小越靈敏。
+$config.flipReversedWandMovement	修正反向移動
+$config.flipReversedWandMovement.help	使用依控制器方向移動時，副手握著燈光且控制器朝後會讓你的移動方向反轉。此項會把它翻轉回來，讓你朝光束所指的方向移動。僅在遊戲設定中開啟了依控制器方向移動時有效。
+$config.section.flashlightModel	手電筒模型
+$config.showFlashlightMesh	顯示模型
+$config.showFlashlightMesh.help	握著燈光時，在你手中顯示一支手電筒。
+$config.flashlightMeshTransform	朝前
+$config.flashlightMeshTransform.help	朝前握持時手電筒在手中的位置。依右手設定，左手時鏡像。
+$config.flashlightMeshTransformOverhand	反握
+$config.flashlightMeshTransformOverhand.help	反握時手電筒在手中的位置。依右手設定，左手時鏡像。
+$config.flashlightMeshTransformPA	動力裝甲中朝前
+$config.flashlightMeshTransformPA.help	穿動力裝甲朝前握持時手電筒在手中的位置。依右手設定，左手時鏡像。
+$config.flashlightMeshTransformOverhandPA	動力裝甲中反握
+$config.flashlightMeshTransformOverhandPA.help	穿動力裝甲反握時手電筒在手中的位置。依右手設定，左手時鏡像。
+$config.section.lightInTheHand	手中的燈光
+$config.section.lightInTheHand.help	不顯示手電筒模型時使用：顯示模型時，燈光從模型的鏡頭射出。
+$config.flashlightInOffhandTransform	副手朝前
+$config.flashlightInOffhandTransform.help	朝前握持時燈光在副手中的位置，相對於控制器。
+$config.flashlightInPrimaryHandTransform	主手朝前
+$config.flashlightInPrimaryHandTransform.help	朝前握持時燈光在主手中的位置，相對於控制器。
+$config.flashlightInOffhandTransformOverhand	副手反握
+$config.flashlightInOffhandTransformOverhand.help	反握時燈光在副手中的位置，相對於控制器。
+$config.flashlightInPrimaryHandTransformOverhand	主手反握
+$config.flashlightInPrimaryHandTransformOverhand.help	反握時燈光在主手中的位置，相對於控制器。
+$config.section.bodyStow	身上收納
+$config.flashlightBodyTransform	腰帶上
+$config.flashlightBodyTransform.help	手電筒在你腰帶上的位置。依右撇子設定，左撇子時鏡像。
+$config.flashlightBodyTransformPA	動力裝甲的腰帶上
+$config.flashlightBodyTransformPA.help	手電筒在動力裝甲腰帶上的位置。依右撇子設定，左撇子時鏡像。
+$config.section.weaponMount	武器安裝
+$config.section.weaponMount.help	若武器有手電筒模型，光束在其上的起點及朝向。僅在武器上需要手電筒時有效。
+$config.weaponFlashlightMountBeamToMesh	光束從武器手電筒發出
+$config.weaponFlashlightMountBeamToMesh.help	讓武器的光束從其手電筒模型發出，而不是槍管。需要武器帶有來自支援模組之一的手電筒模型。
+$config.weaponFlashlightAnchorPrimaryHandSphereToMesh	在武器手電筒處做手勢
+$config.weaponFlashlightAnchorPrimaryHandSphereToMesh.help	把主手的手勢區域放到武器的手電筒模型上，讓你用副手就能碰到槍上的燈。需要武器帶有來自支援模組之一的手電筒模型。
+$config.weaponFlashlightMountTransform	手電筒上的光束
+$config.weaponFlashlightMountTransform.help	光束在武器手電筒模型上的起點及朝向。
+$config.section.enemyLightDetection	敵人對燈光的察覺
+$config.section.enemyLightDetection.help	敵人如何察覺你的光束，以及如何反應。
+$config.npcDetectionOnlyWhenSneaking	僅潛行時
+$config.npcDetectionOnlyWhenSneaking.help	只有在你潛行時，敵人才會察覺光束。
+$config.npcDetectionOnlyHostileNpcs	僅敵對者
+$config.npcDetectionOnlyHostileNpcs.help	只有對你懷有敵意的人會察覺光束，這樣擋路的定居者不會遮住他們身後的敵人。同伴永遠不會察覺。
+$config.npcDetectionIntervalMs	檢查間隔
+$config.npcDetectionIntervalMs.help	針對你附近的人檢查光束的頻率，以毫秒計。
+$config.npcDetectionMaxRange	警覺範圍
+$config.npcDetectionMaxRange.help	無論光束照多遠，它能驚動他人的最遠距離，以遊戲單位計。
+$config.npcDetectionFovMult	光束的照亮部分
+$config.npcDetectionFovMult.help	光束中有多少算作照亮：1 表示到其昏暗邊緣，越小越只限於明亮的中心。
+$config.npcDetectionDirectEnabled	處於光束中
+$config.npcDetectionDirectEnabled.help	站在你光束中的人會察覺它。
+$config.npcDetectionDirectSoundLevel	處於光束中：警覺程度
+$config.npcDetectionDirectSoundLevel.help	你的光束照在某人身上有多驚人，相當於該等級聲音的響度。0 表示無。
+$config.npcDetectionLitSpotEnabled	光束落點
+$config.npcDetectionLitSpotEnabled.help	靠近你光束在牆上或地上照出的光斑的人會察覺它。
+$config.npcDetectionLitSpotSoundLevel	光束落點：警覺程度
+$config.npcDetectionLitSpotSoundLevel.help	被照亮的光斑有多驚人，相當於該等級聲音的響度。0 表示無。
+$config.npcDetectionSpottedEventLevel	立即發現門檻
+$config.npcDetectionSpottedEventLevel.help	照到面向你的敵人時需要多強（與「處於光束中：警覺程度」同一標尺），才會讓其立即發現你並直衝向你。
+$config.npcDetectionLightLevelEnabled	燈光暴露你
+$config.npcDetectionLightLevelEnabled.help	你的光束照在某人身上會讓所有人都能看見你，而不只是聽見。
+$config.npcDetectionLightLevelBaseline	開燈時的亮度
+$config.npcDetectionLightLevelBaseline.help	僅僅因為開著燈你看起來有多亮。請保持低於「弱照射時的亮度」。
+$config.npcDetectionLightLevelMin	弱照射時的亮度
+$config.npcDetectionLightLevelMin.help	微弱或遠處的照射讓你看起來有多亮：20 到 40 是昏暗的房間，150 是路燈，400 是明亮的房間。
+$config.npcDetectionLightLevelMax	近距離照射時的亮度
+$config.npcDetectionLightLevelMax.help	近在咫尺的照射讓你看起來有多亮。
+$config.npcDetectionLightLevelCurve	變亮曲線
+$config.npcDetectionLightLevelCurve.help	光束靠近時你變亮的速度：1 為均勻，越大則在光束靠近前一直保持昏暗。
+$config.npcDetectionLightLevelDecayMs	淡出
+$config.npcDetectionLightLevelDecayMs.help	光束離開後你保持被照亮的時長，以毫秒計，這樣掃過時不會閃爍。
+
+; The framework's own texts
+$f4cf.switcher.off	關
+$f4cf.switcher.on	開
+$f4cf.keyboard.space	空格
+$f4cf.keyboard.clear	清除
+$f4cf.keyboard.done	完成
+$f4cf.wrist.restore	恢復
+$f4cf.wrist.exit	離開
