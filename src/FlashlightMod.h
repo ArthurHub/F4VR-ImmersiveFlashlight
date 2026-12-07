@@ -11,8 +11,7 @@ namespace ImFl
     {
     public:
         FlashlightMod()
-            // preloadRendering: the activation-sphere icons and config UI panels draw on the framework's overlay
-            : ModBase(Version::PROJECT, Version::NAME, &g_config, { .trampolineAllocationSize = 64, .setupMainGameLoop = true, .preloadRendering = true })
+            : ModBase(Version::PROJECT, Version::NAME, &g_config, { .trampolineAllocationSize = 64, .setupMainGameLoop = true })
         {}
 
         bool isConfigOpen() const;
