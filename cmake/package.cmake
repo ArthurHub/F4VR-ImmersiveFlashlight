@@ -23,6 +23,11 @@ file(COPY "${ROOT_DIR}/data/mod/" DESTINATION "${PACKAGE_STAGE_DIR}")
 file(COPY "${TARGET_FILE}" DESTINATION "${PACKAGE_STAGE_PLUGINS_DIR}")
 file(COPY "${TARGET_PDB_FILE}" DESTINATION "${PACKAGE_STAGE_PLUGINS_DIR}")
 
+# The English of the mod and of the framework in one file, named as the mod is: the template a translation is made
+# from, as Interface\Translations\<name>_<language>.txt, and where Mods Config FO4 VR looks up the config spec's tokens
+include("${FRAMEWORK_DIR}/cmake/strings.cmake")
+f4cf_write_strings_template("${ROOT_DIR}/data/strings/${PROJECT_NAME}_en.txt" "${PACKAGE_STAGE_DIR}/Interface/Translations/${PROJECT_NAME}_en.txt")
+
 # Drop any archive from an earlier build of the same version+date so a failed pack can't leave the
 # previous .7z sitting there looking like the new one, then fail the build if packing didn't work.
 file(REMOVE "${TARGET_ZIP}")

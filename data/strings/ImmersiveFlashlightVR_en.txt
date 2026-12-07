@@ -1,0 +1,64 @@
+; Immersive Flashlight VR's English texts, embedded in the DLL (src/ModTexts.cpp). A translation is a copy named
+; ImmersiveFlashlightVR_<language>.txt in Data\Interface\Translations, the text after each tab changed (docs/translating.md).
+; Each line is a $ token, a tab and the text; a line that is not one, as this one, is skipped. {} is a value the mod
+; puts in, and \n a line break.
+
+; The beam tuning screen's title and its footer
+$beam.title	IMMERSIVE FLASHLIGHT: CONFIG
+$beam.footer.perLocation	TUNE VALUES SEPARATELY PER LOCATION
+$beam.footer.reset	RESET RESETS TO MOD DEFAULTS
+$beam.footer.save	SAVE OR DISCARD CHANGES IN THE CONFIG MENU
+
+; The location buttons: the line over each, and the location under it
+$beam.location	FLASHLIGHT
+$beam.location.onHead	ON HEAD
+$beam.location.onPAHead	ON PA HEAD
+$beam.location.inHand	IN HAND
+$beam.location.onWeapon	ON WEAPON
+
+; The beam tuning toggle, and the values the thumbsticks tune while it is on
+$beam.tuning	BEAM
+$beam.tuning.bottom	TUNING
+$beam.value.intensity	INTENSITY
+$beam.value.distance	DISTANCE
+$beam.value.spread	SPREAD
+
+; The preset buttons: the line over both, the gobo's place in the list (the gobo, of the count), and the color's name
+$beam.switch	SWITCH
+$beam.gobo	GOBO
+$beam.gobo.index	GOBO {}/{}
+$beam.color.custom	CUSTOM
+$beam.color.fullWhite	FULL WHITE
+$beam.color.coolWhite	COOL WHITE
+$beam.color.mostlyWhite	MOSTLY WHITE
+$beam.color.warmWhite	WARM WHITE
+$beam.color.warmDim	WARM DIM
+$beam.color.amber	AMBER
+$beam.color.red	RED
+$beam.color.green	GREEN
+$beam.color.blue	BLUE
+$beam.color.purple	PURPLE
+
+; The buttons under the presets
+$beam.reset	RESET
+$beam.exit	EXIT
+
+; The HUD messages of the beam tuning: the location whose values a reset set back, named by a notify.location.* text
+$notify.reset	{} flashlight beam values reset to default
+$notify.location.onHead	On Head
+$notify.location.onPAHead	On PA Head
+$notify.location.inHand	In Hand
+$notify.location.onWeapon	On Weapon
+$notify.editsNotKept	Beam changes can't be kept:\nopen the beam tuning from Mods Config
+$notify.noWeapon	No weapon in hand,\nshowing the on-weapon beam from the primary hand
+
+; The HUD messages of a light turned off with no place for it: by both rules, or by the one of the place asked for
+$notify.lightOff.both	Flashlight off: your headgear can't hold it, and the weapon in your hands has no flashlight.
+$notify.lightOff.headgear	Flashlight off: your headgear can't hold it.
+$notify.lightOff.weapon	Flashlight off: this weapon has no flashlight.
+
+; The HUD warning of a mod that conflicts with the flashlight's shadows
+$notify.fpsStabilizer	Warning: VR FPS Stabilizer mod detected.\nIt conflicts with flashlight shadows.\nDisable the mod or turn shadows off in Immersive Flashlight VR config.
+
+; The answer in Mods Config's help line to Open beam tuning with no game loaded
+$config.openBeam.noGame	The beam tuning opens once a game is loaded.

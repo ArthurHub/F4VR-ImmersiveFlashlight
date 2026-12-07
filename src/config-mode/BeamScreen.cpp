@@ -4,6 +4,7 @@
 
 #include "Config.h"
 #include "FlashlightState.h"
+#include "ModTexts.h"
 #include "Utils.h"
 #include "api/FRIKApi.h"
 #include "core/game/PlayerNodes.h"
@@ -63,22 +64,22 @@ namespace
     {
         RE::ColorStruct color;
 
-        // what the color button calls the preset, short enough not to be shrunk on a 2-unit button
-        std::string_view name;
+        // the text key of what the color button calls the preset, short enough not to be shrunk on a 2-unit button
+        std::string_view nameKey;
     };
 
     // the Mods Config spec's "beams" color presets are this list plus a UV: change both together
     constexpr std::array<ColorOption, 10> COLOR_OPTIONS{ {
-        { .color = { 255, 255, 255 }, .name = "FULL WHITE" },
-        { .color = { 220, 232, 255 }, .name = "COOL WHITE" },
-        { .color = { 240, 230, 225 }, .name = "MOSTLY WHITE" },
-        { .color = { 235, 224, 190 }, .name = "WARM WHITE" },
-        { .color = { 255, 200, 150 }, .name = "WARM DIM" },
-        { .color = { 255, 176, 64 }, .name = "AMBER" },
-        { .color = { 255, 210, 210 }, .name = "RED" },
-        { .color = { 210, 255, 210 }, .name = "GREEN" },
-        { .color = { 190, 190, 255 }, .name = "BLUE" },
-        { .color = { 190, 100, 255 }, .name = "PURPLE" },
+        { .color = { 255, 255, 255 }, .nameKey = "beam.color.fullWhite" },
+        { .color = { 220, 232, 255 }, .nameKey = "beam.color.coolWhite" },
+        { .color = { 240, 230, 225 }, .nameKey = "beam.color.mostlyWhite" },
+        { .color = { 235, 224, 190 }, .nameKey = "beam.color.warmWhite" },
+        { .color = { 255, 200, 150 }, .nameKey = "beam.color.warmDim" },
+        { .color = { 255, 176, 64 }, .nameKey = "beam.color.amber" },
+        { .color = { 255, 210, 210 }, .nameKey = "beam.color.red" },
+        { .color = { 210, 255, 210 }, .nameKey = "beam.color.green" },
+        { .color = { 190, 190, 255 }, .nameKey = "beam.color.blue" },
+        { .color = { 190, 100, 255 }, .nameKey = "beam.color.purple" },
     } };
 
     int findCurrentColorIndex()
@@ -95,21 +96,24 @@ namespace
 
     std::vector<std::string> goboTextureFilePaths;
 
-    std::string_view getFlashlightLocationLabel(const ImFl::FlashlightLocation location)
+    /**
+     * The text key of a location's name in a HUD message.
+     */
+    std::string_view getFlashlightLocationNameKey(const ImFl::FlashlightLocation location)
     {
         switch (location) {
         case ImFl::FlashlightLocation::OnHead:
-            return "On Head";
+            return "notify.location.onHead";
         case ImFl::FlashlightLocation::OnPAHead:
-            return "On PA Head";
+            return "notify.location.onPAHead";
         case ImFl::FlashlightLocation::OnWeapon:
-            return "On Weapon";
+            return "notify.location.onWeapon";
         case ImFl::FlashlightLocation::InOffhand:
         case ImFl::FlashlightLocation::InPrimaryHand:
-            return "In Hand";
+            return "notify.location.inHand";
         }
 
-        return "Unknown";
+        return "notify.location.inHand";
     }
 
     void setConfigModeFlashlightLocation(const ImFl::FlashlightLocation location)
@@ -134,7 +138,7 @@ namespace
                 logger::warn("Beam value '{}' is not taken by the config menu, and is not kept", id);
                 if (!refusedEditsNotified) {
                     refusedEditsNotified = true;
-                    game::showNotification("Beam changes can't be kept:\nopen the beam tuning from Mods Config");
+                    ImFl::notify("notify.editsNotKept");
                 }
             }
         }
@@ -378,7 +382,7 @@ namespace ImFl::config
             _shownGoboPath = goboPath;
             _switchGoboBtn->setImage(goboPath);
             const auto goboIndex = findCurrentGoboPathIndex();
-            _switchGoboBtn->setBottomText(goboIndex < 0 ? "GOBO" : std::format("GOBO {}/{}", goboIndex + 1, goboTextureFilePaths.size()));
+            _switchGoboBtn->setBottomText(goboIndex < 0 ? text("beam.gobo") : formatText("beam.gobo.index", goboIndex + 1, goboTextureFilePaths.size()));
         }
 
         const auto color = render::Color::rgba(FlashlightState::flashlightColor->red, FlashlightState::flashlightColor->green, FlashlightState::flashlightColor->blue);
@@ -386,7 +390,7 @@ namespace ImFl::config
             _shownColorTint = color;
             _switchColorBtn->setImageTint(color);
             const auto colorIndex = findCurrentColorIndex();
-            _switchColorBtn->setBottomText(colorIndex < 0 ? "CUSTOM" : std::string(COLOR_OPTIONS[colorIndex].name));
+            _switchColorBtn->setBottomText(text(colorIndex < 0 ? "beam.color.custom" : COLOR_OPTIONS[colorIndex].nameKey));
         }
     }
 
@@ -431,7 +435,7 @@ namespace ImFl::config
      */
     void BeamScreen::resetConfig()
     {
-        game::showNotification(std::format("{} flashlight beam values reset to default", getFlashlightLocationLabel(FlashlightState::flashlightLocation)));
+        notify("notify.reset", text(getFlashlightLocationNameKey(FlashlightState::flashlightLocation)));
         g_config.resetFlashlightValuesToDefault(FlashlightState::flashlightLocation);
         handOverBeamValues({ FlashlightBeamValue::Fade, FlashlightBeamValue::Radius, FlashlightBeamValue::Fov, FlashlightBeamValue::Color, FlashlightBeamValue::GoboPath });
         FlashlightState::refreshLightValues(LightRefreshMode::InPlace);
@@ -460,7 +464,7 @@ namespace ImFl::config
     void BeamScreen::switchingToOnWeaponConfig()
     {
         if (!RE::NiNodeUtils::IsVisible(game::getWeaponNode())) {
-            game::showNotification("No weapon in hand,\nshowing the on-weapon beam from the primary hand");
+            notify("notify.noWeapon");
         }
         setConfigModeFlashlightLocation(FlashlightLocation::OnWeapon);
     }
@@ -494,27 +498,27 @@ namespace ImFl::config
     void BeamScreen::createUI()
     {
         _onHeadFLBtn = std::make_shared<UIToggleButtonPanel>("ImFl_OnHeadToggle");
-        _onHeadFLBtn->setTopText("FLASHLIGHT");
+        _onHeadFLBtn->setTopText(text("beam.location"));
         _onHeadFLBtn->setImage("vrui\\flashlight-on-head.DDS");
-        _onHeadFLBtn->setBottomText("ON HEAD");
+        _onHeadFLBtn->setBottomText(text("beam.location.onHead"));
         _onHeadFLBtn->setOnToggleHandler([this](UIToggleButtonPanel*, bool) { switchingToOnHeadConfig(); });
 
         _onPAHeadFLBtn = std::make_shared<UIToggleButtonPanel>("ImFl_OnPAHeadToggle");
-        _onPAHeadFLBtn->setTopText("FLASHLIGHT");
+        _onPAHeadFLBtn->setTopText(text("beam.location"));
         _onPAHeadFLBtn->setImage("vrui\\flashlight-on-pa-head.DDS");
-        _onPAHeadFLBtn->setBottomText("ON PA HEAD");
+        _onPAHeadFLBtn->setBottomText(text("beam.location.onPAHead"));
         _onPAHeadFLBtn->setOnToggleHandler([this](UIToggleButtonPanel*, bool) { switchingToOnPAHeadConfig(); });
 
         _inHandFLBtn = std::make_shared<UIToggleButtonPanel>("ImFl_InHandToggle");
-        _inHandFLBtn->setTopText("FLASHLIGHT");
+        _inHandFLBtn->setTopText(text("beam.location"));
         _inHandFLBtn->setImage("vrui\\flashlight-in-hand.DDS");
-        _inHandFLBtn->setBottomText("IN HAND");
+        _inHandFLBtn->setBottomText(text("beam.location.inHand"));
         _inHandFLBtn->setOnToggleHandler([this](UIToggleButtonPanel*, bool) { switchingToInHandConfig(); });
 
         _onWeaponFLBtn = std::make_shared<UIToggleButtonPanel>("ImFl_OnWeaponToggle");
-        _onWeaponFLBtn->setTopText("FLASHLIGHT");
+        _onWeaponFLBtn->setTopText(text("beam.location"));
         _onWeaponFLBtn->setImage("vrui\\flashlight-on-weapon.DDS");
-        _onWeaponFLBtn->setBottomText("ON WEAPON");
+        _onWeaponFLBtn->setBottomText(text("beam.location.onWeapon"));
         _onWeaponFLBtn->setOnToggleHandler([](UIToggleButtonPanel*, bool) { switchingToOnWeaponConfig(); });
 
         _row1ToggleContainer = std::make_shared<UIToggleGroupContainer>("Row1", UIContainerLayout::HorizontalCenter, 0.3f);
@@ -525,18 +529,18 @@ namespace ImFl::config
         setFlashlightButtonsToggleStateByLocation();
 
         _beamTuningTglBtn = std::make_shared<UIToggleButtonPanel>("ImFl_BeamTuningToggle");
-        _beamTuningTglBtn->setTopText("BEAM");
+        _beamTuningTglBtn->setTopText(text("beam.tuning"));
         _beamTuningTglBtn->setImage("vrui\\beam-tuning.DDS");
-        _beamTuningTglBtn->setBottomText("TUNING");
+        _beamTuningTglBtn->setBottomText(text("beam.tuning.bottom"));
         _beamTuningTglBtn->setOnToggleHandler([this](UIToggleButtonPanel*, bool) {});
 
         // the image and the bottom line of both preset buttons are the preset itself - see refreshPresetButtons
         _switchGoboBtn = std::make_shared<UIButtonPanel>("ImFl_SwitchGoboButton");
-        _switchGoboBtn->setTopText("SWITCH");
+        _switchGoboBtn->setTopText(text("beam.switch"));
         _switchGoboBtn->setOnPressHandler([this](UIButtonPanel*) { switchBeamGobo(); });
 
         _switchColorBtn = std::make_shared<UIButtonPanel>("ImFl_SwitchColorButton");
-        _switchColorBtn->setTopText("SWITCH");
+        _switchColorBtn->setTopText(text("beam.switch"));
         _switchColorBtn->setImage("vrui\\switch-color.DDS");
         _switchColorBtn->setOnPressHandler([this](UIButtonPanel*) { switchBeamColor(); });
 
@@ -547,15 +551,15 @@ namespace ImFl::config
         _beamValuesPanel->setContent([this](std::vector<TextRow>& rows) {
             // the tuning reads the thumbsticks directly (see handleBeamTuningAdjustments), so the prompts are
             // built from bindings describing exactly those reads; their icons draw the stick's axis
-            rows.push_back(beamValueRow("INTENSITY",
+            rows.push_back(beamValueRow(text("beam.value.intensity"),
                 std::format("{:.1f}", *FlashlightState::flashlightFade),
                 TunedValue::Intensity,
                 tuningStick(input::Hand::Primary, input::Direction::UpDown)));
-            rows.push_back(beamValueRow("DISTANCE",
+            rows.push_back(beamValueRow(text("beam.value.distance"),
                 std::format("{}", *FlashlightState::flashlightRadius),
                 TunedValue::Distance,
                 tuningStick(input::Hand::Primary, input::Direction::RightLeft)));
-            rows.push_back(beamValueRow("SPREAD",
+            rows.push_back(beamValueRow(text("beam.value.spread"),
                 std::format("{:.0f}\xC2\xB0", *FlashlightState::flashlightFov),
                 TunedValue::Spread,
                 tuningStick(input::Hand::Offhand, input::Direction::UpDown)));
@@ -570,12 +574,12 @@ namespace ImFl::config
 
         const auto resetBtn = std::make_shared<UIButtonPanel>("ImFl_ResetButton");
         resetBtn->setImage("f4cf\\vrui\\reset.DDS");
-        resetBtn->setBottomText("RESET");
+        resetBtn->setBottomText(text("beam.reset"));
         resetBtn->setOnPressHandler([this](UIButtonPanel*) { resetConfig(); });
 
         const auto exitBtn = std::make_shared<UIButtonPanel>("ImFl_ExitButton");
         exitBtn->setImage("f4cf\\vrui\\exit.DDS");
-        exitBtn->setBottomText("EXIT");
+        exitBtn->setBottomText(text("beam.exit"));
         exitBtn->setOnPressHandler([this](UIButtonPanel*) { _closeRequested = true; });
 
         const auto row3Container = std::make_shared<UIContainer>("Row3", UIContainerLayout::HorizontalCenter, 0.3f);
@@ -589,9 +593,9 @@ namespace ImFl::config
         footer->setStyle(F4CF_PANEL_STYLE);
         footer->setTextHeight(0.22f);
         footer->setContent([](std::vector<TextRow>& rows) {
-            rows.emplace_back("TUNE VALUES SEPARATELY PER LOCATION");
-            rows.emplace_back("RESET RESETS TO MOD DEFAULTS");
-            rows.emplace_back("SAVE OR DISCARD CHANGES IN THE CONFIG MENU");
+            rows.emplace_back(text("beam.footer.perLocation"));
+            rows.emplace_back(text("beam.footer.reset"));
+            rows.emplace_back(text("beam.footer.save"));
         });
 
         const auto row4Container = std::make_shared<UIContainer>("Row4", UIContainerLayout::HorizontalCenter, 0.3f);
@@ -600,7 +604,7 @@ namespace ImFl::config
         const auto header = std::make_shared<UITextPanel>("ImFl_Title");
         header->setStyle(UIPanelStyle{ .color = F4CF_PANEL_STYLE.color });
         header->setTextHeight(0.5f);
-        header->setContent([](std::vector<TextRow>& rows) { rows.emplace_back("IMMERSIVE FLASHLIGHT: CONFIG", std::nullopt, f4cf::render::TextDecoration::Underline); });
+        header->setContent([](std::vector<TextRow>& rows) { rows.emplace_back(text("beam.title"), std::nullopt, f4cf::render::TextDecoration::Underline); });
 
         _ui = std::make_shared<UIContainer>("BeamConfig", UIContainerLayout::VerticalUp, 0.35f, 1.6f);
         _ui->addElement(row4Container);

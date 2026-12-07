@@ -4,6 +4,7 @@
 #include "FlashlightMod.h"
 #include "FlashlightState.h"
 #include "LiveLight.h"
+#include "ModTexts.h"
 #include "NpcDetectionHandler.h"
 #include "RestrictionHandler.h"
 #include "Utils.h"
@@ -847,8 +848,7 @@ namespace ImFl
         }
 
         if (Utils::isVRFPSStabilizerModInstalled()) {
-            game::showNotification(
-                "Warning: VR FPS Stabilizer mod detected.\nIt conflicts with flashlight shadows.\nDisable the mod or turn shadows off in Immersive Flashlight VR config.");
+            notify("notify.fpsStabilizer");
             _lastVRFPSStabilizerWarningTime = nowMillis();
         }
     }

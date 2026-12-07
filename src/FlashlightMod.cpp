@@ -1,5 +1,6 @@
 #include "FlashlightMod.h"
 
+#include "ModTexts.h"
 #include "RestrictionHandler.h"
 #include "WeaponGripHandler.h"
 #include "api/FRIKApi.h"
@@ -55,7 +56,7 @@ namespace ImFl
         ModsConfigFO4Client::get().addFunction("openBeamConfig", [this](const Params&) {
             const auto player = RE::PlayerCharacter::GetSingleton();
             if (!player || !player->loadedData || !_flashlight) {
-                return FunctionResult{ .done = false, .message = "The beam tuning opens once a game is loaded." };
+                return FunctionResult{ .done = false, .message = common::text("config.openBeam.noGame") };
             }
             _config->open();
             _openedFromModsConfig = true;
@@ -80,6 +81,7 @@ namespace ImFl
      */
     void FlashlightMod::onGameLoaded()
     {
+        loadTexts();
         addEmbeddedFlashlightKeyword();
 
         RestrictionHandler::invalidate();

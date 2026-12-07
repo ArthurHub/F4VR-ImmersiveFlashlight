@@ -85,6 +85,7 @@ source_group(TREE ${ROOT_DIR} FILES ${headers} ${sources} ${inls})
 # >>> Resource files
 list(APPEND resource_files
   "${ROOT_DIR}/data/config/${NAME}.toml"
+  "${ROOT_DIR}/data/strings/${NAME}_en.txt"
 )
 # NOTE: Additional resources added here
 
@@ -189,6 +190,7 @@ add_custom_target(package_mod
           "-DPROJECT_FRIENDLY_NAME=${FRIENDLY_NAME}"
           "-DPROJECT_VERSION=${PROJECT_VERSION}"
           "-DROOT_DIR=${ROOT_DIR}"
+          "-DFRAMEWORK_DIR=${F4VR_COMMON_FRAMEWORK_PATH_SELECTED}"
           "-DBUILD_DIR=${BUILD_DIR}"
           "-DTARGET_FILE=$<TARGET_FILE:${PROJECT_NAME}>"
           "-DTARGET_PDB_FILE=$<TARGET_PDB_FILE:${PROJECT_NAME}>"

@@ -2,6 +2,7 @@
 
 #include "Config.h"
 #include "FlashlightState.h"
+#include "ModTexts.h"
 #include "Utils.h"
 #include "core/devbench/DevBench.h"
 #include "core/game/DebugInventory.h"
@@ -378,23 +379,22 @@ namespace ImFl
             [] { return nlohmann::json{ { "location", FlashlightState::getFlashlightLocationLabel(FlashlightState::flashlightLocation) } }; });
 
         if (lightJustTurnedOn && common::isNowTimePassed(_lastNoLocationNotificationTime, 3000)) {
-            game::showNotification(getNoLocationMessage());
+            notify(getNoLocationMessageKey());
             _lastNoLocationNotificationTime = common::nowMillis();
         }
     }
 
     /**
-     * The HUD message for a light turned off with no location available, naming what ruled its place out. With the
+     * The text key of the HUD message for a light turned off with no location available, naming what ruled its place out. With the
      * restriction fallback on that is always both the head and the weapon. With it off, only the requested location
      * is tried, and of those only the head and the weapon can be ruled out (a requested hand is a free one).
      */
-    const char* RestrictionHandler::getNoLocationMessage()
+    const char* RestrictionHandler::getNoLocationMessageKey()
     {
         if (g_config.restrictionFallback) {
-            return "Flashlight off: your headgear can't hold it, and the weapon in your hands has no flashlight.";
+            return "notify.lightOff.both";
         }
-        return FlashlightState::getRequestedFlashlightLocation() == FlashlightLocation::OnHead ? "Flashlight off: your headgear can't hold it."
-                                                                                               : "Flashlight off: this weapon has no flashlight.";
+        return FlashlightState::getRequestedFlashlightLocation() == FlashlightLocation::OnHead ? "notify.lightOff.headgear" : "notify.lightOff.weapon";
     }
 
     /**

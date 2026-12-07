@@ -36,7 +36,7 @@ namespace ImFl
         static bool resolveWeaponFlashlightMeshRequired();
         static bool checkWeaponChangeForFlashlightOnWeaponDetection();
         static void enforceRestrictions();
-        static const char* getNoLocationMessage();
+        static const char* getNoLocationMessageKey();
         static bool isPipboyWorn();
         static bool isLightCapableHeadgear(const RE::TESObjectARMO* armor);
         static bool isLightCapableHeadgearWorn();
