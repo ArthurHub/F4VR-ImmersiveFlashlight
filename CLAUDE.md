@@ -54,6 +54,7 @@ cmake --build --preset package  # versioned .7z of the DLL + data/mod in build/p
 | [NpcDetectionHandler](src/NpcDetectionHandler.cpp) | NPCs react to the beam. See [npc-light-detection.md](docs/tech/npc-light-detection.md). |
 | [BeamScreen](src/config-mode/BeamScreen.cpp) | In-world beam tuning per location, built from framework `vrui` panels. Hands its edits to Mods Config. |
 | [Config](src/Config.cpp) | Typed TOML values, per-location beam settings, hot-reload. |
+| [ModTexts](src/ModTexts.cpp) | Loads the mod's texts into the framework's `common::Texts`; `notify(key, args...)` shows a HUD message by key. |
 | [devbench](src/devbench/) | The mod's state, events and actions of the `immersiveflashlightvr` devbench tool. |
 
 The framework (`external/F4VR-CommonFramework`) provides `WandActivationSphere`, `vrui`, input bindings, config, Mods Config previews, devbench and perf. Each has a README under `external/F4VR-CommonFramework/src/core/<area>/`, or `src/vr/<area>/` for the VR-only ones (`vrui`, input).
@@ -65,6 +66,7 @@ The framework (`external/F4VR-CommonFramework`) provides `WandActivationSphere`,
 - **Game thread:** engine calls and light refreshes run there. A config reload, even one from the file watcher's thread, is applied in `Flashlight::onFrameUpdate()` (`consumeValuesReloaded()`).
 - **vrui handlers** fire mid-`UIManager` iteration: set a flag and attach or detach in the next frame update.
 - **Handedness:** zones and transforms are authored right-handed, and the caller mirrors them (Z) for a left-handed player.
+- **Texts:** a text the player reads is a key of [data/strings/ImmersiveFlashlightVR_en.txt](data/strings/ImmersiveFlashlightVR_en.txt), never a literal: `common::text(key)` / `common::formatText(key, args...)`, or `notify(key, args...)` for a HUD message. `\n` in a text is a line break. Logs, devbench and debug draw stay in English. Translating: [docs/translating.md](docs/translating.md).
 
 ## Config
 
@@ -74,6 +76,7 @@ The framework (`external/F4VR-CommonFramework`) provides `WandActivationSphere`,
 - A key's section is the `SECTION_*` constant (or `DEFAULT_SECTION`) it is read with in `Config::loadConfigInternal()`. A moved key needs the same section where it is written.
 - Bumping `iVersion` rewrites a user's file into the shipped layout, keeping values that match by section and key. A moved key resets to its default.
 - [data/mod/ModsConfigFO4/Config/ImmersiveFlashlightVR/spec.json](data/mod/ModsConfigFO4/Config/ImmersiveFlashlightVR/spec.json) is the Mods Config spec. A setting's id is `<key>:<section>`, and its `default` must match the TOML's. A key added, renamed or moved in the TOML needs the same change here.
+- Every text of the spec but `displayName` is a `$config.*` token of the strings file, which Mods Config reads from `Interface\Translations\ImmersiveFlashlightVR_en.txt` on disk: the release and the dev build's copy write it. A short label several rows share is one `config.label.*` key. Pre-commit's `config-spec-check` runs [cmake/check-config-spec.cmake](cmake/check-config-spec.cmake), which stages that file and reports a token it lacks.
 
 ## Reference
 

@@ -27,6 +27,7 @@ The flashlight is a physical object: grab it off your belt, bring it to your hea
 - **Optional restrictions:** the head light can need a helmet, and the weapon light a gun with a modeled flashlight.
 - **NPC light detection:** the beam makes you visible and draws NPCs, depending on where you aim.
 - **In-game settings** in Mods Config FO4 VR, with an in-world beam tuning panel. All of it applies live.
+- **Translatable:** one text file translates the settings page, the beam tuning panel and the HUD messages.
 
 ## Install
 
@@ -53,6 +54,7 @@ Reach to the flashlight on your belt and tap the trigger to take it. Bring your 
 - [Usage and Configuration Guide](docs/README.md): gestures, bindings, settings and restrictions
 - [FAQ and Troubleshooting](docs/faq.md)
 - [Changelog](docs/changelog.md)
+- [Translating](docs/translating.md): make, test and share a translation
 
 ## Development
 

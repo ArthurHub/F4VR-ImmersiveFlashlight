@@ -2,7 +2,7 @@
 
 A VR replacement for the Pip-Boy flashlight: hold it in either hand, wear it on your head, or mount it on your weapon, each with its own beam. You move it with physical gestures, and every setting applies live.
 
-Install and requirements: [main README](../README.md). Problems: [FAQ](faq.md). Release notes: [Changelog](changelog.md).
+Install and requirements: [main README](../README.md). Problems: [FAQ](faq.md). Release notes: [Changelog](changelog.md). Your language: [Translating](translating.md).
 
 ## Contents
 
