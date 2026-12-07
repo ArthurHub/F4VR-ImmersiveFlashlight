@@ -23,7 +23,7 @@ cmake --build --preset package  # versioned .7z of the DLL + data/mod in build/p
 
 - Needs `VCPKG_ROOT`, MSVC x64, and `git submodule update --init --recursive`.
 - The vcpkg baseline follows the framework's, as CommonLibF4 is built against it. Change it only together with the framework.
-- Unit tests (Catch2, no game): `ctest --test-dir build -C Release --output-on-failure` after a build; CI runs them. [tests/CMakeLists.txt](tests/CMakeLists.txt) builds them of the framework's test pieces (`external/F4VR-CommonFramework/docs/mod-tests.md`). The plain-std ones test the location and grip rules; the linked ones the mod's texts, and its config: the shipped TOML's values, the update from the INI, and the Mods Config spec against the TOML.
+- Unit tests (Catch2, no game): `ctest --test-dir build -C Release --output-on-failure` after a build; CI runs them. [tests/CMakeLists.txt](tests/CMakeLists.txt) builds them of the framework's test pieces (`external/F4VR-CommonFramework/docs/mod-tests.md`). The plain-std ones test the location and grip rules and the NPC-detection math; the linked ones the mod's texts, and its config: the shipped TOML's values, the update from the INI, and the Mods Config spec against the TOML.
 - The rest of the testing is in game. Before a release, run `pytest tests/e2e` with the game at the main menu or in QASmoke. It drives the mod through devbench. See [tests/e2e/README.md](tests/e2e/README.md).
 
 ## Code style
@@ -54,6 +54,7 @@ cmake --build --preset package  # versioned .7z of the DLL + data/mod in build/p
 | [RestrictionHandler](src/RestrictionHandler.cpp) | The headgear and weapon-lamp gates, Pip-Boy availability, and `enforceRestrictions()` turning the light off. |
 | [WeaponGripHandler](src/WeaponGripHandler.cpp) | Which hand holds the weapon (FRIK / ROCK), ROCK's post-solve callback and trigger remap. |
 | [RockBridge](src/api/RockBridge.cpp) | The only code that includes ROCK's API: connection and per-physical-hand facts in the mod's own types. ROCK 1.0+ only: its headers in [src/api/ROCK/](src/api/ROCK/) are copied as-is from ROCK's `include/ROCK/` at a release tag. |
+| [NpcDetectionMath](src/NpcDetectionMath.cpp) | Plain std, unit tested: the beam's strength at a distance, the sound and light levels it gives, and the light level's hold and fade. |
 | [NpcDetectionHandler](src/NpcDetectionHandler.cpp) | NPCs react to the beam. See [npc-light-detection.md](docs/tech/npc-light-detection.md). |
 | [BeamScreen](src/config-mode/BeamScreen.cpp) | In-world beam tuning per location, built from framework `vrui` panels. Hands its edits to Mods Config. |
 | [Config](src/Config.cpp) | Typed TOML values, per-location beam settings, hot-reload. |

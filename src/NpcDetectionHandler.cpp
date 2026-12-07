@@ -9,6 +9,7 @@
 
 #include "Config.h"
 #include "FlashlightState.h"
+#include "NpcDetectionMath.h"
 #include "Utils.h"
 #include "core/common/CommonUtils.h"
 #include "core/common/MatrixUtils.h"
@@ -54,14 +55,6 @@ namespace
         return ImFl::g_config.npcDetectionMaxRange * LIT_SPOT_WITNESS_RANGE_MULT;
     }
 
-    // The posted sound level scales with the beam's strength at the target — distance falloff over the
-    // FULL visual radius (not the fNpcDetectionMaxRange eligibility cap) times the beam intensity (fade) —
-    // so a strong long-throw hand torch is more alarming at the same distance than a dim short head lamp.
-    // Floored so any touch within the cap still registers, and capped so a bright close-up beam can
-    // exceed the configured base level without running away.
-    constexpr float STRENGTH_FLOOR = 0.25f;
-    constexpr float STRENGTH_CAP = 1.5f;
-
     // Collision layers the beam passes through instead of terminating on: invisible gameplay volumes and
     // see-through geometry, none of which can stop light. kActorZone is the one that forced this — those
     // volumes exist to catch character controllers, so they stop any ray carrying a character-controller-ish
@@ -97,28 +90,16 @@ namespace
     });
 
     /**
-     * The active beam's strength at the given distance: linear falloff over the beam's full visual radius
-     * times its fade (intensity), clamped to [STRENGTH_FLOOR, STRENGTH_CAP]. Per-location, so the head lamp /
-     * hand torch / weapon lamp differ even though the eligibility range is capped the same for all of them.
+     * The active beam's strength at the given distance (npc_detection::beamStrength()), over the beam's FULL visual
+     * radius rather than the fNpcDetectionMaxRange reach, so a strong long-throw hand torch is more alarming at the same
+     * distance than a dim short head lamp. 1 before the location's beam values are known.
      */
     float beamStrengthAt(const float distance)
     {
         if (!ImFl::FlashlightState::flashlightRadius || !ImFl::FlashlightState::flashlightFade) {
             return 1.0f;
         }
-        const auto visualRadius = static_cast<float>(*ImFl::FlashlightState::flashlightRadius);
-        const float falloff = visualRadius > 0 ? (std::max)(0.0f, 1.0f - distance / visualRadius) : 0.0f;
-        return std::clamp(falloff * *ImFl::FlashlightState::flashlightFade, STRENGTH_FLOOR, STRENGTH_CAP);
-    }
-
-    /**
-     * Where the beam's strength sits within its own [STRENGTH_FLOOR, STRENGTH_CAP] band, as 0-1.
-     * Note this is NOT the sound level's normalization: that one saturates as soon as strength reaches 1,
-     * which over a 7000-unit beam radius happens tens of metres out and leaves no gradient to shape.
-     */
-    float beamStrength01(const float distance)
-    {
-        return std::clamp((beamStrengthAt(distance) - STRENGTH_FLOOR) / (STRENGTH_CAP - STRENGTH_FLOOR), 0.0f, 1.0f);
+        return ImFl::npc_detection::beamStrength(distance, static_cast<float>(*ImFl::FlashlightState::flashlightRadius), *ImFl::FlashlightState::flashlightFade);
     }
 
     /**
@@ -127,7 +108,7 @@ namespace
      */
     int scaleSoundLevelByBeamStrength(const int baseLevel, const float distance)
     {
-        return static_cast<int>(static_cast<float>(baseLevel) * beamStrengthAt(distance));
+        return ImFl::npc_detection::scaledSoundLevel(baseLevel, beamStrengthAt(distance));
     }
 }
 
@@ -319,8 +300,10 @@ namespace ImFl
         if (!g_config.npcDetectionLightLevelEnabled) {
             return;
         }
-        const float shaped = std::pow(beamStrength01(beamDist), (std::max)(0.01f, g_config.npcDetectionLightLevelCurve));
-        _lightLevelPeak = std::lerp(g_config.npcDetectionLightLevelMin, g_config.npcDetectionLightLevelMax, shaped);
+        _lightLevelPeak = npc_detection::lightLevelPeak(npc_detection::beamStrength01(beamStrengthAt(beamDist)),
+            g_config.npcDetectionLightLevelMin,
+            g_config.npcDetectionLightLevelMax,
+            g_config.npcDetectionLightLevelCurve);
         _lightLevelPeakTime = nowMillis();
     }
 
@@ -331,17 +314,7 @@ namespace ImFl
      */
     float NpcDetectionHandler::decayedBeamLightLevel()
     {
-        if (_lightLevelPeak <= 0) {
-            return 0;
-        }
-        const auto elapsed = nowMillis() - _lightLevelPeakTime;
-        const auto hold = static_cast<uint64_t>((std::max)(0, g_config.npcDetectionIntervalMs));
-        if (elapsed <= hold) {
-            return _lightLevelPeak;
-        }
-        const float decayMs = (std::max)(1.0f, g_config.npcDetectionLightLevelDecayMs);
-        const float faded = 1.0f - static_cast<float>(elapsed - hold) / decayMs;
-        return faded > 0 ? _lightLevelPeak * faded : 0.0f;
+        return npc_detection::decayedLightLevel(_lightLevelPeak, nowMillis() - _lightLevelPeakTime, g_config.npcDetectionIntervalMs, g_config.npcDetectionLightLevelDecayMs);
     }
 
     /**
