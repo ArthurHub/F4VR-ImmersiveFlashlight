@@ -1,14 +1,10 @@
 #include "FlashlightState.h"
 
-#include <algorithm>
-#include <cmath>
-
 #include "Config.h"
 #include "LiveLight.h"
 #include "RestrictionHandler.h"
 #include "Utils.h"
 #include "WeaponGripHandler.h"
-#include "core/common/MatrixUtils.h"
 #include "core/game/PlayerNodes.h"
 #include "vr/game/VRPlayerNodes.h"
 
@@ -297,27 +293,12 @@ namespace ImFl
             return;
         }
 
-        // Wand local +Z is the top of the controller. In a fist/overhand grip the wrist flips the
-        // controller around its barrel axis so its top swings from world-up to world-down. tiltDeg
-        // is the angle between the wand's local +Z and world +Z: 0 = top up, 180° = top down.
-        // clamp guards acos against floating-point overshoot of [-1, 1] from the matrix transform.
+        // Wand local +Z is the top of the controller, here in world space.
         const RE::NiPoint3 upWorld = wandNode->world.rotate.Transpose() * RE::NiPoint3(0, 0, 1);
-        const float tiltDeg = common::MatrixUtils::radsToDegrees(std::acos(std::clamp(upWorld.z, -1.0f, 1.0f)));
-
-        const float enterOverhandDeg = g_config.flashlightGripOverhandTiltDegrees;
-        const float exitOverhandDeg = g_config.flashlightGripOverhandTiltDegrees - g_config.flashlightGripHysteresisDegrees;
+        const float tiltDeg = grip_rules::tiltDegrees(upWorld.z);
 
         const auto prevStyle = flashlightGripStyle;
-        if (flashlightGripStyle == FlashlightGripStyle::Forward) {
-            if (tiltDeg > enterOverhandDeg) {
-                flashlightGripStyle = FlashlightGripStyle::Overhand;
-            }
-        } else {
-            if (tiltDeg < exitOverhandDeg) {
-                flashlightGripStyle = FlashlightGripStyle::Forward;
-            }
-        }
-
+        flashlightGripStyle = grip_rules::nextGripStyle(flashlightGripStyle, tiltDeg, g_config.flashlightGripOverhandTiltDegrees, g_config.flashlightGripHysteresisDegrees);
         if (prevStyle != flashlightGripStyle) {
             logger::info("Grip style switched to {} (tiltDeg={:.1f})", getGripStyleLabel(flashlightGripStyle), tiltDeg);
         }

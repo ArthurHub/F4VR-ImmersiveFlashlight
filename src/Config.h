@@ -4,6 +4,7 @@
 #include <utility>
 #include <vector>
 
+#include "FlashlightGripRules.h"
 #include "FlashlightLocationRules.h"
 #include "Resources.h"
 #include "api/FRIKApi.h"
@@ -14,17 +15,6 @@
 
 namespace ImFl
 {
-    /**
-     * How the player is holding the flashlight in-hand.
-     * Forward: thumb-up grip, controller forward axis ~aligned with light direction.
-     * Overhand: fist grip (ice-pick style), controller forward axis ~pointing down/back, light still forward.
-     */
-    enum class FlashlightGripStyle : uint8_t
-    {
-        Forward = 0,
-        Overhand
-    };
-
     /**
      * Controls grip-style selection. Auto picks based on controller orientation;
      * the locked modes ignore the controller and always use the named style.

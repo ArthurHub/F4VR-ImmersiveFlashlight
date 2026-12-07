@@ -11,8 +11,10 @@ endif()
 
 # >>> The plain-std tests: each source under test is compiled here by itself
 add_executable(${PROJECT_NAME}_tests
+  FlashlightGripRulesTests.cpp
   FlashlightLocationRulesTests.cpp
   # the plain-std sources under test, as ${SOURCE_DIR}/<file>.cpp
+  ${SOURCE_DIR}/FlashlightGripRules.cpp
   ${SOURCE_DIR}/FlashlightLocationRules.cpp
 )
 

@@ -23,7 +23,7 @@ cmake --build --preset package  # versioned .7z of the DLL + data/mod in build/p
 
 - Needs `VCPKG_ROOT`, MSVC x64, and `git submodule update --init --recursive`.
 - The vcpkg baseline follows the framework's, as CommonLibF4 is built against it. Change it only together with the framework.
-- Unit tests (Catch2, no game): `ctest --test-dir build -C Release --output-on-failure` after a build; CI runs them. [tests/CMakeLists.txt](tests/CMakeLists.txt) builds them of the framework's test pieces (`external/F4VR-CommonFramework/docs/mod-tests.md`). The plain-std ones test the location rules; the linked ones the mod's texts, and its config: the shipped TOML's values, the update from the INI, and the Mods Config spec against the TOML.
+- Unit tests (Catch2, no game): `ctest --test-dir build -C Release --output-on-failure` after a build; CI runs them. [tests/CMakeLists.txt](tests/CMakeLists.txt) builds them of the framework's test pieces (`external/F4VR-CommonFramework/docs/mod-tests.md`). The plain-std ones test the location and grip rules; the linked ones the mod's texts, and its config: the shipped TOML's values, the update from the INI, and the Mods Config spec against the TOML.
 - The rest of the testing is in game. Before a release, run `pytest tests/e2e` with the game at the main menu or in QASmoke. It drives the mod through devbench. See [tests/e2e/README.md](tests/e2e/README.md).
 
 ## Code style
@@ -46,6 +46,7 @@ cmake --build --preset package  # versioned .7z of the DLL + data/mod in build/p
 | --- | --- |
 | [Flashlight](src/Flashlight.cpp) | Per-frame driver: light placement, on/off, PA transitions, the three activation spheres and the gestures, the zone-less two-handed weapon toggle. Owns the mesh helpers. |
 | [FlashlightState](src/FlashlightState.cpp) | Static runtime state: the location, grip style and active beam values. Location switching and `refreshLightValues(mode)`. |
+| [FlashlightGripRules](src/FlashlightGripRules.cpp) | Plain std, unit tested: the controller's tilt and the Forward / Overhand grip it gives, with its hysteresis. |
 | [FlashlightLocationRules](src/FlashlightLocationRules.cpp) | Plain std, unit tested: the location a config asks for, which are available, and the fallback order, over `LocationFacts` the game answers on demand. |
 | [Utils](src/Utils.cpp) | Raw light on/off, gobo cache, menu gating, the vanilla-toggle disable and the keep-on-in-Pip-Boy patch. |
 | [LiveLight](src/LiveLight.cpp) | Refreshes the live engine light in place, or re-creates it. See [pipboy-light-internals.md](docs/tech/pipboy-light-internals.md). |
