@@ -62,3 +62,244 @@ $notify.fpsStabilizer	Warning: VR FPS Stabilizer mod detected.\nIt conflicts wit
 
 ; The answer in Mods Config's help line to Open beam tuning with no game loaded
 $config.openBeam.noGame	The beam tuning opens once a game is loaded.
+
+; The mod's page in Mods Config: the config spec's texts (data/mod/ModsConfigFO4/Config/ImmersiveFlashlightVR/spec.json).
+; A label.* text is a short label more than one row shows, and an html text keeps its <font> tags.
+$config.help	The Pip-Boy light on your head, in your hands or on your weapon: its beams, and the gestures that move it.
+$config.beams.coolWhite	Cool white
+$config.beams.mostlyWhite	Mostly white
+$config.beams.warmWhite	Warm white
+$config.beams.warmDim	Warm dim
+$config.beams.amber	Amber
+$config.beams.red	Red
+$config.beams.green	Green
+$config.beams.blue	Blue
+$config.beams.purple	Purple
+$config.beams.uv	UV
+$config.version	<font color='#AAAAAA' size=13>Version: {clientState:modVersion}</font>
+$config.section.about	About
+$config.about	A VR replacement for the Pip-Boy flashlight that you handle like a real one: grab it off your belt, hold it in either hand, bring it to your head, or mount it on your weapon. Put it back on your belt to turn it off. Each place has its own beam, and changes apply live.
+$config.section.help	Help
+$config.wiki	Immersive Flashlight wiki
+$config.wiki.help	Opens the Immersive Flashlight wiki in your browser. Take off the headset to read it on your monitor.
+$config.button.open	Open
+$config.guide.positions	<font color='#10FA78'>Flashlight positions:</font> Your flashlight can be in either hand, on your weapon, or on your head (with or without Power Armor). Its location is remembered separately inside and outside Power Armor.
+$config.guide.interact	<font color='#10FA78'>How to interact:</font> Move your hand near a flashlight interaction point. You'll feel a brief haptic tick when you're in range. Tap the trigger to interact.
+$config.guide.belt	<font color='#10FA78'>Belt flashlight:</font> Reach for the flashlight on your belt and tap the trigger to take it into your hand. Return it to your belt to turn it off.
+$config.guide.head	<font color='#10FA78'>Head flashlight:</font> Bring your offhand near your head and tap the trigger to activate the head-mounted light directly, without first taking it into your hand.
+$config.guide.transfer	<font color='#10FA78'>Transfer the light:</font> Bring your offhand near your primary hand and tap the trigger to move the light between hands or onto your weapon. Where it moves depends on its current position and whether you're holding a weapon.
+$config.guide.autoSwitch	<font color='#10FA78'>Automatic switching:</font> A light in your primary hand moves onto your gun when drawn, and turns off for melee weapons. A light in your offhand moves onto the gun when gripping it two-handed.
+$config.guide.beam	<font color='#10FA78'>Beam settings:</font> Each flashlight position has its own beam settings. Customize them independently on the Beam page.
+$config.guide.requirements	<font color='#10FA78'>Requirements:</font> By default, mounting the light on your head requires a helmet or hard hat. Some weapon mods require a visible flashlight attachment to mount the light on a gun. Both restrictions can be changed on the General page.
+$config.guide.enemies	<font color='#10FA78'>Enemy awareness:</font> Hostile NPCs may investigate when caught in your beam or near an area it illuminates. Configure this behavior on the Advanced page.
+$config.section.developer	Developer
+$config.logLevel	Log level
+$config.logLevel.help	How much the mod writes to its log.
+$config.logLevel.info	Info
+$config.logLevel.info.help	The basic log.
+$config.logLevel.debug	Debug
+$config.logLevel.debug.help	More logs, to find a problem.
+$config.logLevel.trace	Trace
+$config.logLevel.trace.help	A lot of logs, every frame. Slows the game.
+$config.debugDrawEnabled	Debug draw
+$config.debugDrawEnabled.help	Draws the mod's debug overlay in the world: what the NPCs around you see of the beam.
+$config.vruiDevLayout	VR UI dev layout
+$config.vruiDevLayout.help	Tunes the placement of the in-world UI through a dev layout file while the game runs.
+$config.devLayoutFile	Dev layout file
+$config.devLayoutFile.help	Opens the dev layout file on your desktop. Take off the headset to edit it; a saved edit shows in the game at once.
+$config.page.general	General
+$config.page.general.help	Where the light is, its shadows, and what the flashlight needs.
+$config.section.currentLocation	Current Location
+$config.flashlightLocation	Location on body
+$config.flashlightLocation.help	Where the light is out of power armor. Moving it with your hands sets it too.
+$config.label.head	Head
+$config.label.offhand	Offhand
+$config.label.primaryHand	Primary hand
+$config.flashlightLocationInPA	Location in power armor
+$config.flashlightLocationInPA.help	Where the light is in power armor, kept apart from the one out of it. On the head it is the helmet's lamp.
+$config.label.light	Light
+$config.shadows	Shadows
+$config.shadows.help	Whether the beam casts shadows. Shadows cost some performance.
+$config.shadows.on	On
+$config.shadows.on.help	The beam casts shadows.
+$config.shadows.off	Off
+$config.shadows.off.help	No shadows, for more performance.
+$config.warning.shadowQuality	<font color='#FFBF33'>WARNING: The game's Shadow Quality is below High</font>, which may break the beam's shadows. Set it to HIGH in the game's Settings > Performance, or turn flashlight shadows off.
+$config.warnAboutFPSStabilizerMod	Warn about VR FPS Stabilizer
+$config.warnAboutFPSStabilizerMod.help	Shows a warning when VR FPS Stabilizer is installed, as it lowers the game's shadow quality while you play, which breaks the beam's shadows.
+$config.warning.fpsStabilizer	<font color='#FFBF33'>WARNING: VR FPS Stabilizer is installed</font> - it lowers the game's shadow quality while you play, which may break the beam's shadows. Turn flashlight shadows off, or remove it.
+$config.keepFlashlightOnInPipboy	Keep light on when opening Pip-Boy
+$config.keepFlashlightOnInPipboy.help	Keeps the light on while the Pip-Boy is open. When off, the light goes off while the Pip-Boy is open, as in the base game.
+$config.disableVanillaFlashlightToggle	Disable the game's flashlight toggle
+$config.disableVanillaFlashlightToggle.help	Turns off the game's own flashlight toggle (offhand trigger long-press), so only this mod's gestures turn the light on and off.
+$config.section.features	Features
+$config.showFlashlightOnBody	Grab flashlight from the body
+$config.showFlashlightOnBody.help	A flashlight hangs on your belt while it isn't in your hand: reach for it to take the light, or put it back to turn it off. Off, there is no model and no grab.
+$config.flashlightHeadgearRequirement	Require headgear for flashlight on head
+$config.flashlightHeadgearRequirement.help	What you need on your head for the light to go there, out of power armor. Without it the head light is not allowed.
+$config.label.notRequired	Not required
+$config.flashlightHeadgearRequirement.notRequired.help	The light can always go on the head.
+$config.flashlightHeadgearRequirement.anyHeadgear	Any headgear
+$config.flashlightHeadgearRequirement.anyHeadgear.help	Anything in the head slot.
+$config.flashlightHeadgearRequirement.helmetsOnly	Helmets only
+$config.flashlightHeadgearRequirement.helmetsOnly.help	Helmets and hard hats, not soft hats.
+$config.weaponFlashlightMeshRequired	Require a flashlight on the weapon
+$config.weaponFlashlightMeshRequired.help	Whether the light goes on a weapon only when the weapon has a flashlight model. Without one the light on weapon is not allowed.
+$config.weaponFlashlightMeshRequired.notRequired.help	The light can always go on the weapon.
+$config.weaponFlashlightMeshRequired.required	Required
+$config.weaponFlashlightMeshRequired.required.help	Only a weapon with a flashlight model.
+$config.weaponFlashlightMeshRequired.requiredWithAWeaponMod	Required with a weapon mod
+$config.weaponFlashlightMeshRequired.requiredWithAWeaponMod.help	Only a weapon with a flashlight model, while VRCP DOOM Merged or Tactical Weapon Mods is installed.
+$config.weaponMod.doom	Supported weapon flashlight mod detected: VRCP DOOM Merged.
+$config.weaponMod.tactical	Supported weapon flashlight mod detected: Tactical Weapon Mods.
+$config.weaponMod.none	No supported weapon flashlight mod detected. "Not required" and "Required with a weapon mod" let the light go on any weapon, and "Required" keeps it off every weapon without a flashlight model.
+$config.restrictionFallback	Move the light when its place isn't allowed
+$config.restrictionFallback.help	When a requirement rules out where the light is, it moves to the next free place: your head, a free hand, then the weapon, and returns once its place is allowed again. When off, the light turns off instead.
+$config.npcDetectionEnabled	Enemies detect player light
+$config.npcDetectionEnabled.help	Enemies your beam reaches, or who see where it lands, notice the light and come looking for its source. Fine-tune it on the Advanced page.
+$config.page.beam	Beam
+$config.page.beam.help	How the beam looks in each place the light can be.
+$config.openBeam	Tune the beams in the world
+$config.openBeam.help	Opens Immersive Flashlight's beam tuning on your hand: switch the light between its places and tune each beam while you see it.
+$config.button.tune	Tune
+$config.label.intensity	Intensity
+$config.flashlightOnHeadFade.help	How bright the beam is on the head.
+$config.label.distance	Distance
+$config.flashlightOnHeadRadius.help	How far the beam lights things on the head, in game units.
+$config.label.spread	Spread
+$config.flashlightOnHeadFov.help	How wide the beam is on the head, in degrees.
+$config.label.color	Color
+$config.flashlightOnHeadColor.help	The color of the light on the head.
+$config.label.gobo	Gobo
+$config.flashlightOnHeadGoboPath.help	The texture that shapes the beam on the head: its rings, its edge and how it falls off.
+$config.label.position	Position
+$config.flashlightOnHeadTransform.help	Where the light sits on the head, and where it points, relative to your head.
+$config.section.headInPowerArmor	Head in power armor
+$config.flashlightOnPAHeadFade.help	How bright the beam is on the power armor helmet.
+$config.flashlightOnPAHeadRadius.help	How far the beam lights things on the power armor helmet, in game units.
+$config.flashlightOnPAHeadFov.help	How wide the beam is on the power armor helmet, in degrees.
+$config.flashlightOnPAHeadColor.help	The color of the light on the power armor helmet.
+$config.flashlightOnPAHeadGoboPath.help	The texture that shapes the beam on the power armor helmet: its rings, its edge and how it falls off.
+$config.flashlightOnPAHeadTransform.help	Where the light sits on the power armor helmet, and where it points, relative to the helmet.
+$config.section.inHand	In hand
+$config.flashlightInHandFade.help	How bright the beam is in either hand.
+$config.flashlightInHandRadius.help	How far the beam lights things in either hand, in game units.
+$config.flashlightInHandFov.help	How wide the beam is in either hand, in degrees.
+$config.flashlightInHandColor.help	The color of the light in either hand.
+$config.flashlightInHandGoboPath.help	The texture that shapes the beam in either hand: its rings, its edge and how it falls off.
+$config.section.onWeapon	On weapon
+$config.flashlightOnWeaponFade.help	How bright the beam is on the weapon.
+$config.flashlightOnWeaponRadius.help	How far the beam lights things on the weapon, in game units.
+$config.flashlightOnWeaponFov.help	How wide the beam is on the weapon, in degrees.
+$config.flashlightOnWeaponColor.help	The color of the light on the weapon.
+$config.flashlightOnWeaponGoboPath.help	The texture that shapes the beam on the weapon: its rings, its edge and how it falls off.
+$config.section.allBeams	All beams
+$config.section.allBeams.help	What every beam shares: where it starts to light, and the visible beam of a hand or weapon flashlight.
+$config.flashlightNearDistance	Near distance
+$config.flashlightNearDistance.help	How near the light starts to light things and cast shadows. It keeps your own hands, head and gear from casting shadows.
+$config.beamGlowBaseIntensity	Glow base
+$config.beamGlowBaseIntensity.help	How bright the visible beam from the flashlight's lens is at any intensity. With Glow by intensity at 0 too, there is no visible beam.
+$config.beamGlowIntensity	Glow by intensity
+$config.beamGlowIntensity.help	How much brighter the visible beam gets with the beam's intensity.
+$config.beamGlowFovOffset	Glow narrower by
+$config.beamGlowFovOffset.help	How many degrees narrower the visible beam is than the beam's spread, as the gobo darkens the beam's edge.
+$config.page.gestures	Gestures
+$config.page.gestures.help	Where you reach to take, move and turn the light on and off, and the buttons that do it.
+$config.showAllActivationSpheres	Show all activation spheres
+$config.showAllActivationSpheres.help	Shows every gesture's zone at its true size, to see where to reach while you tune them.
+$config.bodyActivationSphere	Body grab
+$config.bodyActivationSphere.help	Reach a hand to the flashlight on your belt to take the light into that hand, or to put it back.
+$config.bodyActivationSphere.primaryBinding	Grab with the offhand
+$config.bodyActivationSphere.secondaryBinding	Grab with the primary hand
+$config.headActivationSphere.help	Bring the offhand to your head to put the light there, or to turn it off. Its zone is right in front of your eyes, so it shows no icons or sphere.
+$config.headActivationSphere.primaryBinding	Put on the head, or turn off
+$config.headActivationSphere.secondaryBinding	Pull to the offhand
+$config.primaryHandActivationSphere	Primary hand or weapon flashlight
+$config.primaryHandActivationSphere.help	Bring the offhand to the primary hand, or to a weapon's flashlight, to move the light between them.
+$config.primaryHandActivationSphere.primaryBinding	Move between hands, or onto the weapon
+$config.primaryHandActivationSphere.secondaryBinding	Pull from the weapon to the offhand
+$config.section.twoHandedWeaponToggle	Two-handed weapon toggle
+$config.toggleWeaponFlashlightTwoHandedBinding	Toggle the weapon light
+$config.toggleWeaponFlashlightTwoHandedBinding.help	Turns the light on/off when it's on the weapon and you hold the weapon with both hands.
+$config.page.advanced	Advanced
+$config.page.advanced.help	How the flashlight is held and placed, and how enemies notice its beam.
+$config.label.grip	Grip
+$config.flashlightGripMode.help	How the hand holds the flashlight: forward like a torch, or overhand like an ice pick.
+$config.flashlightGripMode.auto	Auto
+$config.flashlightGripMode.auto.help	From how the controller is turned.
+$config.flashlightGripMode.forwardOnly	Forward only
+$config.flashlightGripMode.overhandOnly	Overhand only
+$config.flashlightGripOverhandTiltDegrees	Overhand from
+$config.flashlightGripOverhandTiltDegrees.help	How far the controller is turned from upright, in degrees, for the grip to go overhand.
+$config.flashlightGripHysteresisDegrees	Back to forward
+$config.flashlightGripHysteresisDegrees.help	How many degrees less it is turned for the grip to go forward again. More is steadier, less is quicker.
+$config.flipReversedWandMovement	Fix reversed movement
+$config.flipReversedWandMovement.help	With movement by controller direction, holding the light in the offhand with the controller pointing back reverses your movement. This flips it so you move where the beam points. Only with movement by controller direction on in the game's settings.
+$config.section.flashlightModel	Flashlight model
+$config.showFlashlightMesh	Show the model
+$config.showFlashlightMesh.help	Shows a flashlight in your hand while the light is held.
+$config.flashlightMeshTransform	Forward
+$config.flashlightMeshTransform.help	Where the flashlight sits in the hand, held forward. Set for the right hand, and mirrored on the left.
+$config.flashlightMeshTransformOverhand	Overhand
+$config.flashlightMeshTransformOverhand.help	Where the flashlight sits in the hand, held overhand. Set for the right hand, and mirrored on the left.
+$config.flashlightMeshTransformPA	Forward in power armor
+$config.flashlightMeshTransformPA.help	Where the flashlight sits in the hand, held forward in power armor. Set for the right hand, and mirrored on the left.
+$config.flashlightMeshTransformOverhandPA	Overhand in power armor
+$config.flashlightMeshTransformOverhandPA.help	Where the flashlight sits in the hand, held overhand in power armor. Set for the right hand, and mirrored on the left.
+$config.section.lightInTheHand	Light in the hand
+$config.section.lightInTheHand.help	Used while the flashlight model is not shown: with the model, the light leaves its lens.
+$config.flashlightInOffhandTransform	Offhand forward
+$config.flashlightInOffhandTransform.help	Where the light sits in the offhand, held forward, from the controller.
+$config.flashlightInPrimaryHandTransform	Primary hand forward
+$config.flashlightInPrimaryHandTransform.help	Where the light sits in the primary hand, held forward, from the controller.
+$config.flashlightInOffhandTransformOverhand	Offhand overhand
+$config.flashlightInOffhandTransformOverhand.help	Where the light sits in the offhand, held overhand, from the controller.
+$config.flashlightInPrimaryHandTransformOverhand	Primary hand overhand
+$config.flashlightInPrimaryHandTransformOverhand.help	Where the light sits in the primary hand, held overhand, from the controller.
+$config.section.bodyStow	Body stow
+$config.flashlightBodyTransform	On the belt
+$config.flashlightBodyTransform.help	Where the flashlight sits on your belt. Set for the right-handed, and mirrored for the left-handed.
+$config.flashlightBodyTransformPA	On the belt in power armor
+$config.flashlightBodyTransformPA.help	Where the flashlight sits on the power armor's belt. Set for the right-handed, and mirrored for the left-handed.
+$config.section.weaponMount	Weapon mount
+$config.section.weaponMount.help	Where the beam starts on the weapon's flashlight model if it has one, and where it points. Only while a flashlight on the weapon is required.
+$config.weaponFlashlightMountBeamToMesh	Beam from the weapon's flashlight
+$config.weaponFlashlightMountBeamToMesh.help	Starts the weapon's beam at its flashlight model, not at the barrel. Requires the weapon to have a flashlight model via one of the supported mods.
+$config.weaponFlashlightAnchorPrimaryHandSphereToMesh	Gesture at the weapon's flashlight
+$config.weaponFlashlightAnchorPrimaryHandSphereToMesh.help	Puts the primary hand's gesture zone on the weapon's flashlight model, so you reach the gun's lamp with the offhand. Requires the weapon to have a flashlight model via one of the supported mods.
+$config.weaponFlashlightMountTransform	Beam on the flashlight
+$config.weaponFlashlightMountTransform.help	Where the beam starts on the weapon's flashlight model, and where it points.
+$config.section.enemyLightDetection	Enemy light detection
+$config.section.enemyLightDetection.help	How enemies notice your beam, and how they react to it.
+$config.npcDetectionOnlyWhenSneaking	Only while sneaking
+$config.npcDetectionOnlyWhenSneaking.help	Enemies notice the beam only while you sneak.
+$config.npcDetectionOnlyHostileNpcs	Only hostile
+$config.npcDetectionOnlyHostileNpcs.help	Only those hostile to you notice the beam, so settlers in the way do not hide the enemy behind them. Companions never do.
+$config.npcDetectionIntervalMs	Check every
+$config.npcDetectionIntervalMs.help	How often the beam is checked against those near you, in milliseconds.
+$config.npcDetectionMaxRange	Reach
+$config.npcDetectionMaxRange.help	How far the beam can alert anyone, in game units, however far it lights.
+$config.npcDetectionFovMult	Lit part of the beam
+$config.npcDetectionFovMult.help	How much of the beam counts as lit: 1 is to its dim edge, less only its bright core.
+$config.npcDetectionDirectEnabled	In the beam
+$config.npcDetectionDirectEnabled.help	Someone standing in your beam notices it.
+$config.npcDetectionDirectSoundLevel	In the beam: how alarming
+$config.npcDetectionDirectSoundLevel.help	How alarming your beam on someone is, as loud as a sound of that level. 0 is none.
+$config.npcDetectionLitSpotEnabled	Where it lands
+$config.npcDetectionLitSpotEnabled.help	Someone near the patch your beam lights on a wall or the floor notices it.
+$config.npcDetectionLitSpotSoundLevel	Where it lands: how alarming
+$config.npcDetectionLitSpotSoundLevel.help	How alarming the lit patch is, as loud as a sound of that level. 0 is none.
+$config.npcDetectionSpottedEventLevel	Instant spot at
+$config.npcDetectionSpottedEventLevel.help	How strong a hit on a hostile facing you has to be, on the scale of In the beam: how alarming, for it to spot you at once and come straight at you.
+$config.npcDetectionLightLevelEnabled	The light shows you
+$config.npcDetectionLightLevelEnabled.help	Your beam on someone makes you visible to everyone, not only heard.
+$config.npcDetectionLightLevelBaseline	Lit while on
+$config.npcDetectionLightLevelBaseline.help	How lit you look for having the light on at all. Keep it below Lit by a weak hit.
+$config.npcDetectionLightLevelMin	Lit by a weak hit
+$config.npcDetectionLightLevelMin.help	How lit a weak or far hit makes you look: 20 to 40 is a dim room, 150 a street light, 400 a bright room.
+$config.npcDetectionLightLevelMax	Lit by a close hit
+$config.npcDetectionLightLevelMax.help	How lit a hit at point blank makes you look.
+$config.npcDetectionLightLevelCurve	Brighten curve
+$config.npcDetectionLightLevelCurve.help	How fast you brighten as the beam comes closer: 1 is even, more stays dim until it is close.
+$config.npcDetectionLightLevelDecayMs	Fade out
+$config.npcDetectionLightLevelDecayMs.help	How long you stay lit after the beam leaves, in milliseconds, so a sweep does not flicker.

@@ -2,7 +2,7 @@
   "minSchemaVersion": 1,
   "modName": "ImmersiveFlashlightVR",
   "displayName": "Immersive Flashlight VR",
-  "help": "The Pip-Boy light on your head, in your hands or on your weapon: its beams, and the gestures that move it.",
+  "help": "$config.help",
   "category": "VR",
   "specVersion": 1,
   "f4sePluginRequirements": ["ImmersiveFlashlightVR"],
@@ -18,16 +18,16 @@
   "applies": "live",
   "sharedPresetLists": {
     "beams": [
-      { "rgb": [220, 232, 255], "text": "Cool white" },
-      { "rgb": [240, 230, 225], "text": "Mostly white" },
-      { "rgb": [235, 224, 190], "text": "Warm white" },
-      { "rgb": [255, 200, 150], "text": "Warm dim" },
-      { "rgb": [255, 176, 64], "text": "Amber" },
-      { "rgb": [255, 210, 210], "text": "Red" },
-      { "rgb": [210, 255, 210], "text": "Green" },
-      { "rgb": [190, 190, 255], "text": "Blue" },
-      { "rgb": [190, 100, 255], "text": "Purple" },
-      { "rgb": [120, 50, 255], "text": "UV" }
+      { "rgb": [220, 232, 255], "text": "$config.beams.coolWhite" },
+      { "rgb": [240, 230, 225], "text": "$config.beams.mostlyWhite" },
+      { "rgb": [235, 224, 190], "text": "$config.beams.warmWhite" },
+      { "rgb": [255, 200, 150], "text": "$config.beams.warmDim" },
+      { "rgb": [255, 176, 64], "text": "$config.beams.amber" },
+      { "rgb": [255, 210, 210], "text": "$config.beams.red" },
+      { "rgb": [210, 255, 210], "text": "$config.beams.green" },
+      { "rgb": [190, 190, 255], "text": "$config.beams.blue" },
+      { "rgb": [190, 100, 255], "text": "$config.beams.purple" },
+      { "rgb": [120, 50, 255], "text": "$config.beams.uv" }
     ]
   },
   "content": [
@@ -38,29 +38,29 @@
     },
     {
       "type": "text",
-      "text": "<font color='#AAAAAA' size=13>Version: {clientState:modVersion}</font>",
+      "text": "$config.version",
       "html": true
     },
     {
       "type": "section",
-      "text": "About",
+      "text": "$config.section.about",
       "content": [
         {
           "type": "text",
-          "text": "A VR replacement for the Pip-Boy flashlight that you handle like a real one: grab it off your belt, hold it in either hand, bring it to your head, or mount it on your weapon. Put it back on your belt to turn it off. Each place has its own beam, and changes apply live."
+          "text": "$config.about"
         }
       ]
     },
     { "type": "spacer" },
     {
       "type": "section",
-      "text": "Help",
+      "text": "$config.section.help",
       "content": [
         {
           "type": "button",
-          "text": "Immersive Flashlight wiki",
-          "help": "Opens the Immersive Flashlight wiki in your browser. Take off the headset to read it on your monitor.",
-          "buttonText": "Open",
+          "text": "$config.wiki",
+          "help": "$config.wiki.help",
+          "buttonText": "$config.button.open",
           "action": {
             "type": "OpenURL",
             "url": "https://github.com/ArthurHub/F4VR-ImmersiveFlashlight/blob/main/docs/README.md"
@@ -70,47 +70,47 @@
 
         {
           "type": "text",
-          "text": "<font color='#10FA78'>Flashlight positions:</font> Your flashlight can be in either hand, on your weapon, or on your head (with or without Power Armor). Its location is remembered separately inside and outside Power Armor.",
+          "text": "$config.guide.positions",
           "html": true
         },
         {
           "type": "text",
-          "text": "<font color='#10FA78'>How to interact:</font> Move your hand near a flashlight interaction point. You'll feel a brief haptic tick when you're in range. Tap the trigger to interact.",
+          "text": "$config.guide.interact",
           "html": true
         },
         {
           "type": "text",
-          "text": "<font color='#10FA78'>Belt flashlight:</font> Reach for the flashlight on your belt and tap the trigger to take it into your hand. Return it to your belt to turn it off.",
+          "text": "$config.guide.belt",
           "html": true
         },
         {
           "type": "text",
-          "text": "<font color='#10FA78'>Head flashlight:</font> Bring your offhand near your head and tap the trigger to activate the head-mounted light directly, without first taking it into your hand.",
+          "text": "$config.guide.head",
           "html": true
         },
         {
           "type": "text",
-          "text": "<font color='#10FA78'>Transfer the light:</font> Bring your offhand near your primary hand and tap the trigger to move the light between hands or onto your weapon. Where it moves depends on its current position and whether you're holding a weapon.",
+          "text": "$config.guide.transfer",
           "html": true
         },
         {
           "type": "text",
-          "text": "<font color='#10FA78'>Automatic switching:</font> A light in your primary hand moves onto your gun when drawn, and turns off for melee weapons. A light in your offhand moves onto the gun when gripping it two-handed.",
+          "text": "$config.guide.autoSwitch",
           "html": true
         },
         {
           "type": "text",
-          "text": "<font color='#10FA78'>Beam settings:</font> Each flashlight position has its own beam settings. Customize them independently on the Beam page.",
+          "text": "$config.guide.beam",
           "html": true
         },
         {
           "type": "text",
-          "text": "<font color='#10FA78'>Requirements:</font> By default, mounting the light on your head requires a helmet or hard hat. Some weapon mods require a visible flashlight attachment to mount the light on a gun. Both restrictions can be changed on the General page.",
+          "text": "$config.guide.requirements",
           "html": true
         },
         {
           "type": "text",
-          "text": "<font color='#10FA78'>Enemy awareness:</font> Hostile NPCs may investigate when caught in your beam or near an area it illuminates. Configure this behavior on the Advanced page.",
+          "text": "$config.guide.enemies",
           "html": true
         }
       ]
@@ -118,21 +118,21 @@
     { "type": "spacer" },
     {
       "type": "section",
-      "text": "Developer",
+      "text": "$config.section.developer",
       "isCollapsible": true,
       "collapsed": true,
       "content": [
         {
           "type": "stepper",
           "valueType": "int",
-          "text": "Log level",
-          "help": "How much the mod writes to its log.",
+          "text": "$config.logLevel",
+          "help": "$config.logLevel.help",
           "default": 2,
           "valueOptions": {
             "options": [
-              { "value": 2, "text": "Info", "help": "The basic log." },
-              { "value": 1, "text": "Debug", "help": "More logs, to find a problem." },
-              { "value": 0, "text": "Trace", "help": "A lot of logs, every frame. Slows the game." }
+              { "value": 2, "text": "$config.logLevel.info", "help": "$config.logLevel.info.help" },
+              { "value": 1, "text": "$config.logLevel.debug", "help": "$config.logLevel.debug.help" },
+              { "value": 0, "text": "$config.logLevel.trace", "help": "$config.logLevel.trace.help" }
             ]
           },
           "storage": { "path": ["Debug", "iLogLevel"] }
@@ -140,24 +140,24 @@
         {
           "type": "switcher",
           "valueType": "bool",
-          "text": "Debug draw",
-          "help": "Draws the mod's debug overlay in the world: what the NPCs around you see of the beam.",
+          "text": "$config.debugDrawEnabled",
+          "help": "$config.debugDrawEnabled.help",
           "default": false,
           "storage": { "path": ["Debug", "bDebugDrawEnabled"] }
         },
         {
           "type": "switcher",
           "valueType": "bool",
-          "text": "VR UI dev layout",
-          "help": "Tunes the placement of the in-world UI through a dev layout file while the game runs.",
+          "text": "$config.vruiDevLayout",
+          "help": "$config.vruiDevLayout.help",
           "default": false,
           "storage": { "path": ["Debug", "bVRUIDevLayout"] }
         },
         {
           "type": "button",
-          "text": "Dev layout file",
-          "help": "Opens the dev layout file on your desktop. Take off the headset to edit it; a saved edit shows in the game at once.",
-          "buttonText": "Open",
+          "text": "$config.devLayoutFile",
+          "help": "$config.devLayoutFile.help",
+          "buttonText": "$config.button.open",
           "icon": "window",
           "action": {
             "type": "CallNativeFunction",
@@ -170,55 +170,55 @@
   ],
   "pages": [
     {
-      "pageDisplayName": "General",
-      "help": "Where the light is, its shadows, and what the flashlight needs.",
+      "pageDisplayName": "$config.page.general",
+      "help": "$config.page.general.help",
       "content": [
         {
           "type": "section",
-          "text": "Current Location",
+          "text": "$config.section.currentLocation",
           "content": [
             {
               "type": "dropdown",
               "valueType": "int",
-              "text": "Location on body",
-              "help": "Where the light is out of power armor. Moving it with your hands sets it too.",
+              "text": "$config.flashlightLocation",
+              "help": "$config.flashlightLocation.help",
               "default": 1,
-              "valueOptions": { "options": ["Head", "Offhand", "Primary hand"] },
+              "valueOptions": { "options": ["$config.label.head", "$config.label.offhand", "$config.label.primaryHand"] },
               "storage": { "path": ["ImmersiveFlashlightVR", "iFlashlightLocation"] }
             },
             {
               "type": "dropdown",
               "valueType": "int",
-              "text": "Location in power armor",
-              "help": "Where the light is in power armor, kept apart from the one out of it. On the head it is the helmet's lamp.",
+              "text": "$config.flashlightLocationInPA",
+              "help": "$config.flashlightLocationInPA.help",
               "default": 0,
-              "valueOptions": { "options": ["Head", "Offhand", "Primary hand"] },
+              "valueOptions": { "options": ["$config.label.head", "$config.label.offhand", "$config.label.primaryHand"] },
               "storage": { "path": ["ImmersiveFlashlightVR", "iFlashlightLocationInPA"] }
             }
           ]
         },
         {
           "type": "section",
-          "text": "Light",
+          "text": "$config.label.light",
           "content": [
             {
               "type": "dropdown",
               "valueType": "string",
               "id": "shadows",
-              "text": "Shadows",
-              "help": "Whether the beam casts shadows. Shadows cost some performance.",
+              "text": "$config.shadows",
+              "help": "$config.shadows.help",
               "default": "0000010000100001",
               "valueOptions": {
                 "options": [
-                  { "value": "0000010000100001", "text": "On", "help": "The beam casts shadows." },
-                  { "value": "0100000000100001", "text": "Off", "help": "No shadows, for more performance." }
+                  { "value": "0000010000100001", "text": "$config.shadows.on", "help": "$config.shadows.on.help" },
+                  { "value": "0100000000100001", "text": "$config.shadows.off", "help": "$config.shadows.off.help" }
                 ]
               },
               "storage": { "path": ["ImmersiveFlashlightVR", "sFlashlightFlagsBitmask"] }
             },
             {
               "type": "text",
-              "text": "<font color='#FFBF33'>WARNING: The game's Shadow Quality is below High</font>, which may break the beam's shadows. Set it to HIGH in the game's Settings > Performance, or turn flashlight shadows off.",
+              "text": "$config.warning.shadowQuality",
               "html": true,
               "visibleWhen": {
                 "all": [
@@ -231,8 +231,8 @@
               "type": "switcher",
               "valueType": "bool",
               "id": "warnAboutFPSStabilizerMod",
-              "text": "Warn about VR FPS Stabilizer",
-              "help": "Shows a warning when VR FPS Stabilizer is installed, as it lowers the game's shadow quality while you play, which breaks the beam's shadows.",
+              "text": "$config.warnAboutFPSStabilizerMod",
+              "help": "$config.warnAboutFPSStabilizerMod.help",
               "default": true,
               "visibleWhen": {
                 "all": [{ "f4sePlugin": "VRFPSStabilizerFallout" }, { "setting": "shadows", "equals": "0000010000100001" }]
@@ -241,7 +241,7 @@
             },
             {
               "type": "text",
-              "text": "<font color='#FFBF33'>WARNING: VR FPS Stabilizer is installed</font> - it lowers the game's shadow quality while you play, which may break the beam's shadows. Turn flashlight shadows off, or remove it.",
+              "text": "$config.warning.fpsStabilizer",
               "html": true,
               "visibleWhen": {
                 "all": [
@@ -254,16 +254,16 @@
             {
               "type": "switcher",
               "valueType": "bool",
-              "text": "Keep light on when opening Pip-Boy",
-              "help": "Keeps the light on while the Pip-Boy is open. When off, the light goes off while the Pip-Boy is open, as in the base game.",
+              "text": "$config.keepFlashlightOnInPipboy",
+              "help": "$config.keepFlashlightOnInPipboy.help",
               "default": true,
               "storage": { "path": ["ImmersiveFlashlightVR", "bKeepFlashlightOnInPipboy"] }
             },
             {
               "type": "switcher",
               "valueType": "bool",
-              "text": "Disable the game's flashlight toggle",
-              "help": "Turns off the game's own flashlight toggle (offhand trigger long-press), so only this mod's gestures turn the light on and off.",
+              "text": "$config.disableVanillaFlashlightToggle",
+              "help": "$config.disableVanillaFlashlightToggle.help",
               "default": false,
               "storage": { "path": ["ImmersiveFlashlightVR", "bDisableVanillaFlashlightToggle"] }
             }
@@ -271,13 +271,13 @@
         },
         {
           "type": "section",
-          "text": "Features",
+          "text": "$config.section.features",
           "content": [
             {
               "type": "switcher",
               "valueType": "bool",
-              "text": "Grab flashlight from the body",
-              "help": "A flashlight hangs on your belt while it isn't in your hand: reach for it to take the light, or put it back to turn it off. Off, there is no model and no grab.",
+              "text": "$config.showFlashlightOnBody",
+              "help": "$config.showFlashlightOnBody.help",
               "default": true,
               "id": "showOnBody",
               "storage": { "path": ["ImFl_BodyStow", "bShowFlashlightOnBody"] }
@@ -285,14 +285,14 @@
             {
               "type": "dropdown",
               "valueType": "int",
-              "text": "Require headgear for flashlight on head",
-              "help": "What you need on your head for the light to go there, out of power armor. Without it the head light is not allowed.",
+              "text": "$config.flashlightHeadgearRequirement",
+              "help": "$config.flashlightHeadgearRequirement.help",
               "default": 2,
               "valueOptions": {
                 "options": [
-                  { "value": 0, "text": "Not required", "help": "The light can always go on the head." },
-                  { "value": 1, "text": "Any headgear", "help": "Anything in the head slot." },
-                  { "value": 2, "text": "Helmets only", "help": "Helmets and hard hats, not soft hats." }
+                  { "value": 0, "text": "$config.label.notRequired", "help": "$config.flashlightHeadgearRequirement.notRequired.help" },
+                  { "value": 1, "text": "$config.flashlightHeadgearRequirement.anyHeadgear", "help": "$config.flashlightHeadgearRequirement.anyHeadgear.help" },
+                  { "value": 2, "text": "$config.flashlightHeadgearRequirement.helmetsOnly", "help": "$config.flashlightHeadgearRequirement.helmetsOnly.help" }
                 ]
               },
               "storage": { "path": ["ImFl_HeadgearRestriction", "iFlashlightHeadgearRequirement"] }
@@ -300,17 +300,17 @@
             {
               "type": "dropdown",
               "valueType": "int",
-              "text": "Require a flashlight on the weapon",
-              "help": "Whether the light goes on a weapon only when the weapon has a flashlight model. Without one the light on weapon is not allowed.",
+              "text": "$config.weaponFlashlightMeshRequired",
+              "help": "$config.weaponFlashlightMeshRequired.help",
               "default": 2,
               "valueOptions": {
                 "options": [
-                  { "value": 0, "text": "Not required", "help": "The light can always go on the weapon." },
-                  { "value": 1, "text": "Required", "help": "Only a weapon with a flashlight model." },
+                  { "value": 0, "text": "$config.label.notRequired", "help": "$config.weaponFlashlightMeshRequired.notRequired.help" },
+                  { "value": 1, "text": "$config.weaponFlashlightMeshRequired.required", "help": "$config.weaponFlashlightMeshRequired.required.help" },
                   {
                     "value": 2,
-                    "text": "Required with a weapon mod",
-                    "help": "Only a weapon with a flashlight model, while VRCP DOOM Merged or Tactical Weapon Mods is installed."
+                    "text": "$config.weaponFlashlightMeshRequired.requiredWithAWeaponMod",
+                    "help": "$config.weaponFlashlightMeshRequired.requiredWithAWeaponMod.help"
                   }
                 ]
               },
@@ -319,32 +319,32 @@
             },
             {
               "type": "text",
-              "text": "Supported weapon flashlight mod detected: VRCP DOOM Merged.",
+              "text": "$config.weaponMod.doom",
               "visibleWhen": { "plugin": "VRCP_DOOMMerged.esp" }
             },
             {
               "type": "text",
-              "text": "Supported weapon flashlight mod detected: Tactical Weapon Mods.",
+              "text": "$config.weaponMod.tactical",
               "visibleWhen": { "plugin": "TacticalMods.esp" }
             },
             {
               "type": "text",
-              "text": "No supported weapon flashlight mod detected. \"Not required\" and \"Required with a weapon mod\" let the light go on any weapon, and \"Required\" keeps it off every weapon without a flashlight model.",
+              "text": "$config.weaponMod.none",
               "visibleWhen": { "all": [{ "not": { "plugin": "VRCP_DOOMMerged.esp" } }, { "not": { "plugin": "TacticalMods.esp" } }] }
             },
             {
               "type": "switcher",
               "valueType": "bool",
-              "text": "Move the light when its place isn't allowed",
-              "help": "When a requirement rules out where the light is, it moves to the next free place: your head, a free hand, then the weapon, and returns once its place is allowed again. When off, the light turns off instead.",
+              "text": "$config.restrictionFallback",
+              "help": "$config.restrictionFallback.help",
               "default": true,
               "storage": { "path": ["ImmersiveFlashlightVR", "bRestrictionFallback"] }
             },
             {
               "type": "switcher",
               "valueType": "bool",
-              "text": "Enemies detect player light",
-              "help": "Enemies your beam reaches, or who see where it lands, notice the light and come looking for its source. Fine-tune it on the Advanced page.",
+              "text": "$config.npcDetectionEnabled",
+              "help": "$config.npcDetectionEnabled.help",
               "default": true,
               "id": "npcDetection",
               "storage": { "path": ["ImFl_NpcDetection", "bNpcDetectionEnabled"] }
@@ -354,14 +354,14 @@
       ]
     },
     {
-      "pageDisplayName": "Beam",
-      "help": "How the beam looks in each place the light can be.",
+      "pageDisplayName": "$config.page.beam",
+      "help": "$config.page.beam.help",
       "content": [
         {
           "type": "button",
-          "text": "Tune the beams in the world",
-          "help": "Opens Immersive Flashlight's beam tuning on your hand: switch the light between its places and tune each beam while you see it.",
-          "buttonText": "Tune",
+          "text": "$config.openBeam",
+          "help": "$config.openBeam.help",
+          "buttonText": "$config.button.tune",
           "style": "important",
           "icon": "hand",
           "action": {
@@ -371,13 +371,13 @@
         },
         {
           "type": "section",
-          "text": "Head",
+          "text": "$config.label.head",
           "content": [
             {
               "type": "slider",
               "valueType": "float",
-              "text": "Intensity",
-              "help": "How bright the beam is on the head.",
+              "text": "$config.label.intensity",
+              "help": "$config.flashlightOnHeadFade.help",
               "default": 1.1,
               "valueOptions": { "min": 0.2, "max": 4.0, "step": 0.1 },
               "storage": { "path": ["ImmersiveFlashlightVR", "fFlashlightOnHeadFade"] }
@@ -385,8 +385,8 @@
             {
               "type": "slider",
               "valueType": "int",
-              "text": "Distance",
-              "help": "How far the beam lights things on the head, in game units.",
+              "text": "$config.label.distance",
+              "help": "$config.flashlightOnHeadRadius.help",
               "default": 2000,
               "valueOptions": { "min": 1000, "max": 10000, "step": 200 },
               "storage": { "path": ["ImmersiveFlashlightVR", "iFlashlightOnHeadRadius"] }
@@ -394,16 +394,16 @@
             {
               "type": "slider",
               "valueType": "float",
-              "text": "Spread",
-              "help": "How wide the beam is on the head, in degrees.",
+              "text": "$config.label.spread",
+              "help": "$config.flashlightOnHeadFov.help",
               "default": 90.0,
               "valueOptions": { "min": 5.0, "max": 150.0, "step": 5.0 },
               "storage": { "path": ["ImmersiveFlashlightVR", "fFlashlightOnHeadFov"] }
             },
             {
               "type": "cf.color",
-              "text": "Color",
-              "help": "The color of the light on the head.",
+              "text": "$config.label.color",
+              "help": "$config.flashlightOnHeadColor.help",
               "default": { "rgb": [235, 224, 190] },
               "valueOptions": { "alpha": false, "sharedPresets": "beams" },
               "storage": { "path": ["ImmersiveFlashlightVR", "cFlashlightOnHeadColor"] }
@@ -411,22 +411,22 @@
             {
               "type": "dropdown",
               "valueType": "string",
-              "text": "Gobo",
-              "help": "The texture that shapes the beam on the head: its rings, its edge and how it falls off.",
+              "text": "$config.label.gobo",
+              "help": "$config.flashlightOnHeadGoboPath.help",
               "default": "data\\Textures\\ImmersiveFlashlightVR\\Gobos\\6_Incandescent.DDS",
               "valueOptions": { "listFromFolder": { "path": "Textures/ImmersiveFlashlightVR/Gobos", "mask": "*.dds" } },
               "storage": { "path": ["ImmersiveFlashlightVR", "sFlashlightOnHeadGoboPath"] }
             },
             {
               "type": "section",
-              "text": "Position",
+              "text": "$config.label.position",
               "isCollapsible": true,
               "collapsed": true,
               "content": [
                 {
                   "type": "cf.transform",
-                  "text": "Light",
-                  "help": "Where the light sits on the head, and where it points, relative to your head.",
+                  "text": "$config.label.light",
+                  "help": "$config.flashlightOnHeadTransform.help",
                   "default": { "pos": [0.0, 0.0, 0.0], "rot": [0.0, -5.0, 0.0], "scale": 1.0 },
                   "valueOptions": { "position": { "min": -20, "max": 20, "step": 0.01 }, "scale": false },
                   "storage": { "path": ["ImmersiveFlashlightVR", "tFlashlightOnHeadTransform"] }
@@ -437,13 +437,13 @@
         },
         {
           "type": "section",
-          "text": "Head in power armor",
+          "text": "$config.section.headInPowerArmor",
           "content": [
             {
               "type": "slider",
               "valueType": "float",
-              "text": "Intensity",
-              "help": "How bright the beam is on the power armor helmet.",
+              "text": "$config.label.intensity",
+              "help": "$config.flashlightOnPAHeadFade.help",
               "default": 1.3,
               "valueOptions": { "min": 0.2, "max": 4.0, "step": 0.1 },
               "storage": { "path": ["ImmersiveFlashlightVR", "fFlashlightOnPAHeadFade"] }
@@ -451,8 +451,8 @@
             {
               "type": "slider",
               "valueType": "int",
-              "text": "Distance",
-              "help": "How far the beam lights things on the power armor helmet, in game units.",
+              "text": "$config.label.distance",
+              "help": "$config.flashlightOnPAHeadRadius.help",
               "default": 5000,
               "valueOptions": { "min": 1000, "max": 10000, "step": 200 },
               "storage": { "path": ["ImmersiveFlashlightVR", "iFlashlightOnPAHeadRadius"] }
@@ -460,16 +460,16 @@
             {
               "type": "slider",
               "valueType": "float",
-              "text": "Spread",
-              "help": "How wide the beam is on the power armor helmet, in degrees.",
+              "text": "$config.label.spread",
+              "help": "$config.flashlightOnPAHeadFov.help",
               "default": 90.0,
               "valueOptions": { "min": 5.0, "max": 150.0, "step": 5.0 },
               "storage": { "path": ["ImmersiveFlashlightVR", "fFlashlightOnPAHeadFov"] }
             },
             {
               "type": "cf.color",
-              "text": "Color",
-              "help": "The color of the light on the power armor helmet.",
+              "text": "$config.label.color",
+              "help": "$config.flashlightOnPAHeadColor.help",
               "default": { "rgb": [235, 224, 190] },
               "valueOptions": { "alpha": false, "sharedPresets": "beams" },
               "storage": { "path": ["ImmersiveFlashlightVR", "cFlashlightOnPAHeadColor"] }
@@ -477,22 +477,22 @@
             {
               "type": "dropdown",
               "valueType": "string",
-              "text": "Gobo",
-              "help": "The texture that shapes the beam on the power armor helmet: its rings, its edge and how it falls off.",
+              "text": "$config.label.gobo",
+              "help": "$config.flashlightOnPAHeadGoboPath.help",
               "default": "data\\Textures\\ImmersiveFlashlightVR\\Gobos\\5_F4_PA_Bright.DDS",
               "valueOptions": { "listFromFolder": { "path": "Textures/ImmersiveFlashlightVR/Gobos", "mask": "*.dds" } },
               "storage": { "path": ["ImmersiveFlashlightVR", "sFlashlightOnPAHeadGoboPath"] }
             },
             {
               "type": "section",
-              "text": "Position",
+              "text": "$config.label.position",
               "isCollapsible": true,
               "collapsed": true,
               "content": [
                 {
                   "type": "cf.transform",
-                  "text": "Light",
-                  "help": "Where the light sits on the power armor helmet, and where it points, relative to the helmet.",
+                  "text": "$config.label.light",
+                  "help": "$config.flashlightOnPAHeadTransform.help",
                   "default": { "pos": [0.0, 0.0, 0.0], "rot": [0.0, -5.0, 0.0], "scale": 1.0 },
                   "valueOptions": { "position": { "min": -20, "max": 20, "step": 0.01 }, "scale": false },
                   "storage": { "path": ["ImmersiveFlashlightVR", "tFlashlightOnPAHeadTransform"] }
@@ -503,13 +503,13 @@
         },
         {
           "type": "section",
-          "text": "In hand",
+          "text": "$config.section.inHand",
           "content": [
             {
               "type": "slider",
               "valueType": "float",
-              "text": "Intensity",
-              "help": "How bright the beam is in either hand.",
+              "text": "$config.label.intensity",
+              "help": "$config.flashlightInHandFade.help",
               "default": 1.4,
               "valueOptions": { "min": 0.2, "max": 4.0, "step": 0.1 },
               "storage": { "path": ["ImmersiveFlashlightVR", "fFlashlightInHandFade"] }
@@ -517,8 +517,8 @@
             {
               "type": "slider",
               "valueType": "int",
-              "text": "Distance",
-              "help": "How far the beam lights things in either hand, in game units.",
+              "text": "$config.label.distance",
+              "help": "$config.flashlightInHandRadius.help",
               "default": 7000,
               "valueOptions": { "min": 1000, "max": 10000, "step": 200 },
               "storage": { "path": ["ImmersiveFlashlightVR", "iFlashlightInHandRadius"] }
@@ -526,16 +526,16 @@
             {
               "type": "slider",
               "valueType": "float",
-              "text": "Spread",
-              "help": "How wide the beam is in either hand, in degrees.",
+              "text": "$config.label.spread",
+              "help": "$config.flashlightInHandFov.help",
               "default": 60.0,
               "valueOptions": { "min": 5.0, "max": 150.0, "step": 5.0 },
               "storage": { "path": ["ImmersiveFlashlightVR", "fFlashlightInHandFov"] }
             },
             {
               "type": "cf.color",
-              "text": "Color",
-              "help": "The color of the light in either hand.",
+              "text": "$config.label.color",
+              "help": "$config.flashlightInHandColor.help",
               "default": { "rgb": [240, 230, 225] },
               "valueOptions": { "alpha": false, "sharedPresets": "beams" },
               "storage": { "path": ["ImmersiveFlashlightVR", "cFlashlightInHandColor"] }
@@ -543,8 +543,8 @@
             {
               "type": "dropdown",
               "valueType": "string",
-              "text": "Gobo",
-              "help": "The texture that shapes the beam in either hand: its rings, its edge and how it falls off.",
+              "text": "$config.label.gobo",
+              "help": "$config.flashlightInHandGoboPath.help",
               "default": "data\\Textures\\ImmersiveFlashlightVR\\Gobos\\6_Incandescent.DDS",
               "valueOptions": { "listFromFolder": { "path": "Textures/ImmersiveFlashlightVR/Gobos", "mask": "*.dds" } },
               "storage": { "path": ["ImmersiveFlashlightVR", "sFlashlightInHandGoboPath"] }
@@ -553,13 +553,13 @@
         },
         {
           "type": "section",
-          "text": "On weapon",
+          "text": "$config.section.onWeapon",
           "content": [
             {
               "type": "slider",
               "valueType": "float",
-              "text": "Intensity",
-              "help": "How bright the beam is on the weapon.",
+              "text": "$config.label.intensity",
+              "help": "$config.flashlightOnWeaponFade.help",
               "default": 1.8,
               "valueOptions": { "min": 0.2, "max": 4.0, "step": 0.1 },
               "storage": { "path": ["ImmersiveFlashlightVR", "fFlashlightOnWeaponFade"] }
@@ -567,8 +567,8 @@
             {
               "type": "slider",
               "valueType": "int",
-              "text": "Distance",
-              "help": "How far the beam lights things on the weapon, in game units.",
+              "text": "$config.label.distance",
+              "help": "$config.flashlightOnWeaponRadius.help",
               "default": 3500,
               "valueOptions": { "min": 1000, "max": 10000, "step": 200 },
               "storage": { "path": ["ImmersiveFlashlightVR", "iFlashlightOnWeaponRadius"] }
@@ -576,16 +576,16 @@
             {
               "type": "slider",
               "valueType": "float",
-              "text": "Spread",
-              "help": "How wide the beam is on the weapon, in degrees.",
+              "text": "$config.label.spread",
+              "help": "$config.flashlightOnWeaponFov.help",
               "default": 45.0,
               "valueOptions": { "min": 5.0, "max": 150.0, "step": 5.0 },
               "storage": { "path": ["ImmersiveFlashlightVR", "fFlashlightOnWeaponFov"] }
             },
             {
               "type": "cf.color",
-              "text": "Color",
-              "help": "The color of the light on the weapon.",
+              "text": "$config.label.color",
+              "help": "$config.flashlightOnWeaponColor.help",
               "default": { "rgb": [255, 255, 255] },
               "valueOptions": { "alpha": false, "sharedPresets": "beams" },
               "storage": { "path": ["ImmersiveFlashlightVR", "cFlashlightOnWeaponColor"] }
@@ -593,8 +593,8 @@
             {
               "type": "dropdown",
               "valueType": "string",
-              "text": "Gobo",
-              "help": "The texture that shapes the beam on the weapon: its rings, its edge and how it falls off.",
+              "text": "$config.label.gobo",
+              "help": "$config.flashlightOnWeaponGoboPath.help",
               "default": "data\\Textures\\ImmersiveFlashlightVR\\Gobos\\4_F4_PA_Dim.DDS",
               "valueOptions": { "listFromFolder": { "path": "Textures/ImmersiveFlashlightVR/Gobos", "mask": "*.dds" } },
               "storage": { "path": ["ImmersiveFlashlightVR", "sFlashlightOnWeaponGoboPath"] }
@@ -603,16 +603,16 @@
         },
         {
           "type": "section",
-          "text": "All beams",
-          "help": "What every beam shares: where it starts to light, and the visible beam of a hand or weapon flashlight.",
+          "text": "$config.section.allBeams",
+          "help": "$config.section.allBeams.help",
           "isCollapsible": true,
           "collapsed": true,
           "content": [
             {
               "type": "slider",
               "valueType": "float",
-              "text": "Near distance",
-              "help": "How near the light starts to light things and cast shadows. It keeps your own hands, head and gear from casting shadows.",
+              "text": "$config.flashlightNearDistance",
+              "help": "$config.flashlightNearDistance.help",
               "default": 20.0,
               "valueOptions": { "min": 0.0, "max": 100.0, "step": 1.0 },
               "storage": { "path": ["ImmersiveFlashlightVR", "fFlashlightNearDistance"] }
@@ -620,8 +620,8 @@
             {
               "type": "slider",
               "valueType": "float",
-              "text": "Glow base",
-              "help": "How bright the visible beam from the flashlight's lens is at any intensity. With Glow by intensity at 0 too, there is no visible beam.",
+              "text": "$config.beamGlowBaseIntensity",
+              "help": "$config.beamGlowBaseIntensity.help",
               "default": 0.2,
               "valueOptions": { "min": 0.0, "max": 1.0, "step": 0.01 },
               "storage": { "path": ["ImFl_BeamGlow", "fBeamGlowBaseIntensity"] }
@@ -629,8 +629,8 @@
             {
               "type": "slider",
               "valueType": "float",
-              "text": "Glow by intensity",
-              "help": "How much brighter the visible beam gets with the beam's intensity.",
+              "text": "$config.beamGlowIntensity",
+              "help": "$config.beamGlowIntensity.help",
               "default": 0.15,
               "valueOptions": { "min": 0.0, "max": 1.0, "step": 0.01 },
               "storage": { "path": ["ImFl_BeamGlow", "fBeamGlowIntensity"] }
@@ -638,8 +638,8 @@
             {
               "type": "slider",
               "valueType": "float",
-              "text": "Glow narrower by",
-              "help": "How many degrees narrower the visible beam is than the beam's spread, as the gobo darkens the beam's edge.",
+              "text": "$config.beamGlowFovOffset",
+              "help": "$config.beamGlowFovOffset.help",
               "default": 5.0,
               "valueOptions": { "min": 0.0, "max": 30.0, "step": 1.0 },
               "storage": { "path": ["ImFl_BeamGlow", "fBeamGlowFovOffset"] }
@@ -649,25 +649,28 @@
       ]
     },
     {
-      "pageDisplayName": "Gestures",
-      "help": "Where you reach to take, move and turn the light on and off, and the buttons that do it.",
+      "pageDisplayName": "$config.page.gestures",
+      "help": "$config.page.gestures.help",
       "content": [
         {
           "type": "switcher",
           "valueType": "bool",
-          "text": "Show all activation spheres",
-          "help": "Shows every gesture's zone at its true size, to see where to reach while you tune them.",
+          "text": "$config.showAllActivationSpheres",
+          "help": "$config.showAllActivationSpheres.help",
           "default": false,
           "storage": { "path": ["ImmersiveFlashlightVR", "bShowAllActivationSpheres"] }
         },
         {
           "type": "cf.activationSphere",
-          "text": "Body grab",
-          "help": "Reach a hand to the flashlight on your belt to take the light into that hand, or to put it back.",
+          "text": "$config.bodyActivationSphere",
+          "help": "$config.bodyActivationSphere.help",
           "storage": { "path": ["ImFl_BodyActivationSphere"] },
           "keys": {
-            "kPrimaryBinding": { "text": "Grab with the offhand", "default": { "hand": "offhand", "type": "tap", "button": "trigger", "suppress": true } },
-            "kSecondaryBinding": { "text": "Grab with the primary hand", "default": { "hand": "primary", "type": "tap", "button": "trigger", "suppress": true } },
+            "kPrimaryBinding": { "text": "$config.bodyActivationSphere.primaryBinding", "default": { "hand": "offhand", "type": "tap", "button": "trigger", "suppress": true } },
+            "kSecondaryBinding": {
+              "text": "$config.bodyActivationSphere.secondaryBinding",
+              "default": { "hand": "primary", "type": "tap", "button": "trigger", "suppress": true }
+            },
             "tZone": {
               "default": { "pos": [3.91, 7.11, 0.67], "scale": 20.0 },
               "valueOptions": { "position": { "step": 0.1 }, "rotation": false, "scale": { "min": 1, "max": 40, "step": 0.5 } }
@@ -691,12 +694,15 @@
         },
         {
           "type": "cf.activationSphere",
-          "text": "Head",
-          "help": "Bring the offhand to your head to put the light there, or to turn it off. Its zone is right in front of your eyes, so it shows no icons or sphere.",
+          "text": "$config.label.head",
+          "help": "$config.headActivationSphere.help",
           "storage": { "path": ["ImFl_HeadActivationSphere"] },
           "keys": {
-            "kPrimaryBinding": { "text": "Put on the head, or turn off", "default": { "hand": "offhand", "type": "tap", "button": "trigger", "suppress": true } },
-            "kSecondaryBinding": { "text": "Pull to the offhand", "default": { "hand": "offhand", "type": "longpress", "button": "trigger", "suppress": true } },
+            "kPrimaryBinding": { "text": "$config.headActivationSphere.primaryBinding", "default": { "hand": "offhand", "type": "tap", "button": "trigger", "suppress": true } },
+            "kSecondaryBinding": {
+              "text": "$config.headActivationSphere.secondaryBinding",
+              "default": { "hand": "offhand", "type": "longpress", "button": "trigger", "suppress": true }
+            },
             "tZone": {
               "default": { "pos": [0.28, 6.74, 4.15], "rot": [-1.09, -0.07, 3.86], "scale": 18.0 },
               "valueOptions": { "position": { "step": 0.1 }, "rotation": false, "scale": { "min": 1, "max": 40, "step": 0.5 } }
@@ -708,12 +714,18 @@
         },
         {
           "type": "cf.activationSphere",
-          "text": "Primary hand or weapon flashlight",
-          "help": "Bring the offhand to the primary hand, or to a weapon's flashlight, to move the light between them.",
+          "text": "$config.primaryHandActivationSphere",
+          "help": "$config.primaryHandActivationSphere.help",
           "storage": { "path": ["ImFl_PrimaryHandActivationSphere"] },
           "keys": {
-            "kPrimaryBinding": { "text": "Move between hands, or onto the weapon", "default": { "hand": "offhand", "type": "tap", "button": "trigger", "suppress": true } },
-            "kSecondaryBinding": { "text": "Pull from the weapon to the offhand", "default": { "hand": "offhand", "type": "longpress", "button": "trigger", "suppress": true } },
+            "kPrimaryBinding": {
+              "text": "$config.primaryHandActivationSphere.primaryBinding",
+              "default": { "hand": "offhand", "type": "tap", "button": "trigger", "suppress": true }
+            },
+            "kSecondaryBinding": {
+              "text": "$config.primaryHandActivationSphere.secondaryBinding",
+              "default": { "hand": "offhand", "type": "longpress", "button": "trigger", "suppress": true }
+            },
             "tZone": {
               "default": { "pos": [-2.5, -1.21, -1.02], "scale": 20.0 },
               "valueOptions": { "position": { "step": 0.1 }, "rotation": false, "scale": { "min": 1, "max": 40, "step": 0.5 } }
@@ -732,12 +744,12 @@
         },
         {
           "type": "section",
-          "text": "Two-handed weapon toggle",
+          "text": "$config.section.twoHandedWeaponToggle",
           "content": [
             {
               "type": "cf.inputBinding",
-              "text": "Toggle the weapon light",
-              "help": "Turns the light on/off when it's on the weapon and you hold the weapon with both hands.",
+              "text": "$config.toggleWeaponFlashlightTwoHandedBinding",
+              "help": "$config.toggleWeaponFlashlightTwoHandedBinding.help",
               "default": {
                 "hand": "offhand",
                 "type": "tap",
@@ -750,26 +762,26 @@
       ]
     },
     {
-      "pageDisplayName": "Advanced",
-      "help": "How the flashlight is held and placed, and how enemies notice its beam.",
+      "pageDisplayName": "$config.page.advanced",
+      "help": "$config.page.advanced.help",
       "content": [
         {
           "type": "section",
-          "text": "Grip",
+          "text": "$config.label.grip",
           "isCollapsible": true,
           "collapsed": true,
           "content": [
             {
               "type": "dropdown",
               "valueType": "int",
-              "text": "Grip",
-              "help": "How the hand holds the flashlight: forward like a torch, or overhand like an ice pick.",
+              "text": "$config.label.grip",
+              "help": "$config.flashlightGripMode.help",
               "default": 0,
               "valueOptions": {
                 "options": [
-                  { "value": 0, "text": "Auto", "help": "From how the controller is turned." },
-                  { "value": 1, "text": "Forward only" },
-                  { "value": 2, "text": "Overhand only" }
+                  { "value": 0, "text": "$config.flashlightGripMode.auto", "help": "$config.flashlightGripMode.auto.help" },
+                  { "value": 1, "text": "$config.flashlightGripMode.forwardOnly" },
+                  { "value": 2, "text": "$config.flashlightGripMode.overhandOnly" }
                 ]
               },
               "id": "gripMode",
@@ -778,8 +790,8 @@
             {
               "type": "slider",
               "valueType": "float",
-              "text": "Overhand from",
-              "help": "How far the controller is turned from upright, in degrees, for the grip to go overhand.",
+              "text": "$config.flashlightGripOverhandTiltDegrees",
+              "help": "$config.flashlightGripOverhandTiltDegrees.help",
               "default": 120.0,
               "valueOptions": { "min": 0.0, "max": 180.0, "step": 1.0 },
               "enabledWhen": { "setting": "gripMode", "equals": 0 },
@@ -788,8 +800,8 @@
             {
               "type": "slider",
               "valueType": "float",
-              "text": "Back to forward",
-              "help": "How many degrees less it is turned for the grip to go forward again. More is steadier, less is quicker.",
+              "text": "$config.flashlightGripHysteresisDegrees",
+              "help": "$config.flashlightGripHysteresisDegrees.help",
               "default": 60.0,
               "valueOptions": { "min": 0.0, "max": 120.0, "step": 1.0 },
               "enabledWhen": { "setting": "gripMode", "equals": 0 },
@@ -798,8 +810,8 @@
             {
               "type": "switcher",
               "valueType": "bool",
-              "text": "Fix reversed movement",
-              "help": "With movement by controller direction, holding the light in the offhand with the controller pointing back reverses your movement. This flips it so you move where the beam points. Only with movement by controller direction on in the game's settings.",
+              "text": "$config.flipReversedWandMovement",
+              "help": "$config.flipReversedWandMovement.help",
               "default": true,
               "enabledWhen": { "clientState": "wandDirectionalMovement", "equals": true },
               "storage": { "path": ["ImFl_HandMount", "bFlipReversedWandMovement"] }
@@ -808,23 +820,23 @@
         },
         {
           "type": "section",
-          "text": "Flashlight model",
+          "text": "$config.section.flashlightModel",
           "isCollapsible": true,
           "collapsed": true,
           "content": [
             {
               "type": "switcher",
               "valueType": "bool",
-              "text": "Show the model",
-              "help": "Shows a flashlight in your hand while the light is held.",
+              "text": "$config.showFlashlightMesh",
+              "help": "$config.showFlashlightMesh.help",
               "default": true,
               "id": "showMesh",
               "storage": { "path": ["ImFl_HandMount", "bShowFlashlightMesh"] }
             },
             {
               "type": "cf.transform",
-              "text": "Forward",
-              "help": "Where the flashlight sits in the hand, held forward. Set for the right hand, and mirrored on the left.",
+              "text": "$config.flashlightMeshTransform",
+              "help": "$config.flashlightMeshTransform.help",
               "default": { "pos": [7.0, -1.97, -2.16], "rot": [22.0, 0.0, 90.0], "scale": 1.3 },
               "valueOptions": { "position": { "min": -20, "max": 20, "step": 0.01 }, "scale": { "min": 0.5, "max": 3.0, "step": 0.05 } },
               "enabledWhen": { "setting": "showMesh", "equals": true },
@@ -832,8 +844,8 @@
             },
             {
               "type": "cf.transform",
-              "text": "Overhand",
-              "help": "Where the flashlight sits in the hand, held overhand. Set for the right hand, and mirrored on the left.",
+              "text": "$config.flashlightMeshTransformOverhand",
+              "help": "$config.flashlightMeshTransformOverhand.help",
               "default": { "pos": [6.72, -1.69, 1.0], "rot": [-90.0, 0.0, 0.0], "scale": 1.3 },
               "valueOptions": { "position": { "min": -20, "max": 20, "step": 0.01 }, "scale": { "min": 0.5, "max": 3.0, "step": 0.05 } },
               "enabledWhen": { "setting": "showMesh", "equals": true },
@@ -841,8 +853,8 @@
             },
             {
               "type": "cf.transform",
-              "text": "Forward in power armor",
-              "help": "Where the flashlight sits in the hand, held forward in power armor. Set for the right hand, and mirrored on the left.",
+              "text": "$config.flashlightMeshTransformPA",
+              "help": "$config.flashlightMeshTransformPA.help",
               "default": { "pos": [9.37, -5.86, -5.13], "rot": [20.72, 0.0, 90.0], "scale": 1.5 },
               "valueOptions": { "position": { "min": -20, "max": 20, "step": 0.01 }, "scale": { "min": 0.5, "max": 3.0, "step": 0.05 } },
               "enabledWhen": { "setting": "showMesh", "equals": true },
@@ -850,8 +862,8 @@
             },
             {
               "type": "cf.transform",
-              "text": "Overhand in power armor",
-              "help": "Where the flashlight sits in the hand, held overhand in power armor. Set for the right hand, and mirrored on the left.",
+              "text": "$config.flashlightMeshTransformOverhandPA",
+              "help": "$config.flashlightMeshTransformOverhandPA.help",
               "default": { "pos": [6.57, -5.47, 0.56], "rot": [-90.0, 0.0, 0.0], "scale": 1.5 },
               "valueOptions": { "position": { "min": -20, "max": 20, "step": 0.01 }, "scale": { "min": 0.5, "max": 3.0, "step": 0.05 } },
               "enabledWhen": { "setting": "showMesh", "equals": true },
@@ -861,40 +873,40 @@
         },
         {
           "type": "section",
-          "text": "Light in the hand",
-          "help": "Used while the flashlight model is not shown: with the model, the light leaves its lens.",
+          "text": "$config.section.lightInTheHand",
+          "help": "$config.section.lightInTheHand.help",
           "isCollapsible": true,
           "collapsed": true,
           "enabledWhen": { "setting": "showMesh", "equals": false },
           "content": [
             {
               "type": "cf.transform",
-              "text": "Offhand forward",
-              "help": "Where the light sits in the offhand, held forward, from the controller.",
+              "text": "$config.flashlightInOffhandTransform",
+              "help": "$config.flashlightInOffhandTransform.help",
               "default": { "pos": [4.76, -1.97, -5.04], "rot": [0.0, -40.0, -85.0], "scale": 1.0 },
               "valueOptions": { "position": { "min": -20, "max": 20, "step": 0.01 }, "scale": false },
               "storage": { "path": ["ImFl_HandMount", "tFlashlightInOffhandTransform"] }
             },
             {
               "type": "cf.transform",
-              "text": "Primary hand forward",
-              "help": "Where the light sits in the primary hand, held forward, from the controller.",
+              "text": "$config.flashlightInPrimaryHandTransform",
+              "help": "$config.flashlightInPrimaryHandTransform.help",
               "default": { "pos": [4.45, 0.58, -5.3], "rot": [0.0, -40.0, -95.0], "scale": 1.0 },
               "valueOptions": { "position": { "min": -20, "max": 20, "step": 0.01 }, "scale": false },
               "storage": { "path": ["ImFl_HandMount", "tFlashlightInPrimaryHandTransform"] }
             },
             {
               "type": "cf.transform",
-              "text": "Offhand overhand",
-              "help": "Where the light sits in the offhand, held overhand, from the controller.",
+              "text": "$config.flashlightInOffhandTransformOverhand",
+              "help": "$config.flashlightInOffhandTransformOverhand.help",
               "default": { "pos": [11.94, 1.31, -0.93], "rot": [-2.52, -34.47, 95.33], "scale": 1.0 },
               "valueOptions": { "position": { "min": -20, "max": 20, "step": 0.01 }, "scale": false },
               "storage": { "path": ["ImFl_HandMount", "tFlashlightInOffhandTransformOverhand"] }
             },
             {
               "type": "cf.transform",
-              "text": "Primary hand overhand",
-              "help": "Where the light sits in the primary hand, held overhand, from the controller.",
+              "text": "$config.flashlightInPrimaryHandTransformOverhand",
+              "help": "$config.flashlightInPrimaryHandTransformOverhand.help",
               "default": { "pos": [11.48, -0.51, 0.28], "rot": [-6.29, -35.57, 84.77], "scale": 1.0 },
               "valueOptions": { "position": { "min": -20, "max": 20, "step": 0.01 }, "scale": false },
               "storage": { "path": ["ImFl_HandMount", "tFlashlightInPrimaryHandTransformOverhand"] }
@@ -903,23 +915,23 @@
         },
         {
           "type": "section",
-          "text": "Body stow",
+          "text": "$config.section.bodyStow",
           "isCollapsible": true,
           "collapsed": true,
           "enabledWhen": { "setting": "showOnBody", "equals": true },
           "content": [
             {
               "type": "cf.transform",
-              "text": "On the belt",
-              "help": "Where the flashlight sits on your belt. Set for the right-handed, and mirrored for the left-handed.",
+              "text": "$config.flashlightBodyTransform",
+              "help": "$config.flashlightBodyTransform.help",
               "default": { "pos": [-10.12, 8.71, 8.58], "rot": [46.9, -3.25, -14.13], "scale": 1.4 },
               "valueOptions": { "position": { "min": -30, "max": 30, "step": 0.01 }, "scale": { "min": 0.5, "max": 3.0, "step": 0.05 } },
               "storage": { "path": ["ImFl_BodyStow", "tFlashlightBodyTransform"] }
             },
             {
               "type": "cf.transform",
-              "text": "On the belt in power armor",
-              "help": "Where the flashlight sits on the power armor's belt. Set for the right-handed, and mirrored for the left-handed.",
+              "text": "$config.flashlightBodyTransformPA",
+              "help": "$config.flashlightBodyTransformPA.help",
               "default": { "pos": [-0.41, 15.14, 11.94], "rot": [43.79, 0.0, -7.12], "scale": 1.5 },
               "valueOptions": { "position": { "min": -30, "max": 30, "step": 0.01 }, "scale": { "min": 0.5, "max": 3.0, "step": 0.05 } },
               "storage": { "path": ["ImFl_BodyStow", "tFlashlightBodyTransformPA"] }
@@ -928,8 +940,8 @@
         },
         {
           "type": "section",
-          "text": "Weapon mount",
-          "help": "Where the beam starts on the weapon's flashlight model if it has one, and where it points. Only while a flashlight on the weapon is required.",
+          "text": "$config.section.weaponMount",
+          "help": "$config.section.weaponMount.help",
           "isCollapsible": true,
           "collapsed": true,
           "enabledWhen": {
@@ -944,8 +956,8 @@
             {
               "type": "switcher",
               "valueType": "bool",
-              "text": "Beam from the weapon's flashlight",
-              "help": "Starts the weapon's beam at its flashlight model, not at the barrel. Requires the weapon to have a flashlight model via one of the supported mods.",
+              "text": "$config.weaponFlashlightMountBeamToMesh",
+              "help": "$config.weaponFlashlightMountBeamToMesh.help",
               "default": true,
               "id": "beamToMesh",
               "storage": { "path": ["ImFl_WeaponMount", "bWeaponFlashlightMountBeamToMesh"] }
@@ -953,16 +965,16 @@
             {
               "type": "switcher",
               "valueType": "bool",
-              "text": "Gesture at the weapon's flashlight",
-              "help": "Puts the primary hand's gesture zone on the weapon's flashlight model, so you reach the gun's lamp with the offhand. Requires the weapon to have a flashlight model via one of the supported mods.",
+              "text": "$config.weaponFlashlightAnchorPrimaryHandSphereToMesh",
+              "help": "$config.weaponFlashlightAnchorPrimaryHandSphereToMesh.help",
               "default": true,
               "enabledWhen": { "setting": "beamToMesh", "equals": true },
               "storage": { "path": ["ImFl_WeaponMount", "bWeaponFlashlightAnchorPrimaryHandSphereToMesh"] }
             },
             {
               "type": "cf.transform",
-              "text": "Beam on the flashlight",
-              "help": "Where the beam starts on the weapon's flashlight model, and where it points.",
+              "text": "$config.weaponFlashlightMountTransform",
+              "help": "$config.weaponFlashlightMountTransform.help",
               "default": { "pos": [0.0, 0.0, 0.0], "scale": 1.0 },
               "valueOptions": { "position": { "min": -20, "max": 20, "step": 0.1 }, "scale": false },
               "enabledWhen": { "setting": "beamToMesh", "equals": true },
@@ -972,8 +984,8 @@
         },
         {
           "type": "section",
-          "text": "Enemy light detection",
-          "help": "How enemies notice your beam, and how they react to it.",
+          "text": "$config.section.enemyLightDetection",
+          "help": "$config.section.enemyLightDetection.help",
           "isCollapsible": true,
           "collapsed": true,
           "enabledWhen": { "setting": "npcDetection", "equals": true },
@@ -981,24 +993,24 @@
             {
               "type": "switcher",
               "valueType": "bool",
-              "text": "Only while sneaking",
-              "help": "Enemies notice the beam only while you sneak.",
+              "text": "$config.npcDetectionOnlyWhenSneaking",
+              "help": "$config.npcDetectionOnlyWhenSneaking.help",
               "default": false,
               "storage": { "path": ["ImFl_NpcDetection", "bNpcDetectionOnlyWhenSneaking"] }
             },
             {
               "type": "switcher",
               "valueType": "bool",
-              "text": "Only hostile",
-              "help": "Only those hostile to you notice the beam, so settlers in the way do not hide the enemy behind them. Companions never do.",
+              "text": "$config.npcDetectionOnlyHostileNpcs",
+              "help": "$config.npcDetectionOnlyHostileNpcs.help",
               "default": true,
               "storage": { "path": ["ImFl_NpcDetection", "bNpcDetectionOnlyHostileNpcs"] }
             },
             {
               "type": "slider",
               "valueType": "int",
-              "text": "Check every",
-              "help": "How often the beam is checked against those near you, in milliseconds.",
+              "text": "$config.npcDetectionIntervalMs",
+              "help": "$config.npcDetectionIntervalMs.help",
               "default": 1000,
               "valueOptions": { "min": 100, "max": 5000, "step": 100 },
               "storage": { "path": ["ImFl_NpcDetection", "iNpcDetectionIntervalMs"] }
@@ -1006,8 +1018,8 @@
             {
               "type": "slider",
               "valueType": "float",
-              "text": "Reach",
-              "help": "How far the beam can alert anyone, in game units, however far it lights.",
+              "text": "$config.npcDetectionMaxRange",
+              "help": "$config.npcDetectionMaxRange.help",
               "default": 4000.0,
               "valueOptions": { "min": 0.0, "max": 10000.0, "step": 100.0 },
               "storage": { "path": ["ImFl_NpcDetection", "fNpcDetectionMaxRange"] }
@@ -1015,8 +1027,8 @@
             {
               "type": "slider",
               "valueType": "float",
-              "text": "Lit part of the beam",
-              "help": "How much of the beam counts as lit: 1 is to its dim edge, less only its bright core.",
+              "text": "$config.npcDetectionFovMult",
+              "help": "$config.npcDetectionFovMult.help",
               "default": 0.5,
               "valueOptions": { "min": 0.1, "max": 1.0, "step": 0.05 },
               "storage": { "path": ["ImFl_NpcDetection", "fNpcDetectionFovMult"] }
@@ -1024,8 +1036,8 @@
             {
               "type": "switcher",
               "valueType": "bool",
-              "text": "In the beam",
-              "help": "Someone standing in your beam notices it.",
+              "text": "$config.npcDetectionDirectEnabled",
+              "help": "$config.npcDetectionDirectEnabled.help",
               "default": true,
               "id": "npcDirect",
               "storage": { "path": ["ImFl_NpcDetection", "bNpcDetectionDirectEnabled"] }
@@ -1033,8 +1045,8 @@
             {
               "type": "slider",
               "valueType": "int",
-              "text": "In the beam: how alarming",
-              "help": "How alarming your beam on someone is, as loud as a sound of that level. 0 is none.",
+              "text": "$config.npcDetectionDirectSoundLevel",
+              "help": "$config.npcDetectionDirectSoundLevel.help",
               "default": 100,
               "valueOptions": { "min": 0, "max": 500, "step": 10 },
               "enabledWhen": { "setting": "npcDirect", "equals": true },
@@ -1043,8 +1055,8 @@
             {
               "type": "switcher",
               "valueType": "bool",
-              "text": "Where it lands",
-              "help": "Someone near the patch your beam lights on a wall or the floor notices it.",
+              "text": "$config.npcDetectionLitSpotEnabled",
+              "help": "$config.npcDetectionLitSpotEnabled.help",
               "default": true,
               "id": "npcLitSpot",
               "storage": { "path": ["ImFl_NpcDetection", "bNpcDetectionLitSpotEnabled"] }
@@ -1052,8 +1064,8 @@
             {
               "type": "slider",
               "valueType": "int",
-              "text": "Where it lands: how alarming",
-              "help": "How alarming the lit patch is, as loud as a sound of that level. 0 is none.",
+              "text": "$config.npcDetectionLitSpotSoundLevel",
+              "help": "$config.npcDetectionLitSpotSoundLevel.help",
               "default": 40,
               "valueOptions": { "min": 0, "max": 500, "step": 10 },
               "enabledWhen": { "setting": "npcLitSpot", "equals": true },
@@ -1062,8 +1074,8 @@
             {
               "type": "slider",
               "valueType": "int",
-              "text": "Instant spot at",
-              "help": "How strong a hit on a hostile facing you has to be, on the scale of In the beam: how alarming, for it to spot you at once and come straight at you.",
+              "text": "$config.npcDetectionSpottedEventLevel",
+              "help": "$config.npcDetectionSpottedEventLevel.help",
               "default": 100,
               "valueOptions": { "min": 0, "max": 500, "step": 10 },
               "enabledWhen": { "setting": "npcDirect", "equals": true },
@@ -1072,8 +1084,8 @@
             {
               "type": "switcher",
               "valueType": "bool",
-              "text": "The light shows you",
-              "help": "Your beam on someone makes you visible to everyone, not only heard.",
+              "text": "$config.npcDetectionLightLevelEnabled",
+              "help": "$config.npcDetectionLightLevelEnabled.help",
               "default": true,
               "id": "npcLightLevel",
               "storage": { "path": ["ImFl_NpcDetection", "bNpcDetectionLightLevelEnabled"] }
@@ -1081,8 +1093,8 @@
             {
               "type": "slider",
               "valueType": "float",
-              "text": "Lit while on",
-              "help": "How lit you look for having the light on at all. Keep it below Lit by a weak hit.",
+              "text": "$config.npcDetectionLightLevelBaseline",
+              "help": "$config.npcDetectionLightLevelBaseline.help",
               "default": 40.0,
               "valueOptions": { "min": 0.0, "max": 400.0, "step": 5.0 },
               "enabledWhen": { "setting": "npcLightLevel", "equals": true },
@@ -1091,8 +1103,8 @@
             {
               "type": "slider",
               "valueType": "float",
-              "text": "Lit by a weak hit",
-              "help": "How lit a weak or far hit makes you look: 20 to 40 is a dim room, 150 a street light, 400 a bright room.",
+              "text": "$config.npcDetectionLightLevelMin",
+              "help": "$config.npcDetectionLightLevelMin.help",
               "default": 70.0,
               "valueOptions": { "min": 0.0, "max": 400.0, "step": 5.0 },
               "enabledWhen": { "setting": "npcLightLevel", "equals": true },
@@ -1101,8 +1113,8 @@
             {
               "type": "slider",
               "valueType": "float",
-              "text": "Lit by a close hit",
-              "help": "How lit a hit at point blank makes you look.",
+              "text": "$config.npcDetectionLightLevelMax",
+              "help": "$config.npcDetectionLightLevelMax.help",
               "default": 220.0,
               "valueOptions": { "min": 0.0, "max": 400.0, "step": 5.0 },
               "enabledWhen": { "setting": "npcLightLevel", "equals": true },
@@ -1111,8 +1123,8 @@
             {
               "type": "slider",
               "valueType": "float",
-              "text": "Brighten curve",
-              "help": "How fast you brighten as the beam comes closer: 1 is even, more stays dim until it is close.",
+              "text": "$config.npcDetectionLightLevelCurve",
+              "help": "$config.npcDetectionLightLevelCurve.help",
               "default": 1.0,
               "valueOptions": { "min": 0.5, "max": 4.0, "step": 0.1 },
               "enabledWhen": { "setting": "npcLightLevel", "equals": true },
@@ -1121,8 +1133,8 @@
             {
               "type": "slider",
               "valueType": "float",
-              "text": "Fade out",
-              "help": "How long you stay lit after the beam leaves, in milliseconds, so a sweep does not flicker.",
+              "text": "$config.npcDetectionLightLevelDecayMs",
+              "help": "$config.npcDetectionLightLevelDecayMs.help",
               "default": 1000.0,
               "valueOptions": { "min": 0.0, "max": 5000.0, "step": 100.0 },
               "enabledWhen": { "setting": "npcLightLevel", "equals": true },
