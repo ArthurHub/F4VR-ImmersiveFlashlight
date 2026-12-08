@@ -106,7 +106,8 @@ namespace ImFl
         bool isWeaponToggleActive() const;
         void checkHeadActivation();
         void checkPrimaryHandActivation();
-        void checkWeaponFlashlightToggle() const;
+        void checkWeaponFlashlightToggle();
+        void updateWeaponToggleSuppression(bool active);
         void alignWandMovementToBeam() const;
         static void bodyGrab(input::Hand hand);
         static void headTap(input::Hand hand);
@@ -123,6 +124,10 @@ namespace ImFl
         bool _gesturesBlockedByMenu = false;
         // The Pip-Boy isn't worn yet this frame (RestrictionHandler::isFlashlightAvailable()): no flashlight — every gesture is inert and the body model is hidden.
         bool _flashlightUnavailable = false;
+        // The two-handed toggle's binding as suppressed now (updateWeaponToggleSuppression()), empty when nothing is.
+        std::optional<input::InputBinding> _weaponToggleSuppressed;
+        // The suppressor owner of the two-handed toggle's button.
+        static constexpr std::string_view WEAPON_TOGGLE_SUPPRESSOR_KEY = "ImFl_WeaponToggle";
         int _flashlightOnRecentlyFrames = 0;
         uint64_t _lastVRFPSStabilizerWarningTime = 0;
 

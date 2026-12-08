@@ -640,10 +640,12 @@ namespace ImFl
      * and no proximity zone is already claiming the same offhand input this frame (so a shared button isn't
      * handled twice).
      */
-    void Flashlight::checkWeaponFlashlightToggle() const
+    void Flashlight::checkWeaponFlashlightToggle()
     {
         F4CF_PERF_FUNCTION();
-        if (!isWeaponToggleActive()) {
+        const bool active = isWeaponToggleActive();
+        updateWeaponToggleSuppression(active);
+        if (!active) {
             return;
         }
 
@@ -654,6 +656,28 @@ namespace ImFl
 
         if (input::controllers().check(binding)) {
             weaponToggle(binding.hand);
+        }
+    }
+
+    /**
+     * Hide the two-handed toggle's button from the game while the toggle is armed, when its binding opts into
+     * suppression: no zone does it for this zone-less binding, and the offhand trigger it ships with is the game's
+     * Pip-Boy button, which opens a projected Pip-Boy (and hides the weapon) on the same tap.
+     */
+    void Flashlight::updateWeaponToggleSuppression(const bool active)
+    {
+        const auto& binding = g_config.toggleWeaponFlashlightTwoHandedBinding;
+        const bool suppress = active && binding.suppress;
+        if (suppress && _weaponToggleSuppressed == binding) {
+            return;
+        }
+        if (_weaponToggleSuppressed) {
+            input::suppressor().release(WEAPON_TOGGLE_SUPPRESSOR_KEY);
+            _weaponToggleSuppressed.reset();
+        }
+        if (suppress) {
+            input::suppressor().suppress(WEAPON_TOGGLE_SUPPRESSOR_KEY, binding);
+            _weaponToggleSuppressed = binding;
         }
     }
 
@@ -830,6 +854,7 @@ namespace ImFl
         _headSphere.detachVisual();
         _primaryHandSphere.detachVisual();
         // The framework reset all input suppression before this hook, so forget what we believed we suppressed.
+        _weaponToggleSuppressed.reset();
         RestrictionHandler::invalidate();
         Utils::updateVanillaFlashlightToggleDisabled();
     }

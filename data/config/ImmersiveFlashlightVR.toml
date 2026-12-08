@@ -270,8 +270,9 @@ aWeaponFlashlightMeshNodes = ["AddOnNode"]
 tWeaponFlashlightMountTransform = { pos = [0.0, 0.0, 0.0], scale = 1.0 }
 
 # Toggle the weapon-mounted light from anywhere while gripping the weapon two-handed.
-# Only active when the light is / would be on the weapon.
-kToggleWeaponFlashlightTwoHandedBinding = { hand = "offhand", type = "tap", button = "trigger" }
+# Only active when the light is / would be on the weapon. suppress hides the button from the game while it is
+# active: the offhand trigger otherwise also opens a projected Pip-Boy.
+kToggleWeaponFlashlightTwoHandedBinding = { hand = "offhand", type = "tap", button = "trigger", suppress = true }
 
 
 # -------------------------------------------------------------------------------------------------

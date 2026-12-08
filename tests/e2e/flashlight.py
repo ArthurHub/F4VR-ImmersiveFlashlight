@@ -24,6 +24,9 @@ LOCATION_ARG = {"OnHead": "head", "InOffhand": "offhand", "InPrimaryHand": "prim
 # the node the light hangs from while it is in a hand
 LIGHT_NODE = "ImmersiveFlashlight"
 
+# the game's menus a test may leave open, closed before and after each test
+GAME_MENUS = ["PauseMenu", "PipboyMenu"]
+
 
 def physical_hand(hand, left_handed):
     """The controller (left|right) of a logical hand (offhand|primaryHand) for the player's handedness."""
@@ -159,6 +162,9 @@ class Loadout:
         self.flashlight.wait(lambda s: not s["gating"]["inPowerArmor"], 5, "the mod out of power armor")
 
 
-def close_game_menus(bench):
-    """Close the menus a test may have left open."""
-    close_menus(bench, ["PauseMenu"])
+def close_game_menus(bench, flashlight=None):
+    """Close the menus a test may have left open, and with flashlight wait until none blocks the gestures. The Pip-Boy
+    is one of them: off the wrist (in front, projected), a tap of the offhand's trigger outside the zones opens it."""
+    close_menus(bench, GAME_MENUS)
+    if flashlight is not None:
+        flashlight.wait(lambda s: s["gating"]["blockingMenu"] is None, 5, "no menu blocking the gestures")

@@ -753,7 +753,8 @@
               "default": {
                 "hand": "offhand",
                 "type": "tap",
-                "button": "trigger"
+                "button": "trigger",
+                "suppress": true
               },
               "storage": { "path": ["ImFl_WeaponMount", "kToggleWeaponFlashlightTwoHandedBinding"] }
             }

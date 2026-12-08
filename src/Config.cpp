@@ -466,7 +466,7 @@ namespace ImFl
         toggleWeaponFlashlightTwoHandedBinding = getInputBindingValue(config,
             SECTION_WEAPON_MOUNT,
             "kToggleWeaponFlashlightTwoHandedBinding",
-            input::InputBinding{ .hand = input::Hand::Offhand, .type = input::ActivationType::Tap, .button = vr::k_EButton_SteamVR_Trigger });
+            input::InputBinding{ .hand = input::Hand::Offhand, .type = input::ActivationType::Tap, .button = vr::k_EButton_SteamVR_Trigger, .suppress = true });
 
         disableVanillaFlashlightToggle = config[DEFAULT_SECTION]["bDisableVanillaFlashlightToggle"].value_or(false);
         keepFlashlightOnInPipboy = config[DEFAULT_SECTION]["bKeepFlashlightOnInPipboy"].value_or(true);

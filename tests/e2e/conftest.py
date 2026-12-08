@@ -69,6 +69,8 @@ BASELINE = [
     ("sBindingIcons", "ImFl_PrimaryHandActivationSphere", "all"),
     ("sShowBindingIcon", "ImFl_BodyActivationSphere", "wheninside"),
     ("sBindingIcons", "ImFl_BodyActivationSphere", "inside"),
+    # the two-handed toggle hides its trigger from the game, as shipped: else the tap opens a projected Pip-Boy
+    ("kToggleWeaponFlashlightTwoHandedBinding", "ImFl_WeaponMount", '{ hand = "offhand", type = "tap", button = "trigger", suppress = true }'),
 ]
 
 
@@ -99,11 +101,11 @@ def loadout(game):
 
 @pytest.fixture
 def flashlight(game, loadout):
-    """The mod, each test starting the same: no menu, no config UI, the BASELINE overrides alone, no two-handed grip set
+    """The mod, each test starting the same: no menu (the Pip-Boy included), no config UI, the BASELINE overrides alone, no two-handed grip set
     through FRIK, out of power armor, no weapon drawn, the allow-listed helmet on, and the light off on the head. A test
     sets the rest itself."""
     flashlight = loadout.flashlight
-    close_game_menus(game)
+    close_game_menus(game, flashlight)
     flashlight.ui("close")
     flashlight.clear()
     flashlight.two_handed_grip(on=False)

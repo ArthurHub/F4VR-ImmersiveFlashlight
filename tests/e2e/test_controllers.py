@@ -84,6 +84,9 @@ def test_outside_the_zones(flashlight, vr, events):
     assert not any(zone["wands"]["offhand"]["inside"] for zone in zones.values() if "wands" in zone), "the offhand is in no zone"
     assert not any((zone[b] or {}).get("suppressing") for zone in zones.values() for b in ("primary", "secondary"))
     flashlight.light(location="offhand", op="on")
+    # the state is a per-frame snapshot: wait for the light in it, as the inert check compares against it
+    flashlight.wait(lambda s: s["light"]["on"] and s["light"]["location"] == "InOffhand", 3, "the light on in the offhand")
+    # the tap reaches the game: off the wrist (projected) it opens the Pip-Boy, which the next test's fixture closes
     press_and_expect(flashlight, events, lambda: vr.tap("offhand"), None, "tap outside the zones")
 
 

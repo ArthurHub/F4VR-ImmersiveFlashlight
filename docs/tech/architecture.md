@@ -73,7 +73,7 @@ How each feature behaves, the rules behind it, and the traps in it. [CLAUDE.md](
 
 - `checkWeaponFlashlightToggle()` covers the two-handed hold, where the offhand can't reach the primary-hand sphere. It is zone-less: it reads `kToggleWeaponFlashlightTwoHandedBinding` (default offhand tap trigger) directly, and toggles the weapon light on/off without switching the location.
 - It is active only during a two-handed grip with the offhand not firing, at `OnWeapon`, with `isWeaponFlashlightAllowed()`, and while no sphere claims the same input this frame (`isSuppressing(binding)`).
-- It suppresses its button under `ImFl_WeaponToggle`, issuing suppress/release only on edges (`_weaponToggleSuppressedBinding`). `onGameSessionLoaded()` clears that, as the framework resets all suppression before it.
+- While active, and when its binding has `suppress = true` (shipped), it hides its button from the game under `ImFl_WeaponToggle`, issuing suppress/release only on edges (`_weaponToggleSuppressed`). The offhand trigger is the game's Pip-Boy button: unsuppressed, the tap also opens a projected (not on-wrist) Pip-Boy, which hides the weapon. `onGameSessionLoaded()` clears that, as the framework resets all suppression before it.
 
 ## Restrictions
 
