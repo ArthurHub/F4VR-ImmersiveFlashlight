@@ -1,5 +1,5 @@
 # The mod's unit tests, run with ctest on the build machine with no game, built of the framework's test pieces
-# (external/F4VR-CommonFramework/docs/mod-tests.md). The tests of this folder test the mod's plain-std sources, with
+# (external/FO4-CommonFramework/docs/mod-tests.md). The tests of this folder test the mod's plain-std sources, with
 # no PCH, F4SE or CommonLibF4: keep pure logic in such files, so it is tested this way. The tests of linked/ are linked
 # with the framework and CommonLibF4. e2e/ is the in-game suite, run with pytest, and not part of these.
 # A test file is named *Tests.cpp, its name unique across the folders, and the mod's name and its folder start each

@@ -131,7 +131,7 @@ reads offer to answer that and two of them answer a different question — all m
   disqualifier.)
 - **`Actor::RequestDetectionLevel(Actor* target, DETECTION_PRIORITY)`** is the read, via
   `Actor::RequestDetectionLevel()` — AddressLib **943772** → VR `0x140dfb270`, already declared by
-  CommonLibF4VR, taking and returning plain scalars. It is the engine's own perception answer, so light,
+  FO4-CommonLib, taking and returning plain scalars. It is the engine's own perception answer, so light,
   distance, facing and sneak are already in it.
 
   The return is a **continuous level, not a detected/undetected flag**, which is the part the reference
@@ -178,7 +178,7 @@ reads offer to answer that and two of them answer a different question — all m
 Two VR traps found on the way, recorded because they will bite the next combat-related feature:
 
 - **`Actor::IsInCombat()` (vtable `0xFE`) always returns false on the VR runtime**, even for an enemy
-  actively shooting the player. The bundled CommonLibF4VR headers declare that slot as taking no
+  actively shooting the player. The bundled FO4-CommonLib headers declare that slot as taking no
   arguments; f4sevr's VR SDK declares the same slot as `IsInCombat(UInt64, UInt64)`. The framework wraps
   the native instead — `Actor::IsInActiveCombat`, AddressLib **84790** → VR
   `0x140e50350` (status 4), no vtable index involved, and stricter besides: false once the combat group

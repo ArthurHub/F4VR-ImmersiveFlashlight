@@ -146,7 +146,7 @@ Gripping a weapon two-handed, your offhand can't reach that zone, so a tap of th
 | Weapon light to offhand | `[ImFl_PrimaryHandActivationSphere]` → `kSecondaryBinding` | offhand long-press trigger |
 | Weapon light, two-handed | `[ImFl_WeaponMount]` → `kToggleWeaponFlashlightTwoHandedBinding` | offhand tap trigger |
 
-The offhand tap is shared on purpose. The gestures apply in situations that don't overlap, so only one fires. In the file a binding is `{ hand = "offhand", type = "tap", button = "trigger" }`, and `{ type = "none" }` turns it off. The full syntax is in the framework's [binding guide](https://github.com/ArthurHub/F4VR-CommonFramework/blob/main/docs/input-binding.md), and each gesture section's zone, icon, sphere and vibration keys in its [activation-spheres guide](https://github.com/ArthurHub/F4VR-CommonFramework/blob/main/docs/activation-spheres.md).
+The offhand tap is shared on purpose. The gestures apply in situations that don't overlap, so only one fires. In the file a binding is `{ hand = "offhand", type = "tap", button = "trigger" }`, and `{ type = "none" }` turns it off. The full syntax is in the framework's [binding guide](https://github.com/ArthurHub/FO4-CommonFramework/blob/main/docs/input-binding.md), and each gesture section's zone, icon, sphere and vibration keys in its [activation-spheres guide](https://github.com/ArthurHub/FO4-CommonFramework/blob/main/docs/activation-spheres.md).
 
 ## Beam
 

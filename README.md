@@ -5,7 +5,7 @@
 
 > A Fallout 4 VR F4SE plugin that replaces the Pip-Boy flashlight with a light you hold in either hand, wear on your head, or mount on your weapon.
 
-The flashlight is a physical object: grab it off your belt, bring it to your head, or move it onto your gun. Each mount has its own beam, every setting applies live, and NPCs notice where you point it. It is an F4SE plugin (`ImmersiveFlashlightVR.dll`) built on the [F4VR Common Framework](external/F4VR-CommonFramework).
+The flashlight is a physical object: grab it off your belt, bring it to your head, or move it onto your gun. Each mount has its own beam, every setting applies live, and NPCs notice where you point it. It is an F4SE plugin (`ImmersiveFlashlightVR.dll`) built on the [FO4 Common Framework](external/FO4-CommonFramework).
 
 ## Table of Contents
 

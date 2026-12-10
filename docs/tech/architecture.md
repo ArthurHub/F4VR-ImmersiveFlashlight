@@ -38,7 +38,7 @@ How each feature behaves, the rules behind it, and the traps in it. [CLAUDE.md](
 
 ## Activation spheres
 
-- Three `game::WandActivationSphere` zones (framework, see its [game README](../../external/F4VR-CommonFramework/src/core/game/README.md#activation-spheres)) are configured by `Config::bodyActivation` / `headActivation` / `primaryHandActivation`. Each comes from its `[ImFl_*ActivationSphere]` section via `ConfigBase::loadWandActivationConfig`:
+- Three `game::WandActivationSphere` zones (framework, see its [game README](../../external/FO4-CommonFramework/src/core/game/README.md#activation-spheres)) are configured by `Config::bodyActivation` / `headActivation` / `primaryHandActivation`. Each comes from its `[ImFl_*ActivationSphere]` section via `ConfigBase::loadWandActivationConfig`:
   - the zone: `tZone`, plus an optional `tZonePA`
   - the bindings: `kPrimaryBinding` / `kSecondaryBinding`, with `suppress` in the binding
   - the haptics: `sEntryHaptic`, `sPrimaryHaptic` / `sSecondaryHaptic`
@@ -105,7 +105,7 @@ How each feature behaves, the rules behind it, and the traps in it. [CLAUDE.md](
 
 ## Mods Config FO4 VR
 
-- The config spec, `data/mod/ModsConfigFO4/Config/ImmersiveFlashlightVR/spec.json`, edits the TOML live. Its `live` settings are previewed by the framework's `ConfigPreviews` as session overrides of the config, which reload the values (see `external/F4VR-CommonFramework/src/core/modsconfig/README.md`).
+- The config spec, `data/mod/ModsConfigFO4/Config/ImmersiveFlashlightVR/spec.json`, edits the TOML live. Its `live` settings are previewed by the framework's `ConfigPreviews` as session overrides of the config, which reload the values (see `external/FO4-CommonFramework/src/core/modsconfig/README.md`).
 - `FlashlightMod::registerModsConfigEntry()` adds:
   - the `shadowMapResolution` state, which the Shadows warning reads
   - the `openBeamConfig` function, which opens `BeamScreen` and minimizes the menu; the menu is restored as the screen closes
@@ -150,4 +150,4 @@ Inside `namespace ImFl`, `devbench::` is the mod's, and the framework's is `f4cf
 
 - Each per-frame component opens an `F4CF_PERF_FUNCTION()` / `F4CF_PERF_SCOPE()` at the top of its frame function. Rarer work that can hitch a frame has its own site: mesh attach, beam-glow variant load, lamp scan, `LiveLight`, `refreshLightValues`, the NPC tick and its raycasts, and the debug draw.
 - `onWeaponTransformFinalized` runs in ROCK's callback, so it is a root of its own.
-- Recording is off until devbench `perf` or `perf_reset` in `[Debug] aDumpDataOnce`. The `tracy` preset makes each site a Tracy zone. See `external/F4VR-CommonFramework/src/core/perf/README.md`.
+- Recording is off until devbench `perf` or `perf_reset` in `[Debug] aDumpDataOnce`. The `tracy` preset makes each site a Tracy zone. See `external/FO4-CommonFramework/src/core/perf/README.md`.

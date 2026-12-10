@@ -4,7 +4,7 @@ How the game builds, removes and uses the Pip-Boy light the mod drives; why open
 it off; and how the mod changes beam values on the light that is already on instead of turning it off
 and on. Implemented in `src/LiveLight.{h,cpp}` (refresh), `Utils::updateKeepFlashlightOnInPipboy()`
 (Pip-Boy patch) and `FlashlightState::refreshLightValues()`, with the engine entry points in
-CommonLibF4VR (`RE::PlayerCharacter`, `RE::BSLight`, `RE::VRHookSites`).
+FO4-CommonLib (`RE::PlayerCharacter`, `RE::BSLight`, `RE::VRHookSites`).
 
 Every address is **Fallout4VR.exe 1.2.72** (image base `0x140000000`). They come from static
 disassembly of the binary, with names from the VR address library (`fo4_database.csv` in
@@ -13,7 +13,7 @@ _italics_ have no address-library name and are named here for what the code does
 
 ## 1. How the game builds the light
 
-`PlayerCharacter::TogglePipboyLight` (AddressLib 520007, `0x140f27720`, CommonLibF4VR's
+`PlayerCharacter::TogglePipboyLight` (AddressLib 520007, `0x140f27720`, FO4-CommonLib's
 `PlayerCharacter::TogglePipBoyLight`) is three steps: `UIUtils::PlayMenuSound("UIPipBoyLightOn"/"Off")`,
 `PlayerCharacter::ShowPipboyLight(!on, false)`, and
 `BSInputDeviceManager::SetInputDeviceLightState(2, on)` (the gamepad light bar).
@@ -81,7 +81,7 @@ What is **not** refreshed after the light is built:
 
 | Object                   | Offset  | Member                                                                |
 | ------------------------ | ------- | --------------------------------------------------------------------- |
-| `PlayerCharacter`        | `0x10A8`| `NiPointer<BSLight> pipboyLight` (CommonLibF4VR flat `0xC38` + 0x470)  |
+| `PlayerCharacter`        | `0x10A8`| `NiPointer<BSLight> pipboyLight` (FO4-CommonLib flat `0xC38` + 0x470)  |
 |                          | `0x10B0`| `NiPointer<NiLight> niPipboyLight`                                     |
 | `NiLight`                | `0x16C` | diffuse `NiColor`                                                     |
 |                          | `0x178` | radius `NiPoint3`                                                     |
@@ -101,7 +101,7 @@ What is **not** refreshed after the light is built:
 |                          | `0x1F4` | shadow far                                                            |
 | `PipboyManager`          | `0x1F5` | `wasPipboyLightActive` (flat `0x1E5`)                                  |
 
-CommonLibF4VR now carries these: `NiLight`, `NiPointLight` and `BSLight` are defined with their VR
+FO4-CommonLib now carries these: `NiLight`, `NiPointLight` and `BSLight` are defined with their VR
 layouts, and `PlayerCharacter` / `PipboyManager` assert the offsets above. `PipboyManager`'s members
 sit 0x10 higher on VR because VR's `Inventory3DManager` is 0x10 larger (a ref-counted pointer and a
 byte after `itemBase`). The `PlayerCharacter` offsets are also `static_assert`ed in `LiveLight.cpp`.

@@ -20,7 +20,7 @@ Build and contribution notes for the Immersive Flashlight VR F4SE plugin. For th
 
 ## Building
 
-Clone the repo and initialize the [F4VR-CommonFramework](https://github.com/ArthurHub/F4VR-CommonFramework) submodule:
+Clone the repo and initialize the [FO4-CommonFramework](https://github.com/ArthurHub/FO4-CommonFramework) submodule:
 
 ```
 git clone https://github.com/ArthurHub/F4VR-ImmersiveFlashlight.git
@@ -91,7 +91,7 @@ The unit tests run on the build machine, with no game ([tests/CMakeLists.txt](..
 ctest --test-dir build -C Release --output-on-failure
 ```
 
-They are built of the framework's test pieces: see its [mod-tests.md](../external/F4VR-CommonFramework/docs/mod-tests.md). The tests of `tests/linked/` are linked with the framework and CommonLibF4, and a test that calls the game fails. They check the mod's texts: each translation against the English, and the keys the code and the config spec show against the English. In VS Code, the CMake Tools extension's Testing panel lists them. `-DMOD_BUILD_TESTS=OFF` leaves them out.
+They are built of the framework's test pieces: see its [mod-tests.md](../external/FO4-CommonFramework/docs/mod-tests.md). The tests of `tests/linked/` are linked with the framework and CommonLibF4, and a test that calls the game fails. They check the mod's texts: each translation against the English, and the keys the code and the config spec show against the English. In VS Code, the CMake Tools extension's Testing panel lists them. `-DMOD_BUILD_TESTS=OFF` leaves them out.
 
 ### In game
 

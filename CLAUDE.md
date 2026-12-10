@@ -23,7 +23,7 @@ cmake --build --preset package  # versioned .7z of the DLL + data/mod in build/p
 
 - Needs `VCPKG_ROOT`, MSVC x64, and `git submodule update --init --recursive`.
 - The vcpkg baseline follows the framework's, as CommonLibF4 is built against it. Change it only together with the framework.
-- Unit tests (Catch2, no game): `ctest --test-dir build -C Release --output-on-failure` after a build; CI runs them. [tests/CMakeLists.txt](tests/CMakeLists.txt) builds them of the framework's test pieces (`external/F4VR-CommonFramework/docs/mod-tests.md`). The plain-std ones test the location and grip rules and the NPC-detection math; the linked ones the mod's texts, and its config: the shipped TOML's values, the update from the INI, and the Mods Config spec against the TOML.
+- Unit tests (Catch2, no game): `ctest --test-dir build -C Release --output-on-failure` after a build; CI runs them. [tests/CMakeLists.txt](tests/CMakeLists.txt) builds them of the framework's test pieces (`external/FO4-CommonFramework/docs/mod-tests.md`). The plain-std ones test the location and grip rules and the NPC-detection math; the linked ones the mod's texts, and its config: the shipped TOML's values, the update from the INI, and the Mods Config spec against the TOML.
 - The rest of the testing is in game. Before a release, run `pytest tests/e2e` with the game at the main menu or in QASmoke. It drives the mod through devbench. See [tests/e2e/README.md](tests/e2e/README.md).
 
 ## Code style
@@ -61,7 +61,7 @@ cmake --build --preset package  # versioned .7z of the DLL + data/mod in build/p
 | [ModTexts](src/ModTexts.cpp) | Loads the mod's texts from `Interface\Translations` into the framework's `common::Texts`; `notify(key, args...)` shows a HUD message by key. |
 | [devbench](src/devbench/) | The mod's state, events and actions of the `immersiveflashlightvr` devbench tool. |
 
-The framework (`external/F4VR-CommonFramework`) provides `WandActivationSphere`, `vrui`, input bindings, config, Mods Config previews, devbench and perf. Each has a README under `external/F4VR-CommonFramework/src/core/<area>/`, or `src/vr/<area>/` for the VR-only ones (`vrui`, input).
+The framework (`external/FO4-CommonFramework`) provides `WandActivationSphere`, `vrui`, input bindings, config, Mods Config previews, devbench and perf. Each has a README under `external/FO4-CommonFramework/src/core/<area>/`, or `src/vr/<area>/` for the VR-only ones (`vrui`, input).
 
 ## Rules
 
@@ -85,4 +85,4 @@ The framework (`external/F4VR-CommonFramework`) provides `WandActivationSphere`,
 
 ## Reference
 
-The F4VR modding reference library is at `C:\Stuff\GitHub\Mine\Modding-Reference\F4VR`. Its `CLAUDE.md` indexes it. Consult it for CommonLibF4VR types, VR addresses, PlayerNodes offsets and hand-attachment techniques.
+The F4VR modding reference library is at `C:\Stuff\GitHub\Mine\Modding-Reference\F4VR`. Its `CLAUDE.md` indexes it. Consult it for FO4-CommonLib types, VR addresses, PlayerNodes offsets and hand-attachment techniques.

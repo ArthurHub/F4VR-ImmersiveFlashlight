@@ -8,7 +8,7 @@
 #include "Utils.h"
 #include "core/game/PlayerNodes.h"
 
-// Where ShowPipboyLight keeps the live light: CommonLibF4VR's VR layout puts these 0x470 past the flat 0xC38 / 0xC40,
+// Where ShowPipboyLight keeps the live light: FO4-CommonLib's VR layout puts these 0x470 past the flat 0xC38 / 0xC40,
 // matching the field PlayerCharacter::IsPipboyLightOn (VR 0x140f27790) reads.
 static_assert(offsetof(RE::PlayerCharacter, pipboyLight) == 0x10A8);
 static_assert(offsetof(RE::PlayerCharacter, niPipboyLight) == 0x10B0);
