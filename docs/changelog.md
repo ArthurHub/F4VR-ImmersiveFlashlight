@@ -1,5 +1,7 @@
 ## v1.4.3
 
+- Shadows: The beam is no longer cut off at the game's shadow distance (`fShadowDistance`, 3000 at lower settings) when its distance is set farther. While the light is on with shadows, the game's shadow distance is raised to the beam's, and set back when it turns off; it also holds against Shadow Boost, which resets it every frame. Other lights cast shadows that far too while the light is on. **Shadows reach the beam's end** (General page) turns it off.
+- Beam: The distance goes up to 12000 (was 10000), in Mods Config and in the beam tuning panel.
 - Translations: The mod's page in Mods Config, the beam tuning panel and the HUD messages can be translated, with one file, `Interface\Translations\ImmersiveFlashlightVR_<language>.txt`. They show in the language of Mods Config's menu. The mod ships German, French, Spanish, Italian, Polish, Brazilian Portuguese, Russian, Japanese, Korean and Simplified and Traditional Chinese, translated by machine, and the English file to start a new one from: see [Translating](translating.md).
 - Fixed the two-handed weapon light toggle (offhand trigger) also opening the Pip-Boy when it isn't on the wrist (in front or projected), which hid the weapon. An existing config keeps its old binding: add `suppress = true` to `kToggleWeaponFlashlightTwoHandedBinding` in `[ImFl_WeaponMount]`.
 

@@ -124,6 +124,8 @@ $config.shadows.on	Sì
 $config.shadows.on.help	Il fascio proietta ombre.
 $config.shadows.off	No
 $config.shadows.off.help	Nessuna ombra, per più prestazioni.
+$config.extendShadowDistanceToBeam	Ombre fino alla fine del fascio
+$config.extendShadowDistanceToBeam.help	Il gioco taglia un fascio con ombre alla propria distanza delle ombre. Finché la luce è accesa, la distanza delle ombre del gioco sale alla portata del fascio e torna com'era allo spegnimento. Le altre luci proiettano ombre altrettanto lontano, il che costa un po' di prestazioni.
 $config.warning.shadowQuality	<font color='#FFBF33'>ATTENZIONE: la qualità delle ombre del gioco è sotto Alta</font>, il che può rovinare le ombre del fascio. Impostala su ALTA in Impostazioni > Prestazioni del gioco, o spegni le ombre della torcia.
 $config.warnAboutFPSStabilizerMod	Avvisa di VR FPS Stabilizer
 $config.warnAboutFPSStabilizerMod.help	Mostra un avviso quando VR FPS Stabilizer è installato, perché abbassa la qualità delle ombre del gioco mentre giochi, il che rovina le ombre del fascio.

@@ -2,6 +2,7 @@
 
 #include "ModTexts.h"
 #include "RestrictionHandler.h"
+#include "ShadowDistance.h"
 #include "WeaponGripHandler.h"
 #include "api/FRIKApi.h"
 #include "api/FRIKApiV2.h"
@@ -117,6 +118,7 @@ namespace ImFl
         }
 
         _flashlight->onFrameUpdate();
+        ShadowDistance::onFrameUpdate();
 
         _config->onFrameUpdate();
         restoreModsConfigMenuOnConfigClose();

@@ -125,6 +125,8 @@ $config.shadows.on	On
 $config.shadows.on.help	The beam casts shadows.
 $config.shadows.off	Off
 $config.shadows.off.help	No shadows, for more performance.
+$config.extendShadowDistanceToBeam	Shadows reach the beam's end
+$config.extendShadowDistanceToBeam.help	The game cuts a shadowed beam off at its own shadow distance. While the light is on, the game's shadow distance is raised to the beam's distance, and set back when it turns off. Other lights then cast shadows that far too, which costs some performance.
 $config.warning.shadowQuality	<font color='#FFBF33'>WARNING: The game's Shadow Quality is below High</font>, which may break the beam's shadows. Set it to HIGH in the game's Settings > Performance, or turn flashlight shadows off.
 $config.warnAboutFPSStabilizerMod	Warn about VR FPS Stabilizer
 $config.warnAboutFPSStabilizerMod.help	Shows a warning when VR FPS Stabilizer is installed, as it lowers the game's shadow quality while you play, which breaks the beam's shadows.

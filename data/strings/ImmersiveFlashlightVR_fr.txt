@@ -124,6 +124,8 @@ $config.shadows.on	Oui
 $config.shadows.on.help	Le faisceau projette des ombres.
 $config.shadows.off	Non
 $config.shadows.off.help	Pas d'ombres, pour plus de performances.
+$config.extendShadowDistanceToBeam	Ombres jusqu'au bout du faisceau
+$config.extendShadowDistanceToBeam.help	Le jeu coupe un faisceau avec ombres à sa propre distance d'ombres. Tant que la lampe est allumée, la distance d'ombres du jeu est portée à la portée du faisceau, puis rétablie à l'extinction. Les autres lumières projettent alors des ombres aussi loin, ce qui coûte un peu de performances.
 $config.warning.shadowQuality	<font color='#FFBF33'>ATTENTION : la qualité des ombres du jeu est inférieure à Élevée</font>, ce qui peut abîmer les ombres du faisceau. Réglez-la sur ÉLEVÉE dans les Paramètres > Performances du jeu, ou coupez les ombres de la lampe.
 $config.warnAboutFPSStabilizerMod	Avertir de VR FPS Stabilizer
 $config.warnAboutFPSStabilizerMod.help	Affiche un avertissement quand VR FPS Stabilizer est installé, car il baisse la qualité des ombres du jeu pendant que vous jouez, ce qui abîme les ombres du faisceau.

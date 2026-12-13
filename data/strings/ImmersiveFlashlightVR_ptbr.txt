@@ -124,6 +124,8 @@ $config.shadows.on	Sim
 $config.shadows.on.help	O feixe projeta sombras.
 $config.shadows.off	Não
 $config.shadows.off.help	Sem sombras, para mais desempenho.
+$config.extendShadowDistanceToBeam	Sombras até o fim do feixe
+$config.extendShadowDistanceToBeam.help	O jogo corta um feixe com sombras na própria distância de sombras. Enquanto a luz está acesa, a distância de sombras do jogo sobe até o alcance do feixe e volta ao normal quando ela apaga. As outras luzes projetam sombras até essa distância também, o que custa um pouco de desempenho.
 $config.warning.shadowQuality	<font color='#FFBF33'>AVISO: a qualidade de sombras do jogo está abaixo de Alta</font>, o que pode estragar as sombras do feixe. Coloque-a em ALTA em Configurações > Desempenho do jogo, ou desligue as sombras da lanterna.
 $config.warnAboutFPSStabilizerMod	Avisar sobre o VR FPS Stabilizer
 $config.warnAboutFPSStabilizerMod.help	Mostra um aviso quando o VR FPS Stabilizer está instalado, pois ele baixa a qualidade de sombras do jogo enquanto você joga, o que estraga as sombras do feixe.

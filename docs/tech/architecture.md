@@ -99,6 +99,13 @@ How each feature behaves, the rules behind it, and the traps in it. [CLAUDE.md](
 - **`bKeepFlashlightOnInPipboy`:** `Utils::updateKeepFlashlightOnInPipboy()` patches the `IsPipboyLightOn()` call in `PipboyManager::InitPipboy` to `xor eax, eax`, as power armor already does. The bytes are checked before each write. See [pipboy-light-internals.md](pipboy-light-internals.md) §2.
 - **Light refresh:** `FlashlightState::refreshLightValues(mode)` writes the beam values onto the light form, which is all an off light needs, and does nothing when nothing changed. An on light is re-created (`LiveLight::recreate()`, the engine's hide/show without its sounds), with `RecreateWithSound` for a location change made with a gesture (`switchFlashlightConfigLocation()`). Automatic location changes (a grip, a drawn weapon, a restriction fallback) are silent, as they follow what the player does anyway. `InPlace` (beam tuning) refreshes the live light (`LiveLight::refresh()`), and falls back to re-creating it when the light flags changed. See [pipboy-light-internals.md](pipboy-light-internals.md) §3.
 
+## Shadow distance
+
+With shadows on, the renderer culls a shadowed light's geometry and shading past the square of its shadow distance, so the beam ends there whatever its radius. The renderer copies `fShadowDistance:Display` into its shadow system (`RE::VRShadowSystem`, FO4-CommonLib) once at startup and never reads the setting again, so a `setini` changes nothing. While the light is on with shadows and `bExtendShadowDistanceToBeam` is on, `ShadowDistance::onFrameUpdate()` writes at least the active beam's radius there every frame, and writes the game's value back once when the light is off (`shadow_distance::nextShadowDistanceSquared()`, plain std and unit tested).
+
+- **Another mod writing it:** Shadow Boost writes its own startup value back every frame. The mod's frame runs after Shadow Boost's restore and before the frame renders, so the beam's value holds. A value found there other than the one last written is taken as the new floor, so a mod that raises the distance is kept, and restored when the light goes off.
+- **Global:** the value covers every shadowed spot light, so while the flashlight is on, other spot lights cast shadows as far as the beam reaches.
+
 ## NPC light detection
 
 `NpcDetectionHandler` makes NPCs notice the beam, which vanilla ignores. On a throttled tick it posts a detection event near the nearest NPC in the cone with line of sight, or on the lit spot when some NPC faces it. A bright hit on a hostile who faces the player puts the event on the player (instant spotting). Separately, every frame, it raises the player's light level. The design, the VR addresses, the traps and the tuning are in [npc-light-detection.md](npc-light-detection.md).
@@ -140,7 +147,7 @@ The framework registers the `immersiveflashlightvr` tool with its generic action
 
 - **State:** `FlashlightDevState`, captured after each frame while armed. Every flag and label also emits a `<group>.<name>` event once a new value holds for 3 frames.
 - **Events, always on:** `gesture` (from each gesture callback) and `restriction.lightOff`.
-- **Actions:** `light` (`on|off|toggle`, `location`), `gesture`, `zones`, `ui` (`open|close`) and `restrictions` (what is allowed, and why).
+- **Actions:** `light` (`on|off|toggle`, `location`), `gesture`, `zones`, `ui` (`open|close`), `restrictions` (what is allowed, and why) and `shadowDistance` (the renderer's shadow distance, the INI value and the extension's state).
 - **`gesture`** fires `bodyGrab` (`hand`), `head` / `primaryHand` (`press`: `tap|long`) or `weaponToggle` through `Flashlight::simulateGesture()`. That runs the bindings the frame would feed (`get*Bindings()`, `isWeaponToggleActive()`) and the gesture's own handler, so only the zone and the button press are skipped. An inert gesture answers `fired: false` with the reason.
 - **Node names, for the generic `nodes` action:** `ImmersiveFlashlight`, `ImmersiveFlashlightBody`, `ImmersiveFlashlightWeaponBeam`.
 

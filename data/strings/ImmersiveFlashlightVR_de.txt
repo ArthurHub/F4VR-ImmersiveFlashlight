@@ -124,6 +124,8 @@ $config.shadows.on	An
 $config.shadows.on.help	Der Lichtkegel wirft Schatten.
 $config.shadows.off	Aus
 $config.shadows.off.help	Keine Schatten, für mehr Leistung.
+$config.extendShadowDistanceToBeam	Schatten bis zum Ende des Strahls
+$config.extendShadowDistanceToBeam.help	Das Spiel schneidet einen Strahl mit Schatten an seiner eigenen Schattendistanz ab. Solange das Licht an ist, wird die Schattendistanz des Spiels auf die Reichweite des Strahls erhöht und beim Ausschalten zurückgesetzt. Andere Lichter werfen dann ebenso weit Schatten, was etwas Leistung kostet.
 $config.warning.shadowQuality	<font color='#FFBF33'>WARNUNG: Die Schattenqualität des Spiels ist unter Hoch</font>, was die Schatten des Lichtkegels kaputt machen kann. Stelle sie in den Einstellungen des Spiels unter Leistung auf HOCH oder schalte die Schatten der Taschenlampe aus.
 $config.warnAboutFPSStabilizerMod	Vor VR FPS Stabilizer warnen
 $config.warnAboutFPSStabilizerMod.help	Zeigt eine Warnung, wenn VR FPS Stabilizer installiert ist, da er die Schattenqualität des Spiels während des Spielens senkt, was die Schatten des Lichtkegels kaputt macht.

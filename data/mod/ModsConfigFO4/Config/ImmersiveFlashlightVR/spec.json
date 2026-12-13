@@ -217,6 +217,15 @@
               "storage": { "path": ["ImmersiveFlashlightVR", "sFlashlightFlagsBitmask"] }
             },
             {
+              "type": "switcher",
+              "valueType": "bool",
+              "text": "$config.extendShadowDistanceToBeam",
+              "help": "$config.extendShadowDistanceToBeam.help",
+              "default": true,
+              "visibleWhen": { "setting": "shadows", "equals": "0000010000100001" },
+              "storage": { "path": ["ImmersiveFlashlightVR", "bExtendShadowDistanceToBeam"] }
+            },
+            {
               "type": "text",
               "text": "$config.warning.shadowQuality",
               "html": true,
@@ -388,7 +397,7 @@
               "text": "$config.label.distance",
               "help": "$config.flashlightOnHeadRadius.help",
               "default": 2000,
-              "valueOptions": { "min": 1000, "max": 10000, "step": 200 },
+              "valueOptions": { "min": 1000, "max": 12000, "step": 200 },
               "storage": { "path": ["ImmersiveFlashlightVR", "iFlashlightOnHeadRadius"] }
             },
             {
@@ -454,7 +463,7 @@
               "text": "$config.label.distance",
               "help": "$config.flashlightOnPAHeadRadius.help",
               "default": 5000,
-              "valueOptions": { "min": 1000, "max": 10000, "step": 200 },
+              "valueOptions": { "min": 1000, "max": 12000, "step": 200 },
               "storage": { "path": ["ImmersiveFlashlightVR", "iFlashlightOnPAHeadRadius"] }
             },
             {
@@ -520,7 +529,7 @@
               "text": "$config.label.distance",
               "help": "$config.flashlightInHandRadius.help",
               "default": 7000,
-              "valueOptions": { "min": 1000, "max": 10000, "step": 200 },
+              "valueOptions": { "min": 1000, "max": 12000, "step": 200 },
               "storage": { "path": ["ImmersiveFlashlightVR", "iFlashlightInHandRadius"] }
             },
             {
@@ -570,7 +579,7 @@
               "text": "$config.label.distance",
               "help": "$config.flashlightOnWeaponRadius.help",
               "default": 3500,
-              "valueOptions": { "min": 1000, "max": 10000, "step": 200 },
+              "valueOptions": { "min": 1000, "max": 12000, "step": 200 },
               "storage": { "path": ["ImmersiveFlashlightVR", "iFlashlightOnWeaponRadius"] }
             },
             {

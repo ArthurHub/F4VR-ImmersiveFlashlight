@@ -325,6 +325,7 @@ namespace ImFl
         flashlightNearDistance = config[DEFAULT_SECTION]["fFlashlightNearDistance"].value_or(30.0f);
         flashlightFlagsBitmask = config[DEFAULT_SECTION]["sFlashlightFlagsBitmask"].value_or(std::string("0000010000100001"));
         warnAboutFPSStabilizerMod = config[DEFAULT_SECTION]["bWarnAboutFPSStabilizerMod"].value_or(true);
+        extendShadowDistanceToBeam = config[DEFAULT_SECTION]["bExtendShadowDistanceToBeam"].value_or(true);
 
         // visible beam glow at the hand-held model's lens and the weapon lamp
         beamGlowBaseIntensity = fmaxf(0.0f, config[SECTION_BEAM_GLOW]["fBeamGlowBaseIntensity"].value_or(0.2f));

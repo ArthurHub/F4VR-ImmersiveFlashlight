@@ -140,6 +140,9 @@ namespace ImFl
         float flashlightNearDistance = 0;
         std::string flashlightFlagsBitmask;
         bool warnAboutFPSStabilizerMod = false;
+        // While the light is on with shadows, extend the renderer's shadow distance to the active beam's radius, so the
+        // beam isn't cut off at the game's shadow distance (see ShadowDistance).
+        bool extendShadowDistanceToBeam = true;
 
         // Visible beam glow (BeamGlowMesh) at the hand-held model's lens and the weapon lamp. Its brightness is
         // beamGlowBaseIntensity + the active beam's fade x beamGlowIntensity: the base keeps it visible at any fade,

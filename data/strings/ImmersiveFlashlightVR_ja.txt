@@ -124,6 +124,8 @@ $config.shadows.on	オン
 $config.shadows.on.help	ビームが影を落とします。
 $config.shadows.off	オフ
 $config.shadows.off.help	影なしで、負荷を軽くします。
+$config.extendShadowDistanceToBeam	影をビームの先まで
+$config.extendShadowDistanceToBeam.help	ゲームは影付きのビームを自身の影の距離で打ち切ります。ライトの点灯中はゲームの影の距離をビームの距離まで広げ、消灯時に元に戻します。その間は他のライトもその距離まで影を落とすため、負荷が少し増えます。
 $config.warning.shadowQuality	<font color='#FFBF33'>警告：ゲームの影の品質が「高」未満です</font>。ビームの影が崩れることがあります。ゲームの「設定 > パフォーマンス」で「高」にするか、ライトの影をオフにしてください。
 $config.warnAboutFPSStabilizerMod	VR FPS Stabilizerを警告
 $config.warnAboutFPSStabilizerMod.help	VR FPS Stabilizerが入っていると警告を表示します。プレイ中にゲームの影の品質を下げ、ビームの影を崩すためです。

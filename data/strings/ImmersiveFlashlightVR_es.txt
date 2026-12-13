@@ -124,6 +124,8 @@ $config.shadows.on	Sí
 $config.shadows.on.help	El haz proyecta sombras.
 $config.shadows.off	No
 $config.shadows.off.help	Sin sombras, para más rendimiento.
+$config.extendShadowDistanceToBeam	Sombras hasta el final del haz
+$config.extendShadowDistanceToBeam.help	El juego corta un haz con sombras a su propia distancia de sombras. Mientras la luz está encendida, la distancia de sombras del juego se eleva al alcance del haz y se restablece al apagarla. Las demás luces proyectan sombras igual de lejos, lo que cuesta algo de rendimiento.
 $config.warning.shadowQuality	<font color='#FFBF33'>AVISO: la calidad de sombras del juego está por debajo de Alta</font>, lo que puede estropear las sombras del haz. Ponla en ALTA en Ajustes > Rendimiento del juego, o apaga las sombras de la linterna.
 $config.warnAboutFPSStabilizerMod	Avisar de VR FPS Stabilizer
 $config.warnAboutFPSStabilizerMod.help	Muestra un aviso cuando VR FPS Stabilizer está instalado, ya que baja la calidad de sombras del juego mientras juegas, lo que estropea las sombras del haz.

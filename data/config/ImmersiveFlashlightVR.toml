@@ -87,6 +87,11 @@ fFlashlightNearDistance = 20.0
 # No Shadows: "0100000000100001" (kNonShadowSpot | kOffByDefault | kSpotShadow)
 sFlashlightFlagsBitmask = "0000010000100001"
 
+# With shadows on, the game cuts the beam off at its own shadow distance (the Shadow Distance setting, fShadowDistance),
+# whatever the beam's distance. While the light is on, extend the game's shadow distance to the beam's, and set it back
+# when the light turns off. Other lights cast shadows that far too while the light is on, which costs some performance.
+bExtendShadowDistanceToBeam = true
+
 # Show a warning when VRFPSStabilizerFallout is detected because it can break flashlight shadows
 bWarnAboutFPSStabilizerMod = true
 

@@ -124,6 +124,8 @@ $config.shadows.on	開
 $config.shadows.on.help	光束投射陰影。
 $config.shadows.off	關
 $config.shadows.off.help	無陰影，效能更好。
+$config.extendShadowDistanceToBeam	陰影直達光束盡頭
+$config.extendShadowDistanceToBeam.help	遊戲會在自身的陰影距離處截斷帶陰影的光束。手電開啟時，遊戲的陰影距離會提高到光束的距離，關閉時恢復。此時其他光源也會投射同樣遠的陰影，會消耗一些效能。
 $config.warning.shadowQuality	<font color='#FFBF33'>警告：遊戲的陰影品質低於「高」</font>，可能導致光束的陰影異常。請在遊戲的「設定 > 效能」中設為「高」，或關閉手電筒陰影。
 $config.warnAboutFPSStabilizerMod	警告 VR FPS Stabilizer
 $config.warnAboutFPSStabilizerMod.help	安裝了 VR FPS Stabilizer 時顯示警告，因為它會在遊玩時降低陰影品質，導致光束的陰影異常。

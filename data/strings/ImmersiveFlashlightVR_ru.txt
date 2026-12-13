@@ -124,6 +124,8 @@ $config.shadows.on	Вкл.
 $config.shadows.on.help	Луч отбрасывает тени.
 $config.shadows.off	Выкл.
 $config.shadows.off.help	Без теней, для большей производительности.
+$config.extendShadowDistanceToBeam	Тени до конца луча
+$config.extendShadowDistanceToBeam.help	Игра обрезает луч с тенями на собственной дальности теней. Пока фонарь включён, дальность теней в игре поднимается до дальности луча и возвращается при выключении. Другие источники света тоже отбрасывают тени так далеко, что немного снижает производительность.
 $config.warning.shadowQuality	<font color='#FFBF33'>ВНИМАНИЕ: качество теней в игре ниже Высокого</font>, из-за чего тени луча могут ломаться. Установите ВЫСОКОЕ в Настройках > Производительность игры или выключите тени фонаря.
 $config.warnAboutFPSStabilizerMod	Предупреждать о VR FPS Stabilizer
 $config.warnAboutFPSStabilizerMod.help	Показывает предупреждение, если установлен VR FPS Stabilizer: он снижает качество теней в игре во время игры, из-за чего тени луча ломаются.

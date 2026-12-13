@@ -124,6 +124,8 @@ $config.shadows.on	켬
 $config.shadows.on.help	빔이 그림자를 드리웁니다.
 $config.shadows.off	끔
 $config.shadows.off.help	그림자 없음, 더 나은 성능.
+$config.extendShadowDistanceToBeam	빔 끝까지 그림자
+$config.extendShadowDistanceToBeam.help	게임은 그림자가 있는 빔을 자체 그림자 거리에서 잘라냅니다. 라이트가 켜져 있는 동안 게임의 그림자 거리를 빔의 거리까지 늘리고, 끄면 되돌립니다. 그동안 다른 조명도 그만큼 멀리 그림자를 드리워 성능이 조금 듭니다.
 $config.warning.shadowQuality	<font color='#FFBF33'>경고: 게임의 그림자 품질이 높음보다 낮습니다</font>. 빔의 그림자가 깨질 수 있습니다. 게임의 설정 > 성능에서 높음으로 하거나 손전등 그림자를 끄세요.
 $config.warnAboutFPSStabilizerMod	VR FPS Stabilizer 경고
 $config.warnAboutFPSStabilizerMod.help	VR FPS Stabilizer가 설치되어 있으면 경고를 보여 줍니다. 플레이 중 게임의 그림자 품질을 낮춰 빔의 그림자를 깨뜨리기 때문입니다.

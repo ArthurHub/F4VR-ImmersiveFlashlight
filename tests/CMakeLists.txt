@@ -14,10 +14,12 @@ add_executable(${PROJECT_NAME}_tests
   FlashlightGripRulesTests.cpp
   FlashlightLocationRulesTests.cpp
   NpcDetectionMathTests.cpp
+  ShadowDistanceRulesTests.cpp
   # the plain-std sources under test, as ${SOURCE_DIR}/<file>.cpp
   ${SOURCE_DIR}/FlashlightGripRules.cpp
   ${SOURCE_DIR}/FlashlightLocationRules.cpp
   ${SOURCE_DIR}/NpcDetectionMath.cpp
+  ${SOURCE_DIR}/ShadowDistanceRules.cpp
 )
 
 # No link-time optimization, which the framework's test pieces are not compiled for

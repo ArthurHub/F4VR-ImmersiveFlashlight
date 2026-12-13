@@ -1,6 +1,7 @@
 #include "devbench/FlashlightDevBench.h"
 
 #include <array>
+#include <cmath>
 #include <cstdint>
 #include <format>
 #include <stdexcept>
@@ -14,6 +15,7 @@
 #include "FlashlightState.h"
 #include "NpcDetectionHandler.h"
 #include "RestrictionHandler.h"
+#include "ShadowDistance.h"
 #include "Utils.h"
 #include "WeaponGripHandler.h"
 #include "core/common/CommonUtils.h"
@@ -513,6 +515,29 @@ namespace ImFl::devbench
             };
         }
 
+        /**
+         * shadowDistance: the shadow distance the renderer culls a shadowed light at, beside the INI setting it copied
+         * once at startup, and the extension that raises it to the beam (ShadowDistance).
+         */
+        json runShadowDistance(const json&)
+        {
+            auto* shadowSystem = RE::VRShadowSystem::GetSingleton();
+            auto* setting = game::getIniSetting("fShadowDistance:Display");
+            const auto& extension = ShadowDistance::getExtension();
+            return {
+                { "renderer",
+                    shadowSystem ? json{ { "distance", shadowSystem->GetShadowDistance() }, { "distanceSquared", shadowSystem->GetShadowDistanceSquared() } } : json(nullptr) },
+                { "ini", setting ? json(setting->GetFloat()) : json(nullptr) },
+                { "extension",
+                    {
+                        { "enabled", g_config.extendShadowDistanceToBeam },
+                        { "active", extension.active },
+                        { "floorDistance", std::sqrt(extension.floorSquared) },
+                        { "writtenDistance", std::sqrt(extension.written) },
+                    } },
+            };
+        }
+
         json arg(const char* type, const char* description)
         {
             return { { "type", type }, { "description", description } };
@@ -573,6 +598,14 @@ namespace ImFl::devbench
             .description = "whether the headgear / weapon restriction allows the light on the head / weapon, and why: the worn headgear and the "
                            "Immersive rule list that decided it, the weapon and its flashlight mesh node",
             .handler = &runRestrictions,
+        });
+        f4cf::devbench::addAction({
+            .name = "shadowDistance",
+            .description = "the shadow distance the renderer culls a shadowed light at (renderer: distance and its square), beside the "
+                           "fShadowDistance:Display INI value (ini) it copies once at startup, and the extension that raises it to the "
+                           "active beam's radius while the light is on with shadows (extension: enabled = bExtendShadowDistanceToBeam, "
+                           "active, floorDistance = the game's own value it restores, writtenDistance)",
+            .handler = &runShadowDistance,
         });
     }
 }

@@ -313,7 +313,7 @@ namespace ImFl::config
                 handOverBeamValues({ FlashlightBeamValue::Fade });
                 break;
             case input::Direction::Right:
-                *FlashlightState::flashlightRadius = min(*FlashlightState::flashlightRadius + 200, 10000);
+                *FlashlightState::flashlightRadius = min(*FlashlightState::flashlightRadius + 200, 12000);
                 markValueTuned(TunedValue::Distance);
                 handOverBeamValues({ FlashlightBeamValue::Radius });
                 break;

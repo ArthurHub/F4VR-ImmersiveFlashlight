@@ -124,6 +124,8 @@ $config.shadows.on	Wł.
 $config.shadows.on.help	Wiązka rzuca cienie.
 $config.shadows.off	Wył.
 $config.shadows.off.help	Bez cieni, dla lepszej wydajności.
+$config.extendShadowDistanceToBeam	Cienie do końca wiązki
+$config.extendShadowDistanceToBeam.help	Gra ucina wiązkę z cieniami na własnej odległości cieni. Gdy światło jest włączone, odległość cieni w grze rośnie do zasięgu wiązki i wraca po wyłączeniu. Inne światła rzucają wtedy cienie równie daleko, co kosztuje trochę wydajności.
 $config.warning.shadowQuality	<font color='#FFBF33'>UWAGA: jakość cieni w grze jest poniżej Wysokiej</font>, co może zepsuć cienie wiązki. Ustaw ją na WYSOKĄ w Ustawieniach > Wydajność gry albo wyłącz cienie latarki.
 $config.warnAboutFPSStabilizerMod	Ostrzegaj o VR FPS Stabilizer
 $config.warnAboutFPSStabilizerMod.help	Pokazuje ostrzeżenie, gdy zainstalowany jest VR FPS Stabilizer, ponieważ obniża on jakość cieni w grze podczas grania, co psuje cienie wiązki.

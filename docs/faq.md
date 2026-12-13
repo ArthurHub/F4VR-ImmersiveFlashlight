@@ -122,6 +122,14 @@ They only render well with the game's **Shadow Quality** on **HIGH**. The Genera
 </details>
 
 <details>
+  <summary>The beam stops short, however far its distance is set</summary>
+&#10240;
+
+With shadows on, the game cuts the beam off at its own shadow distance (`fShadowDistance` in `Fallout4Prefs.ini`). **Shadows reach the beam's end** on the General page, on by default, raises the game's shadow distance to the beam's while the light is on, and sets it back when it turns off. Other lights then cast shadows that far too, which costs some performance.
+
+</details>
+
+<details>
   <summary>How do I hide the icon near the flashlight on my belt?</summary>
 &#10240;
 
