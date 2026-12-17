@@ -15,6 +15,7 @@
 #include "core/common/MatrixUtils.h"
 #include "core/game/GameUtils.h"
 #include "core/game/PlayerNodes.h"
+#include "core/game/RayCast.h"
 #include "vr/debug/DebugDraw.h"
 #include "vr/game/VRPlayerNodes.h"
 
@@ -60,34 +61,7 @@ namespace
     // volumes exist to catch character controllers, so they stop any ray carrying a character-controller-ish
     // filter, and the beam died in mid-air. The rest are the same kind of thing (triggers, portals, acoustic
     // spaces, camera/door detection boxes, stair and avoid helpers) plus glass, which you can see through.
-    constexpr std::uint64_t PASS_THROUGH_LAYERS = RE::CollisionLayers::LayerMask({
-        RE::COL_LAYER::kTransparent,
-        RE::COL_LAYER::kTransparentSmall,
-        RE::COL_LAYER::kTransparentSmallAnim,
-        RE::COL_LAYER::kTrigger,
-        RE::COL_LAYER::kNonCollidable,
-        RE::COL_LAYER::kCloudTrap,
-        RE::COL_LAYER::kGasTrap,
-        RE::COL_LAYER::kPortal,
-        RE::COL_LAYER::kAcousticSpace,
-        RE::COL_LAYER::kActorZone,
-        RE::COL_LAYER::kProjectileZone,
-        RE::COL_LAYER::kInvisibleWall,
-        RE::COL_LAYER::kStairHelper,
-        RE::COL_LAYER::kAvoidBox,
-        RE::COL_LAYER::kCameraSphere,
-        RE::COL_LAYER::kDoorDetection,
-    });
-
-    // The layers an actor's own collision lives on. A ray stopping on one of these reached a body rather
-    // than cover — for the LOS test that's the good outcome (the target point sits inside that capsule, see
-    // LOS_TARGET_CAPSULE_MARGIN), so the debug overlay draws it in its own color.
-    constexpr std::uint64_t ACTOR_LAYERS = RE::CollisionLayers::LayerMask({
-        RE::COL_LAYER::kCharController,
-        RE::COL_LAYER::kBiped,
-        RE::COL_LAYER::kBipedNoCC,
-        RE::COL_LAYER::kDeadBip,
-    });
+    constexpr std::uint64_t PASS_THROUGH_LAYERS = RE::CollisionLayers::INVISIBLE_LAYERS | RE::CollisionLayers::TRANSPARENT_LAYERS;
 
     /**
      * The active beam's strength at the given distance (npc_detection::beamStrength()), over the beam's FULL visual
@@ -602,14 +576,11 @@ namespace ImFl
     }
 
     /**
-     * The raycast behind both LOS and the lit spot: from -> to in game space (bhkPickData converts to Havok
-     * units), against the physics world of the player's cell, filtered by Config::npcDetectionLosCollisionFilter.
-     * Returns whether something solid blocked it (then probe.hitPos is where), and records what it hit for the
-     * debug overlay.
-     *
-     * Hits on layers light passes through anyway (PASS_THROUGH_LAYERS) don't end the ray: the cast resumes
-     * just past them, so the beam terminates on real geometry instead of on an invisible trigger box. Running
-     * out of retries means the beam is threading a stack of volumes, which is open air, not cover.
+     * The raycast behind both LOS and the lit spot, from -> to through the framework's game::castRay, filtered by
+     * Config::npcDetectionLosCollisionFilter and passing PASS_THROUGH_LAYERS, so the beam ends on real geometry rather
+     * than on an invisible trigger box. Returns whether something solid blocked it (then probe.hitPos is where), and
+     * records what ended it for the debug overlay. Reaching the cast limit means the beam threads a stack of volumes:
+     * open air, not cover.
      */
     bool NpcDetectionHandler::castRay(const RE::NiPoint3& from, const RE::NiPoint3& to, const std::string& label, RayProbe& probe)
     {
@@ -618,54 +589,29 @@ namespace ImFl
         // kept only while the overlay is on, and the callers read just the result / probe.hitPos.
         DebugState::startProbe(probe, label, from, to);
 
-        const auto player = game::getPlayer();
-        const auto cell = player ? player->parentCell : nullptr;
-        const auto world = cell ? cell->GetbhkWorld() : nullptr;
-        if (!world) {
+        const game::RaySettings settings{ .passThrough = PASS_THROUGH_LAYERS, .filter = g_config.npcDetectionLosCollisionFilter };
+        std::vector<game::RayHit> passed;
+        const auto result = game::castRay(from, to, settings, DebugState::recording() ? &passed : nullptr);
+        for (const auto& volume : passed) {
+            DebugState::passedThrough(probe, DebugState::hitLabel(volume));
+        }
+
+        switch (result.end) {
+        case game::RayEnd::NoWorld:
             return _debug.endProbe(probe, "no physics world");
+        case game::RayEnd::CastLimit:
+            return _debug.endProbe(probe, "pass-through limit");
+        case game::RayEnd::Clear:
+            return _debug.endProbe(probe, "clear over {:.0f}", MatrixUtils::vec3Len(to - from));
+        case game::RayEnd::Hit:
+            break;
         }
-        const float rayLen = MatrixUtils::vec3Len(to - from);
-        if (rayLen < 1.0f) {
-            return _debug.endProbe(probe, "degenerate ray");
-        }
-        const auto direction = (to - from) * (1.0f / rayLen);
 
-        constexpr int MAX_PASS_THROUGH_HITS = 2;
-
-        auto start = from;
-        for (int pass = 0; pass <= MAX_PASS_THROUGH_HITS; pass++) {
-            RE::bhkPickData pickData;
-            pickData.SetStartEnd(start, to);
-            pickData.collisionFilter.filter = g_config.npcDetectionLosCollisionFilter;
-
-            if (!world->PickObject(pickData) || !pickData.HasHit()) {
-                return _debug.endProbe(probe, "clear over {:.0f}", rayLen);
-            }
-
-            // hit distance along the ORIGINAL ray, so hitPos stays comparable across retries
-            const float hitDist = MatrixUtils::vec3Len(start - from) + pickData.GetHitFraction() * MatrixUtils::vec3Len(to - start);
-            const auto hitFilter = pickData.result.hitBodyInfo.m_shapeCollisionFilterInfo.storage;
-            const auto hit = DebugState::hitLabel(pickData, hitFilter);
-
-            if (RE::CollisionLayers::IsInMask(hitFilter, PASS_THROUGH_LAYERS)) {
-                constexpr float PASS_THROUGH_STEP = 2.0f;
-                if (pass >= MAX_PASS_THROUGH_HITS) {
-                    return _debug.endProbe(probe, "pass-through limit");
-                }
-                DebugState::passedThrough(probe, hit);
-                if (hitDist + PASS_THROUGH_STEP >= rayLen) {
-                    return _debug.endProbe(probe, "nothing beyond"); // the volume sat at the very end of the ray
-                }
-                start = from + direction * (hitDist + PASS_THROUGH_STEP);
-                continue;
-            }
-
-            probe.blocked = true;
-            probe.hitActor = RE::CollisionLayers::IsInMask(hitFilter, ACTOR_LAYERS);
-            probe.hitPos = from + direction * hitDist;
-            return _debug.endProbe(probe, "{} at {:.0f}", hit, hitDist);
-        }
-        return _debug.endProbe(probe, "pass-through limit");
+        const auto& hit = *result.hit;
+        probe.blocked = true;
+        probe.hitActor = RE::CollisionLayers::IsInMask(hit.filter, RE::CollisionLayers::ACTOR_LAYERS);
+        probe.hitPos = hit.position;
+        return _debug.endProbe(probe, "{} at {:.0f}", DebugState::hitLabel(hit), hit.distance);
     }
 
     /**
@@ -711,16 +657,16 @@ namespace ImFl
 
     /**
      * "<node> [<layer>]" for what a raycast hit — the collision layer being the part that matters, since a
-     * beam dying in mid-air is only explicable once you can see it stopped on an invisible volume. The scene
-     * node lookup is an engine call, so it happens only while recording.
+     * beam dying in mid-air is only explicable once you can see it stopped on an invisible volume. Empty when
+     * not recording.
      */
-    std::string NpcDetectionHandler::DebugState::hitLabel(RE::bhkPickData& pickData, const std::uint32_t hitFilter)
+    std::string NpcDetectionHandler::DebugState::hitLabel(const game::RayHit& hit)
     {
         if (!recording()) {
             return {};
         }
-        const auto node = pickData.GetNiAVObject();
-        return std::format("{} [{}]", node && !node->name.empty() ? node->name.c_str() : "?", RE::CollisionLayers::GetName(hitFilter));
+        const auto& node = hit.object;
+        return std::format("{} [{}]", node && !node->name.empty() ? node->name.c_str() : "?", RE::CollisionLayers::GetName(hit.filter));
     }
 
     /**

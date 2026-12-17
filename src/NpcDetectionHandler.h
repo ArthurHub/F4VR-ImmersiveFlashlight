@@ -7,6 +7,8 @@
 #include <string_view>
 #include <vector>
 
+#include "core/game/RayCast.h"
+
 namespace ImFl
 {
     /**
@@ -127,7 +129,7 @@ namespace ImFl
 
             static bool recording();
             static std::string losLabel(const RE::Actor* npc, std::string_view kind = "los");
-            static std::string hitLabel(RE::bhkPickData& pickData, std::uint32_t hitFilter);
+            static std::string hitLabel(const game::RayHit& hit);
 
             void onTickStart();
             void setReason(std::string text);

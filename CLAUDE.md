@@ -62,7 +62,7 @@ cmake --build --preset package  # versioned .7z of the DLL + data/mod in build/p
 | [ModTexts](src/ModTexts.cpp) | Loads the mod's texts from `Interface\Translations` into the framework's `common::Texts`; `notify(key, args...)` shows a HUD message by key. |
 | [devbench](src/devbench/) | The mod's state, events and actions of the `immersiveflashlightvr` devbench tool. |
 
-The framework (`external/FO4-CommonFramework`) provides `WandActivationSphere`, `vrui`, input bindings, config, Mods Config previews, devbench and perf. Each has a README under `external/FO4-CommonFramework/src/core/<area>/`, or `src/vr/<area>/` for the VR-only ones (`vrui`, input).
+The framework (`external/FO4-CommonFramework`) provides `WandActivationSphere`, `vrui`, input bindings, config, Mods Config previews, devbench, perf, and the physics ray cast NPC detection's line of sight uses (`core/game/RayCast.h`). Each has a README under `external/FO4-CommonFramework/src/core/<area>/`, or `src/vr/<area>/` for the VR-only ones (`vrui`, input).
 
 ## Rules
 
